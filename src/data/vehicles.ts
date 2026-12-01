@@ -29,6 +29,8 @@ export const STOCK_ISSUED_AT = "26/11/2026";
 
 /**
  * Revisões:
+ * - 01/12: sai o EcoSport SE 1.5 AT 2020/21 cinza (AF-026), vendido,
+ *   conforme a equipe. O EcoSport prata (AF-010) segue à venda.
  * - 27/11: planilhas da Central de Operações de 26/11, veículos com "Site:
  *   status" Pendente. Entram Tracker LT 1.0 Turbo 2024 (AF-022), C3 GLX 1.4
  *   2012 (AF-023), C3 Picasso Exclusive 1.6 AT 2013/14 (AF-024), Trailblazer
@@ -58,7 +60,7 @@ export const STOCK_ISSUED_AT = "26/11/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "27/11/2026";
+export const STOCK_UPDATED_AT = "01/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -158,22 +160,6 @@ export const vehicles: Vehicle[] = [
     plate: "EXR-5H55",
     price: 147990,
     origin: "consignado",
-    featured: true,
-  },
-  {
-    ref: "AF-026",
-    slug: "ford-ecosport-se-1-5-at-2021",
-    make: "Ford",
-    model: "EcoSport",
-    version: "SE 1.5 AT",
-    sourceName: "FORD ECOSPORT SE 1.5 AT",
-    yearShort: "20/21",
-    year: "2020/2021",
-    yearSort: 2020,
-    fuel: "Flex",
-    color: "Cinza",
-    km: 13000,
-    price: 75990,
     featured: true,
   },
   {

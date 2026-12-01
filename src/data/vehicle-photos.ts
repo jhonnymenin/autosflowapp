@@ -42,7 +42,6 @@ export const showroomPhotos = new Set([
   "kia-picanto-1-0-at",
   "chevrolet-tracker-lt-1-0-turbo-2024",
   "chevrolet-trailblazer-ltz-2-8-diesel",
-  "ford-ecosport-se-1-5-at-2021",
   "citroen-c3-picasso-exclusive-1-6-at",
   "citroen-c3-glx-1-4-2012",
 ]);
@@ -1663,103 +1662,6 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
     },
     {
       src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/18-c9dbe4ab.jpg",
-      width: 1280,
-      height: 960,
-    },
-  ],
-  "ford-ecosport-se-1-5-at-2021": [
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/01-c834b51d.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/02-90c8c21f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/03-2194981f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/04-52501561.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/05-f36b77ba.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/06-1df57e60.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/07-31faf557.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/08-032c3c0d.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/09-d4ce2db5.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/10-71f84de5.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/11-f88cb22f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/12-91d99183.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/13-f2e22afe.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/14-6693ebc7.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/15-d27b67f0.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/16-9416fc5a.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/17-b59dca5f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/18-ff9f3add.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-se-1-5-at-2021/19-b0f05380.jpg",
       width: 1280,
       height: 960,
     },
