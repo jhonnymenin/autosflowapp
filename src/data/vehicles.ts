@@ -25,10 +25,16 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "26/11/2026";
+export const STOCK_ISSUED_AT = "02/12/2026";
 
 /**
  * Revisões:
+ * - 02/12: nova tabela comercial da equipe (grupo e Central de Estoque
+ *   Físico de 02/12). Baixam Corolla Cross XRE (141.990), Argo (59.990), Q3
+ *   (89.990), X1 (102.990), Creta Attitude (82.990), Etios (63.990), Ranger
+ *   (152.990), Tracker (102.990) e Trailblazer (139.990). Saem EcoSport prata
+ *   (AF-010) e Compass (AF-015), retirados pelos proprietários. O Eclipse
+ *   Cross (AF-027) fica de fora até chegarem fotos e ficha.
  * - 01/12: sai o EcoSport SE 1.5 AT 2020/21 cinza (AF-026), vendido,
  *   conforme a equipe. O EcoSport prata (AF-010) segue à venda.
  * - 27/11: planilhas da Central de Operações de 26/11, veículos com "Site:
@@ -60,7 +66,7 @@ export const STOCK_ISSUED_AT = "26/11/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "01/12/2026";
+export const STOCK_UPDATED_AT = "02/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -93,7 +99,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Diesel",
     color: "Branca",
     km: 90000,
-    price: 154990,
+    price: 152990,
     featured: false,
   },
   {
@@ -109,23 +115,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Preta",
     km: 37836,
-    price: 104990,
-    featured: true,
-  },
-  {
-    ref: "AF-015",
-    slug: "jeep-compass-limited-t270",
-    make: "Jeep",
-    model: "Compass",
-    version: "Limited T270 1.3 Turbo AT",
-    sourceName: "JEEP COMPASS LIMITED T270 FLEX",
-    yearShort: "22",
-    year: "2022",
-    yearSort: 2022,
-    fuel: "Flex",
-    color: "Preta",
-    km: 18000,
-    price: 123990,
+    price: 102990,
     featured: true,
   },
   {
@@ -141,7 +131,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Diesel",
     color: "Preta",
     km: 167000,
-    price: 142990,
+    price: 139990,
     featured: true,
   },
   {
@@ -158,7 +148,7 @@ export const vehicles: Vehicle[] = [
     color: "Cinza",
     km: 58000,
     plate: "EXR-5H55",
-    price: 147990,
+    price: 141990,
     origin: "consignado",
     featured: true,
   },
@@ -176,7 +166,7 @@ export const vehicles: Vehicle[] = [
     color: "Preta",
     km: 85137,
     plate: "ERZ-4H31",
-    price: 86990,
+    price: 82990,
     origin: "consignado",
     featured: false,
   },
@@ -194,7 +184,7 @@ export const vehicles: Vehicle[] = [
     color: "Prata",
     km: 97198,
     plate: "GEF-8H55",
-    price: 105990,
+    price: 102990,
     origin: "loja",
     featured: true,
   },
@@ -212,7 +202,7 @@ export const vehicles: Vehicle[] = [
     color: "Azul",
     km: 92261,
     plate: "PZI-1G13",
-    price: 91990,
+    price: 89990,
     origin: "loja",
     featured: true,
   },
@@ -249,24 +239,6 @@ export const vehicles: Vehicle[] = [
     featured: false,
   },
   {
-    ref: "AF-010",
-    slug: "ford-ecosport-1-5-at",
-    make: "Ford",
-    model: "EcoSport",
-    version: "SE 1.5 AT",
-    sourceName: "FORD / ECOSPORT SE ATDT1.5",
-    yearShort: "20/21",
-    year: "2020/2021",
-    yearSort: 2020,
-    fuel: "Flex",
-    color: "Prata",
-    km: 52000,
-    plate: "GAK-2F04",
-    price: 79990,
-    origin: "consignado",
-    featured: false,
-  },
-  {
     ref: "AF-018",
     slug: "toyota-etios-sedan-platinum",
     make: "Toyota",
@@ -279,7 +251,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Prata",
     km: 72216,
-    price: 68990,
+    price: 63990,
     featured: false,
   },
   {
@@ -312,7 +284,7 @@ export const vehicles: Vehicle[] = [
     color: "Branca",
     km: 65298,
     plate: "RUH-4F38",
-    price: 61990,
+    price: 59990,
     origin: "consignado",
     featured: false,
   },
