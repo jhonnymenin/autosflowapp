@@ -25,10 +25,15 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "02/12/2026";
+export const STOCK_ISSUED_AT = "04/12/2026";
 
 /**
  * Revisões:
+ * - 05/12: Central de Estoque Físico de 04/12 e grupo da equipe. Entra o
+ *   Creta Action 1.6 16V AT 2022 branco (AF-028), 39.140 km, R$ 89.990,
+ *   liberado pela equipe, com fotos da unidade na loja. A Ranger passa a
+ *   Storm 4x4 (antes Storm XLS), como a equipe pediu; a URL não muda.
+ *   Eclipse Cross (AF-027) e Aircross seguem fora até a equipe liberar.
  * - 02/12: nova tabela comercial da equipe (grupo e Central de Estoque
  *   Físico de 02/12). Baixam Corolla Cross XRE (141.990), Argo (59.990), Q3
  *   (89.990), X1 (102.990), Creta Attitude (82.990), Etios (63.990), Ranger
@@ -66,7 +71,7 @@ export const STOCK_ISSUED_AT = "02/12/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "02/12/2026";
+export const STOCK_UPDATED_AT = "05/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -91,8 +96,8 @@ export const vehicles: Vehicle[] = [
     slug: "ford-ranger-storm-xls-3-2-diesel",
     make: "Ford",
     model: "Ranger",
-    version: "Storm XLS 3.2 Diesel AT 4x4",
-    sourceName: "FORD RANGER STORM XLS 3.2 DIESEL",
+    version: "Storm 4x4 3.2 Diesel AT",
+    sourceName: "FORD RANGER STORM 4X4 3.2 DIESEL",
     yearShort: "21/22",
     year: "2021/2022",
     yearSort: 2021,
@@ -101,6 +106,22 @@ export const vehicles: Vehicle[] = [
     km: 90000,
     price: 152990,
     featured: false,
+  },
+  {
+    ref: "AF-028",
+    slug: "hyundai-creta-action-1-6-at-2022",
+    make: "Hyundai",
+    model: "Creta",
+    version: "Action 1.6 16V AT",
+    sourceName: "HYUNDAI CRETA ACTION 1.6 16V AT",
+    yearShort: "22",
+    year: "2022",
+    yearSort: 2022,
+    fuel: "Flex",
+    color: "Branca",
+    km: 39140,
+    price: 89990,
+    featured: true,
   },
   {
     ref: "AF-022",

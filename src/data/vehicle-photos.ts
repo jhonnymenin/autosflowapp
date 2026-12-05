@@ -42,9 +42,77 @@ export const showroomPhotos = new Set([
   "chevrolet-trailblazer-ltz-2-8-diesel",
   "citroen-c3-picasso-exclusive-1-6-at",
   "citroen-c3-glx-1-4-2012",
+  "hyundai-creta-action-1-6-at-2022",
 ]);
 
 export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
+  "hyundai-creta-action-1-6-at-2022": [
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/01-7128c426.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/02-82c2eed8.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/03-b0f02db6.jpg",
+      width: 900,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/04-e65d88ab.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/05-cfd1ffc1.jpg",
+      width: 900,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/06-ad41793d.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/07-17b04778.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/08-e49b87a1.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/09-e0f59d02.jpg",
+      width: 900,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/10-f923f0ff.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/11-48167041.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/12-488da73a.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/13-c7c8c220.jpg",
+      width: 1600,
+      height: 900,
+    },
+  ],
   "audi-q3-1-4-tfsi": [
     {
       src: "/imagens/veiculos/reais/audi-q3-1-4-tfsi/01-679d5f24.jpg",
