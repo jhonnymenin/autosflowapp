@@ -35,9 +35,7 @@ export const showroomPhotos = new Set([
   "audi-q3-1-4-tfsi",
   "bmw-x1-s20i-active-flex",
   "honda-fit-lx-cvt",
-  "toyota-etios-sedan-platinum",
   "ford-ranger-storm-xls-3-2-diesel",
-  "kia-picanto-1-0-at",
   "chevrolet-tracker-lt-1-0-turbo-2024",
   "chevrolet-trailblazer-ltz-2-8-diesel",
   "citroen-c3-picasso-exclusive-1-6-at",
@@ -879,98 +877,6 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 1200,
     },
   ],
-  "toyota-etios-sedan-platinum": [
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/01-1afae293.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/02-fddd3bfc.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/03-fcd9a249.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/04-e038a428.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/05-58222243.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/06-9a5985c6.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/07-488dbe42.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/08-1f671bbe.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/09-241ccf7a.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/10-c7c03aa3.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/11-29aebdf9.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/12-3117ee8d.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/13-e35abc8c.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/14-88c4deaa.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/15-d185b585.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/16-a5e531b2.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/17-528fd0ee.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/18-d340f775.jpg",
-      width: 1600,
-      height: 1200,
-    },
-  ],
   "toyota-corolla-cross-xrx-hybrid": [
     {
       src: "/imagens/veiculos/reais/toyota-corolla-cross-xrx-hybrid/01-1f54353e.jpg",
@@ -1248,83 +1154,6 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
     },
     {
       src: "/imagens/veiculos/reais/ford-ranger-storm-xls-3-2-diesel/25-e2271cd7.jpg",
-      width: 1600,
-      height: 1200,
-    },
-  ],
-  "kia-picanto-1-0-at": [
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/01-cb54d40d.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/02-47360d70.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/03-94e9c34c.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/04-6f6df1a8.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/05-3da524d5.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/06-d890e8fe.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/07-f8ab4ea9.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/08-1a02af70.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/09-e1b3e430.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/10-2a30b8eb.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/11-d63fbcf6.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/12-0a5ad15f.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/13-eafe480d.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/14-ae95c055.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/15-6671001a.jpg",
       width: 1600,
       height: 1200,
     },

@@ -25,10 +25,18 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "04/12/2026";
+export const STOCK_ISSUED_AT = "07/12/2026";
 
 /**
  * Revisões:
+ * - 07/12: tabela de preços da loja de 07/12 (PDF do sistema, enviado pelo
+ *   Rodrigo no grupo da equipe), com a correção dele para o Corolla Cross
+ *   XRE (139.990). Baixam Q3 (87.990), X1 (99.990), Onix (72.990), Tracker
+ *   (99.990), C3 Picasso (39.990), Argo (58.990), Fit (65.990), Corolla
+ *   Cross XRE (139.990) e Nivus (99.990). Saem Etios (AF-018) e Picanto
+ *   (AF-021), a pedido da equipe. Creta Action passa a 2021/2022, como na
+ *   tabela. Creta Platinum 2022 e Eclipse Cross entram quando chegarem as
+ *   fotos da unidade.
  * - 05/12: Central de Estoque Físico de 04/12 e grupo da equipe. Entra o
  *   Creta Action 1.6 16V AT 2022 branco (AF-028), 39.140 km, R$ 89.990,
  *   liberado pela equipe, com fotos da unidade na loja. A Ranger passa a
@@ -71,7 +79,7 @@ export const STOCK_ISSUED_AT = "04/12/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "05/12/2026";
+export const STOCK_UPDATED_AT = "07/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -114,9 +122,9 @@ export const vehicles: Vehicle[] = [
     model: "Creta",
     version: "Action 1.6 16V AT",
     sourceName: "HYUNDAI CRETA ACTION 1.6 16V AT",
-    yearShort: "22",
-    year: "2022",
-    yearSort: 2022,
+    yearShort: "21/22",
+    year: "2021/2022",
+    yearSort: 2021,
     fuel: "Flex",
     color: "Branca",
     km: 39140,
@@ -136,7 +144,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Preta",
     km: 37836,
-    price: 102990,
+    price: 99990,
     featured: true,
   },
   {
@@ -169,7 +177,7 @@ export const vehicles: Vehicle[] = [
     color: "Cinza",
     km: 58000,
     plate: "EXR-5H55",
-    price: 141990,
+    price: 139990,
     origin: "consignado",
     featured: true,
   },
@@ -205,7 +213,7 @@ export const vehicles: Vehicle[] = [
     color: "Prata",
     km: 97198,
     plate: "GEF-8H55",
-    price: 102990,
+    price: 99990,
     origin: "loja",
     featured: true,
   },
@@ -223,7 +231,7 @@ export const vehicles: Vehicle[] = [
     color: "Azul",
     km: 92261,
     plate: "PZI-1G13",
-    price: 89990,
+    price: 87990,
     origin: "loja",
     featured: true,
   },
@@ -240,7 +248,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Preta",
     km: 53671,
-    price: 107990,
+    price: 99990,
     featured: false,
   },
   {
@@ -256,23 +264,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Cinza",
     km: 45000,
-    price: 74990,
-    featured: false,
-  },
-  {
-    ref: "AF-018",
-    slug: "toyota-etios-sedan-platinum",
-    make: "Toyota",
-    model: "Etios",
-    version: "Sedan Platinum 1.5 AT",
-    sourceName: "TOYOTA ETIOS SEDAN PLATINUM",
-    yearShort: "18",
-    year: "2018",
-    yearSort: 2018,
-    fuel: "Flex",
-    color: "Prata",
-    km: 72216,
-    price: 63990,
+    price: 72990,
     featured: false,
   },
   {
@@ -288,7 +280,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Prata",
     km: 100069,
-    price: 67990,
+    price: 65990,
     featured: false,
   },
   {
@@ -305,7 +297,7 @@ export const vehicles: Vehicle[] = [
     color: "Branca",
     km: 65298,
     plate: "RUH-4F38",
-    price: 59990,
+    price: 58990,
     origin: "consignado",
     featured: false,
   },
@@ -328,22 +320,6 @@ export const vehicles: Vehicle[] = [
     featured: false,
   },
   {
-    ref: "AF-021",
-    slug: "kia-picanto-1-0-at",
-    make: "Kia",
-    model: "Picanto",
-    version: "EX 1.0 AT",
-    sourceName: "KIA PICANTO EX 1.0 FLEX AT",
-    yearShort: "15",
-    year: "2015",
-    yearSort: 2015,
-    fuel: "Flex",
-    color: "Prata",
-    km: 133000,
-    price: 49990,
-    featured: false,
-  },
-  {
     ref: "AF-024",
     slug: "citroen-c3-picasso-exclusive-1-6-at",
     make: "Citroën",
@@ -356,7 +332,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Prata",
     km: 115000,
-    price: 41990,
+    price: 39990,
     featured: false,
   },
   {
