@@ -25,10 +25,14 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "07/12/2026";
+export const STOCK_ISSUED_AT = "08/12/2026";
 
 /**
  * Revisões:
+ * - 08/12: Central de Estoque Físico de 08/12. Tracker volta a R$ 102.990,
+ *   valor confirmado pelo Fábio e pelo Rodrigo (o 99.990 da tabela de 07/12
+ *   era engano). Entra o Creta Platinum 1.0 Turbo AT 2022 prata (AF-030),
+ *   44.535 km, R$ 114.990, com as fotos profissionais da unidade na loja.
  * - 07/12: tabela de preços da loja de 07/12 (PDF do sistema, enviado pelo
  *   Rodrigo no grupo da equipe), com a correção dele para o Corolla Cross
  *   XRE (139.990). Baixam Q3 (87.990), X1 (99.990), Onix (72.990), Tracker
@@ -79,7 +83,7 @@ export const STOCK_ISSUED_AT = "07/12/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "07/12/2026";
+export const STOCK_UPDATED_AT = "08/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -98,6 +102,22 @@ export const vehicles: Vehicle[] = [
     price: 155990,
     origin: "assistida",
     featured: false,
+  },
+  {
+    ref: "AF-030",
+    slug: "hyundai-creta-platinum-1-0-turbo-2022",
+    make: "Hyundai",
+    model: "Creta",
+    version: "Platinum 1.0 Turbo AT",
+    sourceName: "HYUNDAI CRETA PLATINUM 1.0 TB 12V FLEX AUT.",
+    yearShort: "22/22",
+    year: "2022/2022",
+    yearSort: 2022,
+    fuel: "Flex",
+    color: "Prata",
+    km: 44535,
+    price: 114990,
+    featured: true,
   },
   {
     ref: "AF-020",
@@ -144,7 +164,7 @@ export const vehicles: Vehicle[] = [
     fuel: "Flex",
     color: "Preta",
     km: 37836,
-    price: 99990,
+    price: 102990,
     featured: true,
   },
   {

@@ -26,6 +26,7 @@ export const professionalPhotos = new Set([
   "hyundai-creta-16a-attitude",
   "hyundai-hb20-1-0-mt",
   "chevrolet-onix-lt-1-0-turbo-mt",
+  "hyundai-creta-platinum-1-0-turbo-2022",
 ]);
 
 /** Fotos de celular na loja da AutosFlow, com a placa da marca. */
@@ -44,6 +45,93 @@ export const showroomPhotos = new Set([
 ]);
 
 export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
+  "hyundai-creta-platinum-1-0-turbo-2022": [
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/01-ba8b76c9.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/02-397bbc17.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/03-459b33d3.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/04-4245661a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/05-14351911.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/06-e7120ea8.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/07-b0832cf4.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/08-24e45dcf.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/09-03b06538.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/10-0a165776.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/11-c9c8790a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/12-e3b7076f.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/13-355d4fc0.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/14-a86d3784.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/15-2b0abd91.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/16-2b63a884.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/17-0885f89e.jpg",
+      width: 1600,
+      height: 1202,
+    },
+  ],
   "hyundai-creta-action-1-6-at-2022": [
     {
       src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/01-7128c426.jpg",
