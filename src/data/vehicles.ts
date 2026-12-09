@@ -29,6 +29,9 @@ export const STOCK_ISSUED_AT = "08/12/2026";
 
 /**
  * Revisões:
+ * - 09/12: o Nivus Highline preto (AF-017) troca as fotos de celular pelas
+ *   fotos profissionais da unidade na loja, enviadas pelo Tico no grupo da
+ *   equipe em 08/12. Preço (99.990) e km seguem os da tabela.
  * - 08/12: Central de Estoque Físico de 08/12. Tracker volta a R$ 102.990,
  *   valor confirmado pelo Fábio e pelo Rodrigo (o 99.990 da tabela de 07/12
  *   era engano). Entra o Creta Platinum 1.0 Turbo AT 2022 prata (AF-030),
