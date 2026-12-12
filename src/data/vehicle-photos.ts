@@ -28,6 +28,7 @@ export const professionalPhotos = new Set([
   "chevrolet-onix-lt-1-0-turbo-mt",
   "hyundai-creta-platinum-1-0-turbo-2022",
   "volkswagen-nivus-highline-tsi-2022",
+  "citroen-c3-glx-1-4-2012",
 ]);
 
 /** Fotos de celular na loja da AutosFlow, com a placa da marca. */
@@ -40,7 +41,6 @@ export const showroomPhotos = new Set([
   "chevrolet-tracker-lt-1-0-turbo-2024",
   "chevrolet-trailblazer-ltz-2-8-diesel",
   "citroen-c3-picasso-exclusive-1-6-at",
-  "citroen-c3-glx-1-4-2012",
   "hyundai-creta-action-1-6-at-2022",
 ]);
 
@@ -1129,6 +1129,93 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 960,
     },
   ],
+  "bmw-x1-sdrive20i-activeflex-2021": [
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/01-dc2f3763.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/02-3996b7b2.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/03-adb0f60e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/04-fd5f0b7e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/05-88dce78a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/06-a979d9eb.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/07-f932d7ff.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/08-6f0ad0e4.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/09-93bc1fd7.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/10-45e65439.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/11-5b70c32b.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/12-694db7be.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/13-a71c43c3.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/14-b448feb1.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/15-4847e91d.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/16-ef121fde.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/17-fce2274c.jpg",
+      width: 1280,
+      height: 960,
+    },
+  ],
   "ford-ranger-storm-xls-3-2-diesel": [
     {
       src: "/imagens/veiculos/reais/ford-ranger-storm-xls-3-2-diesel/01-785a1af7.jpg",
@@ -1529,64 +1616,104 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
   ],
   "citroen-c3-glx-1-4-2012": [
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/01-de92cdcd.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/01-0f149a2f.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/02-d2c5082b.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/03-e34e1f11.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/02-8d81a4d3.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/04-b86bd1a5.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/05-ceb9dac5.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/03-88ae2a5a.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/06-1d2757e7.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/07-adaae1fd.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/04-f41e229d.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/08-870be20d.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/09-7d45a635.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/05-5d16b93b.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/10-092c371d.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/06-d2510789.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/11-941b03b7.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/07-545c4956.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/12-484824c4.jpg",
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/08-33e7da83.jpg",
       width: 1600,
-      height: 1200,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/09-b263d90c.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/10-7dbbf795.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/11-5a914ca4.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/12-01206152.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/13-f6f8b6b1.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/14-40987196.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/15-cec78bf6.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/16-e6546ae8.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/17-3af8928f.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/18-f0dade58.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/19-b392f6ec.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/20-fe28fe8e.jpg",
+      width: 1600,
+      height: 1202,
     },
   ],
 };

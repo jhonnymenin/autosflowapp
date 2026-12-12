@@ -25,10 +25,17 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "08/12/2026";
+export const STOCK_ISSUED_AT = "12/12/2026";
 
 /**
  * Revisões:
+ * - 12/12: Central de Estoque Físico de 11/12. Entra o BMW X1 sDrive20i
+ *   ActiveFlex 2021 preto (AF-031), 84.550 km, R$ 129.990, com as fotos
+ *   profissionais da unidade tratadas pelo Tico. Foram feitas em outro
+ *   showroom, por isso o carro fica fora de `professionalPhotos` e não abre a
+ *   home. O C3 vermelho (AF-023) troca as fotos de celular pelas
+ *   profissionais, feitas na loja; preço e km seguem os da planilha. Eclipse
+ *   Cross (vendido) e Sonic (não será anunciado) ficam fora.
  * - 09/12: o Nivus Highline preto (AF-017) troca as fotos de celular pelas
  *   fotos profissionais da unidade na loja, enviadas pelo Tico no grupo da
  *   equipe em 08/12. Preço (99.990) e km seguem os da tabela.
@@ -86,7 +93,7 @@ export const STOCK_ISSUED_AT = "08/12/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "08/12/2026";
+export const STOCK_UPDATED_AT = "12/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -120,6 +127,22 @@ export const vehicles: Vehicle[] = [
     color: "Prata",
     km: 44535,
     price: 114990,
+    featured: true,
+  },
+  {
+    ref: "AF-031",
+    slug: "bmw-x1-sdrive20i-activeflex-2021",
+    make: "BMW",
+    model: "X1",
+    version: "sDrive20i ActiveFlex",
+    sourceName: "BMW X1 SDRIVE20I ACTIVEFLEX",
+    yearShort: "21/21",
+    year: "2021/2021",
+    yearSort: 2021,
+    fuel: "Flex",
+    color: "Preta",
+    km: 84550,
+    price: 129990,
     featured: true,
   },
   {
