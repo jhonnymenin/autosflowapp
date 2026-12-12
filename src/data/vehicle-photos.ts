@@ -1701,11 +1701,6 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 1202,
     },
     {
-      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/18-f0dade58.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
       src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/19-b392f6ec.jpg",
       width: 1600,
       height: 1202,
