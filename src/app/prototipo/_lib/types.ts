@@ -38,4 +38,14 @@ export interface ProtoCar {
   photos: { src: string; width: number; height: number }[];
   badges: BadgeKey[];
   location: string;
+  /** Ano-modelo (o segundo de "2020/2021"): é o ano que os filtros usam (CAT-02). */
+  yearModel: number;
+  /** Placa mascarada NO SERVIDOR (CAT-05): KMV2A33 vira KMV***3. Ausente sem placa. */
+  maskedPlate?: string;
+  /** Último caractere da placa, para o filtro "Final da placa" (rodízio e licenciamento). */
+  plateEnd?: string;
+  /** Nota do laudo, de EXEMPLO: só existe nos carros marcados como Verified. */
+  laudo?: number;
+  /** Cidade do veículo (CAT-03 · Localização). */
+  city: string;
 }

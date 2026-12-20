@@ -37,6 +37,54 @@ A estrutura vem do material de apoio de 23/11/2026 e do wireframe navegável
 - Ideia nova fora do esquema vira **proposta extra**, em página separada
   (ex.: `/prototipo/vitrine`), nunca dentro da home.
 
+## Pacotes 02 e 03 (Lee, 14 e 16/12/2026)
+
+Mesma regra número um: a estrutura, os blocos e os fluxos são os do material
+do time (CAT-01 a CAT-06; ACE-01 a ACE-07; VEI-01 a VEI-08). O visual é o da
+direção "Fluxo". Cada bloco tem `FeTag` com o código, status e fase do material.
+
+### Rotas do protótipo
+
+| Rota | Itens |
+| --- | --- |
+| `/prototipo/catalogo` | CAT-01 a CAT-06 (estoque real, 18 carros) |
+| `/prototipo/cadastro` | ACE-01, ACE-03 |
+| `/prototipo/confirmar` | ACE-02 (código de teste 123456) |
+| `/prototipo/boas-vindas` | ACE-04 |
+| `/prototipo/entrar` · `/prototipo/recuperar` | ACE-05 |
+| `/prototipo/termos` · `/prototipo/privacidade` | ACE-03 (texto provisório) |
+| `/prototipo/vender` · `/prototipo/vender/enviado` | VEI-01 a VEI-07 |
+| `/prototipo/meus-carros` | VEI-07 (Meus carros e Vistorias contam a mesma história) |
+
+Sair (ACE-06) fica no menu da conta, na navegação. ACE-07 (comprador sem
+cadastro) e VEI-08 (backoffice) dependem de decisões e não viram tela; em Meus
+carros há um controle "simular a equipe" que avança o status, para mostrar
+o VEI-07 funcionando.
+
+### Vocabulário da URL do catálogo (um só para o site inteiro)
+
+`/prototipo/catalogo?q=&marca=&modelo=&versao=&anoDe=&anoAte=&precoMin=&precoMax=&kmMin=&kmMax=&cambio=&combustivel=&carroceria=&cor=&finalPlaca=&selos=&ordem=&pagina=`
+
+- `marca`, `modelo`, `versao`: o nome como aparece (Honda, Civic, EX).
+- Os de múltipla escolha vão separados por vírgula, em slug sem acento:
+  `cambio=automatico,manual`, `combustivel=flex,diesel`,
+  `carroceria=suv,hatch,sedan,picape`, `cor=preta,prata`, `finalPlaca=1,3`,
+  `selos=verified,baixa-km,abaixo-fipe,super-preco`.
+- Números sem máscara: `precoMax=80000`, `kmMax=40000`.
+- `ordem`: `relevancia` (padrão), `menor-preco`, `maior-preco`, `menor-km`, `mais-novo`.
+- A home (FE-02, FE-04, FE-05, FE-11) aponta para o catálogo com estes nomes.
+
+### Dados e privacidade
+
+- A placa só sai do servidor mascarada (CAT-05): `maskPlate` em `_lib/cars.ts`,
+  KMV2A33 vira KMV***3. Nenhum componente de cliente importa `_lib/cars.ts`,
+  `@/lib/site`, `@/lib/stock` ou `@/data/vehicles` (os três últimos levam as
+  placas inteiras para o JavaScript do navegador).
+- Nota de laudo e selos são exemplos (não há laudo no cadastro de hoje).
+- Conta, sessão, rascunho e carros enviados vivem só no navegador
+  (`_lib/session.ts`). Nada é enviado. Regras de formulário em `_lib/forms.ts`,
+  avaliação em `_lib/valuation.ts` (um motor só para a home e o cadastro).
+
 ## Paleta (tokens em `prototipo.css`)
 
 | Papel | Token | Valor |

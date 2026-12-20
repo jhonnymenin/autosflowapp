@@ -11,7 +11,7 @@ import {
   useSpring,
 } from "motion/react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -25,6 +25,7 @@ import {
 import { Logo, Mark } from "@/components/logo";
 
 import { serviceCategories } from "../_data/services";
+import { signOut, useProtoAccount } from "../_lib/session";
 import { ArrowRight, ArrowUpRight, Check, Close, Menu } from "./icons";
 import { ease } from "./motion";
 
@@ -82,6 +83,7 @@ export function ProtoShell({ children }: { children: React.ReactNode }) {
         <ProtoBar />
         <ProtoNav />
         {children}
+        <LegalStrip />
         <Cursor />
 
         <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-[90] flex flex-col items-center gap-2 px-4">
@@ -266,13 +268,35 @@ function Cursor() {
 
 const protoTabs = [
   { href: "/prototipo", label: "Home", match: (p: string) => p === "/prototipo" },
+  { href: "/prototipo/catalogo", label: "Catálogo", match: (p: string) => p.startsWith("/prototipo/catalogo") },
   { href: "/prototipo/servicos", label: "Serviços", match: (p: string) => p === "/prototipo/servicos" },
   {
     href: "/prototipo/servicos/lavagem-completa",
     label: "Detalhe do serviço",
     match: (p: string) => p.startsWith("/prototipo/servicos/"),
   },
+  {
+    href: "/prototipo/cadastro",
+    label: "Criar conta",
+    match: (p: string) => ["/prototipo/cadastro", "/prototipo/confirmar", "/prototipo/boas-vindas", "/prototipo/entrar", "/prototipo/recuperar"].some((r) => p.startsWith(r)),
+  },
+  { href: "/prototipo/vender", label: "Cadastrar carro", match: (p: string) => p.startsWith("/prototipo/vender") },
+  { href: "/prototipo/meus-carros", label: "Meus carros", match: (p: string) => p.startsWith("/prototipo/meus-carros") },
   { href: "/prototipo/ux", label: "Análise de UX", match: (p: string) => p.startsWith("/prototipo/ux") },
+];
+
+/** Páginas que abrem em fundo claro (formulários, detalhe): o topo da navegação fica escuro sobre elas. */
+const LIGHT_TOP = [
+  "/prototipo/servicos/",
+  "/prototipo/cadastro",
+  "/prototipo/confirmar",
+  "/prototipo/boas-vindas",
+  "/prototipo/entrar",
+  "/prototipo/recuperar",
+  "/prototipo/vender",
+  "/prototipo/meus-carros",
+  "/prototipo/termos",
+  "/prototipo/privacidade",
 ];
 
 function ProtoBar() {
@@ -382,7 +406,10 @@ export function FeTag({
 
 function ProtoNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const { toast, openWaitlist } = useProto();
+  const account = useProtoAccount();
+  const logged = account.hydrated && account.session && !!account.user;
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
   const [solid, setSolid] = useState(false);
@@ -409,12 +436,12 @@ function ProtoNav() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const lightTop = pathname.startsWith("/prototipo/servicos/");
+  const lightTop = LIGHT_TOP.some((route) => pathname.startsWith(route));
   const onNight = !lightTop || solid || open;
 
   const links: { label: string; href?: string; onClick?: () => void }[] = [
-    { label: "Comprar", href: "/prototipo#destaques" },
-    { label: "Vender", href: "/prototipo#vender" },
+    { label: "Comprar", href: "/prototipo/catalogo" },
+    { label: "Vender", href: "/prototipo/vender" },
     { label: "Serviços", href: "/prototipo/servicos" },
     { label: "Sou lojista", onClick: () => openWaitlist("lojista") },
   ];
@@ -456,22 +483,31 @@ function ProtoNav() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => toast("Área do cliente: favoritos, alertas e propostas (Fase 2).")}
-            className="hidden px-3 py-2 text-[15px] font-medium sm:block"
-          >
-            Entrar
-          </button>
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => toast("Criar conta: favoritos, alertas de preço e histórico de buscas (Fase 2).")}
-            className="hidden rounded-full bg-[var(--blue)] px-5 py-2.5 text-[15px] font-semibold text-white sm:inline-flex"
-          >
-            Criar conta
-          </motion.button>
+          {logged && account.user ? (
+            <AccountMenu
+              firstName={account.user.firstName}
+              onNight={onNight}
+              onSignOut={() => {
+                signOut();
+                router.push("/prototipo");
+                toast("Você saiu. Seus dados saíram da tela, aqui e nas outras abas.");
+              }}
+            />
+          ) : (
+            <>
+              <Link
+                href={`/prototipo/entrar${pathname !== "/prototipo" ? `?next=${encodeURIComponent(pathname)}` : ""}`}
+                className="hidden px-3 py-2 text-[15px] font-medium sm:block"
+              >
+                Entrar
+              </Link>
+              <motion.span whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="hidden sm:inline-flex">
+                <Link href="/prototipo/cadastro" className="rounded-full bg-[var(--blue)] px-5 py-2.5 text-[15px] font-semibold text-white">
+                  Criar conta
+                </Link>
+              </motion.span>
+            </>
+          )}
           <button
             type="button"
             aria-expanded={open}
@@ -529,18 +565,131 @@ function ProtoNav() {
                 </motion.li>
               ))}
             </motion.ul>
-            <div className="grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => toast("Área do cliente (Fase 2).")} className="rounded-full bg-white/10 py-4 font-semibold">
-                Entrar
-              </button>
-              <button type="button" onClick={() => toast("Criar conta (Fase 2).")} className="rounded-full bg-[var(--blue)] py-4 font-semibold text-white">
-                Criar conta
-              </button>
-            </div>
+            {logged ? (
+              <div className="grid grid-cols-2 gap-3">
+                <Link href="/prototipo/meus-carros" onClick={() => setOpen(false)} className="rounded-full bg-white/10 py-4 text-center font-semibold">
+                  Meus carros
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    signOut();
+                    router.push("/prototipo");
+                    toast("Você saiu. Seus dados saíram da tela, aqui e nas outras abas.");
+                  }}
+                  className="rounded-full bg-white py-4 font-semibold text-[var(--ink)]"
+                >
+                  Sair
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <Link href="/prototipo/entrar" onClick={() => setOpen(false)} className="rounded-full bg-white/10 py-4 text-center font-semibold">
+                  Entrar
+                </Link>
+                <Link href="/prototipo/cadastro" onClick={() => setOpen(false)} className="rounded-full bg-[var(--blue)] py-4 text-center font-semibold text-white">
+                  Criar conta
+                </Link>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
     </motion.header>
+  );
+}
+
+/* -------------------------------------------------------------------------
+   Menu da conta (ACE-06): um só lugar para Meus carros e Sair
+   ---------------------------------------------------------------------- */
+
+function AccountMenu({ firstName, onNight, onSignOut }: { firstName: string; onNight: boolean; onSignOut: () => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative hidden sm:block">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((value) => !value)}
+        className={`flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-[15px] font-semibold transition-colors ${onNight ? "bg-white/10 hover:bg-white/20" : "bg-[var(--paper-3)] hover:bg-[#d4d4cf]"}`}
+      >
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--blue)] text-[14px] text-white">{firstName.slice(0, 1).toUpperCase()}</span>
+        {firstName}
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            id={menuId}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="absolute right-0 mt-2 w-56 overflow-hidden rounded-[14px] bg-white p-1.5 text-[15px] text-[var(--ink)] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.5)]"
+          >
+            {[
+              { href: "/prototipo/meus-carros", label: "Meus carros" },
+              { href: "/prototipo/vender", label: "Cadastrar carro" },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-[10px] px-3.5 py-2.5 font-medium hover:bg-[var(--paper)]">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onSignOut();
+                }}
+                className="block w-full rounded-[10px] px-3.5 py-2.5 text-left font-medium text-[#b42318] hover:bg-[#fdecea]"
+              >
+                Sair
+              </button>
+            </li>
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** ACE-03: Termos e Privacidade em todas as páginas. O rodapé do site (item 12) segue sem mudanças. */
+function LegalStrip() {
+  return (
+    <div className="bg-[var(--paper-3)] text-[var(--ink)]">
+      <div className="container-p flex flex-wrap items-center justify-between gap-3 py-4 text-[14px]">
+        <span className="text-[var(--ink-mute)]">Protótipo para discussão. Nada do que você digita aqui sai deste navegador.</span>
+        <span className="flex gap-5 font-medium">
+          <Link href="/prototipo/termos" className="underline-offset-4 hover:underline">
+            Termos de Uso
+          </Link>
+          <Link href="/prototipo/privacidade" className="underline-offset-4 hover:underline">
+            Política de Privacidade
+          </Link>
+        </span>
+      </div>
+    </div>
   );
 }
 

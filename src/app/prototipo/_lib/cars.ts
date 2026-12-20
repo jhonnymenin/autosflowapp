@@ -64,8 +64,30 @@ function badgesOf(vehicle: Vehicle): BadgeKey[] {
   return badges;
 }
 
+/**
+ * CAT-05 · placa mascarada no servidor: três primeiras letras, *** e o último
+ * caractere (KMV2A33 vira KMV***3). A placa inteira nunca sai deste arquivo.
+ */
+export function maskPlate(plate: string): string {
+  const clean = plate.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return `${clean.slice(0, 3)}***${clean.slice(-1)}`;
+}
+
+/** Nota de laudo de EXEMPLO (92 a 99), estável por carro, só para os Verified. */
+function sampleLaudo(slug: string): number {
+  let hash = 0;
+  for (const char of slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return 92 + (hash % 8);
+}
+
+function yearModelOf(vehicle: Vehicle): number {
+  const parts = vehicle.year.split("/").map((part) => Number(part));
+  return parts[parts.length - 1] || vehicle.yearSort;
+}
+
 function toProtoCar(vehicle: Vehicle): ProtoCar {
   const body = bodyOf(vehicle);
+  const plate = vehicle.plate?.toUpperCase().replace(/[^A-Z0-9]/g, "");
   return {
     slug: vehicle.slug,
     ref: stockRef(vehicle),
@@ -95,6 +117,11 @@ function toProtoCar(vehicle: Vehicle): ProtoCar {
       vehicle.origin === "assistida"
         ? "Com o proprietário · São Paulo"
         : "Loja Ipiranga · São Paulo",
+    city: "São Paulo",
+    yearModel: yearModelOf(vehicle),
+    maskedPlate: plate ? maskPlate(plate) : undefined,
+    plateEnd: plate ? plate.slice(-1) : undefined,
+    laudo: SAMPLE_VERIFIED.has(vehicle.slug) ? sampleLaudo(vehicle.slug) : undefined,
   };
 }
 
