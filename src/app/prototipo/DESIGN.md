@@ -1,21 +1,23 @@
-# AutosFlow — direção de arte do protótipo (v2 · "Fluxo")
+# AutosFlow — direção de arte do protótipo (v3 · "Precisão")
 
 ## A ideia
 
-**O fluxo de São Paulo à noite vira a linha que conduz a pessoa pelo site.**
-"Flow" é fluxo: as luzes dos carros correndo na Marginal Pinheiros, com a Ponte
-Estaiada ao fundo. O topo abre com esse vídeo; o rastro de luz volta como a
-linha que se desenha na rolagem, como o contador de progresso, como o brilho que
-atravessa a placa. Nenhum concorrente (Webmotors, OLX, Kavak, Mobiauto) pode dizer
-essa frase: ela vem do nome.
+**O logo da AutosFlow já é o sistema: "Autos" pesado, "Flow" leve.** O site
+inteiro repete esse par: título em Archivo 700, texto em Archivo 300. Em volta
+dele, a gramática de um site automotivo corporativo: tela branca, uma faixa
+escura por destaque, um azul só para ação, cantos retos, linhas finas só onde
+há formulário ou lista, nenhuma sombra em coisa parada.
 
-Três coisas só da AutosFlow sustentam a página:
+A referência é a análise do sistema de design do site corporativo da BMW,
+trazida pelo João em 20/12/2026. Usamos a **gramática**, não a marca: nada de
+logo, nome, fonte, azul ou faixa tricolor da BMW. A identidade continua da
+AutosFlow: o azul da marca (#1460f2, o mesmo do site), a Archivo, o logo, as
+fotos reais do estoque, o vídeo de São Paulo à noite e a placa Mercosul.
 
-1. **O nome** (Flow → rastros de luz, movimento contínuo).
-2. **Os carros reais do estoque**, recortados (fundo removido) e postos num palco
-   escuro: a vitrine é a unidade de verdade, não ilustração.
-3. **A placa Mercosul**, objeto que todo brasileiro reconhece, como a peça viva de
-   "Vender".
+A v2 ("Fluxo": fundo cinza-papel, pílulas, Archivo larga em caixa alta,
+amarelo de sinalização, cursor próprio) saiu inteira. O que ficou dela: o
+vídeo da Marginal no carrossel, a placa viva em "Vender", o odômetro e as
+entradas por rolagem.
 
 ## Regra número um: o esquema do time manda
 
@@ -41,7 +43,7 @@ A estrutura vem do material de apoio de 23/11/2026 e do wireframe navegável
 
 Mesma regra número um: a estrutura, os blocos e os fluxos são os do material
 do time (CAT-01 a CAT-06; ACE-01 a ACE-07; VEI-01 a VEI-08). O visual é o da
-direção "Fluxo". Cada bloco tem `FeTag` com o código, status e fase do material.
+v3 ("Precisão"). Cada bloco tem `FeTag` com o código, status e fase do material.
 
 ### Rotas do protótipo
 
@@ -85,69 +87,118 @@ o VEI-07 funcionando.
   (`_lib/session.ts`). Nada é enviado. Regras de formulário em `_lib/forms.ts`,
   avaliação em `_lib/valuation.ts` (um motor só para a home e o cadastro).
 
-## Paleta (tokens em `prototipo.css`)
+## Superfícies e cor (tokens em `prototipo.css`)
+
+Os nomes dos tokens vêm da v2 (`--night`, `--paper`, `--ink`) para os
+componentes seguirem funcionando; os valores são os da v3.
 
 | Papel | Token | Valor |
 | --- | --- | --- |
-| Noite (fundo escuro) | `--night` | `#05080f` |
-| Noite elevada | `--night-2` | `#0b111d` |
-| Degrau na noite | `--night-3` | `#141c2c` |
-| Texto na noite | `--on-night` | `#f4f2ee` |
-| Texto secundário na noite | `--on-night-mute` | `rgb(244 242 238 / 0.62)` |
-| Papel (fundo claro, neutro) | `--paper` | `#ebebe8` |
-| Papel elevado | `--paper-2` | `#f6f6f4` |
-| Degrau no papel | `--paper-3` | `#dededa` |
-| Tinta | `--ink` | `#0b0f17` |
-| Tinta secundária | `--ink-mute` | `#585d68` |
-| Azul da marca (ação) | `--blue` | `#1460f2` |
-| Azul brilho (na noite) | `--blue-glow` | `#4d8dff` |
-| Amarelo sinalização (faixa de estrada) | `--signal` | `#ffd60a` |
+| Tela (fundo padrão) | `--paper` | `#ffffff` |
+| Faixa suave, cartão sobre a tela | `--paper-2` | `#f7f7f7` |
+| Degrau forte | `--paper-3` | `#ebebeb` |
+| Fundo da foto do carro | `--card` | `#fafafa` |
+| Tinta (títulos e texto) | `--ink` | `#262626` |
+| Texto corrido | `--body` | `#3c3c3c` |
+| Legenda, nota | `--ink-mute` | `#6b6b6b` |
+| Desabilitado | `--ink-soft` | `#9a9a9a` |
+| Linha fina | `--hairline` | `#e6e6e6` |
+| Linha de campo | `--hairline-strong` | `#cccccc` |
+| Faixa escura (azul-marinho) | `--night` | `#1a2129` |
+| Cartão na faixa escura | `--night-2` | `#262e38` |
+| Texto na faixa escura | `--on-night` / `--on-night-mute` | `#ffffff` / `#bbbbbb` |
+| Azul da marca (a única ação) | `--blue` (`--blue-hover`, `--blue-active`) | `#1460f2` (`#0f55dc`, `#0b46b8`) |
+| Azul legível no escuro | `--blue-glow` | `#6ea1ff` |
+| Estado | `--success`, `--warning`, `--error` (+ `-tint`) | `#15803d`, `#b45309`, `#c81e1e` |
 
-Regras: uma seção é **noite** ou **papel** (campo inteiro). Azul = ação. Amarelo
-= sinalização rara (preço em destaque na noite, "Super preço", trechos da linha do
-fluxo, item ativo na noite). Nada de cinza-azulado "SaaS" (`#f2f4f8`), nada de
-gradiente decorativo. O único degradê permitido é véu escuro sobre foto/vídeo.
+Regras:
 
-## Tipografia — uma família só: Archivo (variável, eixos `wdth` 62–125 e `wght`)
+- A página é branca. Duas faixas claras seguidas se separam pelo tom
+  (`.paper` branca e `.soft` #f7f7f7 alternadas), nunca por linha ou sombra.
+- Faixa escura (`.night`) só nos blocos escuros do esquema: carrossel (FE-01),
+  venda (FE-07) e Verified (FE-09). O rodapé é o do site.
+- Azul = ação: botão primário, link ativo, foco, opção escolhida. Um botão
+  primário por tela. **Não existe mais amarelo**; `--signal` aponta para
+  `--blue-glow` só para não quebrar código antigo. Verde e vermelho só para
+  estado (sucesso, erro), nunca como enfeite.
+- Nada de gradiente decorativo, brilho (glow) ou sombra de texto. O único
+  degradê é o véu neutro sobre foto ou vídeo, para leitura.
 
-Classes em `prototipo.css`:
+## Tipografia: Archivo em dois pesos (largura normal, `wdth` 100)
 
-- `.t-mega` — Archivo larga (wdth 125), 800, CAIXA ALTA, `clamp(3.5rem, 11vw, 12rem)`,
-  entrelinha 0.84, tracking −0.045em. Uma ou duas por página.
-- `.t-display` — wdth 112, 700, `clamp(2.6rem, 6vw, 6.5rem)`, entrelinha 0.92,
-  tracking −0.04em. Títulos de seção. Máximo 2 linhas.
-- `.t-title` — wdth 100, 650, `clamp(1.6rem, 2.6vw, 2.6rem)`, entrelinha 1.02, tracking −0.03em.
-- `.t-lead` — wdth 100, 400, `clamp(1.125rem, 1.35vw, 1.375rem)`, entrelinha 1.5.
-- Corpo — 17px, wdth 100, 400, entrelinha 1.6 (definido no `.proto`).
-- `.t-spec` — wdth 87 (semicondensada), 600, 12.5px, caixa alta, tracking 0.08em.
-  SÓ para rótulos de ficha técnica (ANO, KM, CÂMBIO) e para a placa.
-- `.t-num` — wdth 125, 800, números tabulares. Preços, contadores, odômetro.
+| Classe | Peso | Tamanho (desktop) | Uso |
+| --- | --- | --- | --- |
+| `.t-mega` | 700 | até 84px, entrelinha 1.02 | o título do carrossel; uma vez por página |
+| `.t-display` | 700 | até 54px, entrelinha 1.08 | título de seção (h2) e de página de formulário |
+| `.t-title` | 700 | até 28px, entrelinha 1.2 | título de bloco, cartão grande, linha de lista |
+| `.t-lead` | 300 | até 20px, entrelinha 1.55 | a frase logo abaixo do título |
+| corpo | 300 | 16px, entrelinha 1.55 | texto corrido (definido em `.proto`) |
+| `.t-spec` | 700, caixa alta, +0.115em | 13px | ficha técnica (ANO, KM), aba, rótulo de bloco |
+| `.t-num` | 700, algarismos tabulares | conforme o lugar | preço, contador, odômetro |
+| `.t-caption` | 400 | 13px | legenda de foto, nota |
 
-Proibido: Inter, fonte mono, palavra de destaque em itálico/serifa/cor no título,
-rótulo minúsculo acima de título ("eyebrow"), numeração 01/02/03.
+- Os utilitários do Tailwind já seguem o sistema dentro de `.proto`:
+  `font-medium` vira 400; `font-semibold`, `font-bold` e `font-extrabold`
+  viram 700; `font-normal` e `font-light` viram 300. **Não existe 500 nem 600.**
+- Nada abaixo de 13px. Sem espaçamento negativo forte, sem caixa alta em
+  título, sem palavra de destaque colorida ou em itálico no título.
+- Rótulo de bloco do wireframe (ex.: "Em destaque" acima de "Carros
+  selecionados para você"): fica, em `.t-spec` cinza (`--ink-mute`), sem
+  ponto colorido. Proibido inventar rótulo novo acima de título.
 
 ## Forma
 
-- Mídia: cantos de **6px** (`rounded-[6px]`), quase reta, automotiva. Nada de 24px.
-- Botões: **pílula** (`rounded-full`), com o círculo da seta que desliza no hover.
-  Componente `PillLink`/`PillButton` em `_components/ui.tsx`. Um botão primário por tela.
-- Cards de carro e de serviço **sem caixa**: imagem + texto aberto embaixo, como
-  editorial. Separação por espaço e degrau de tom, nunca borda de 1px nem sombra
-  em coisa parada. Sombra só no que flutua (menu, diálogo, barra fixa, a busca).
-- Grade de 12 colunas, margens `clamp(20px, 4vw, 64px)` (classe `.container-p`),
-  espaço entre seções 140–200px no desktop (`.section-y`).
+- **Canto reto (0) em tudo**: botão, cartão, campo, foto, ficha, etiqueta,
+  diálogo, menu. Os raios nomeados do Tailwind (`rounded-lg`, `rounded-xl`...)
+  já valem 0 dentro de `.proto`; não use `rounded-[Npx]`.
+- **Círculo** (`rounded-full`) só em: botão que é só ícone, avatar, ponto de
+  status, polegar de régua, interruptor e indicador de carregamento.
+- A placa Mercosul guarda o canto dela: é um objeto real, não interface.
+- **Linha fina** (1px `--hairline`) só em campo de formulário, opção de
+  configurador, lista de linhas (sanfona, ficha técnica, tabela) e na base da
+  navegação. Cartão não tem borda: ele se separa pelo tom.
+- **Sombra** só no que flutua: menu da conta, diálogo, aviso (toast), etiqueta FE.
+
+## Componentes (classes em `prototipo.css`, peças em `_components/ui.tsx`)
+
+- **Botão** `.btn` (48px de altura, 32px de lado, rótulo 14px 700):
+  `.btn-primary` (azul) · `.btn-secondary` (branco com linha #ccc) ·
+  `.btn-ink` · `.btn-white` (cheio, sobre o escuro) · `.btn-on-dark`
+  (contorno branco, sobre o escuro) · `.btn-sm` (40px) · `.btn-block`.
+  Em React: `PillLink` / `PillButton` (o nome ficou da v2) com `tone`
+  `blue` | `ghost-paper` | `ink` | `white` | `ghost-night`, e `buttonClass()`.
+  Sem seta, sem círculo, sem efeito magnético.
+- **Link de texto** `.link-caps` / `TextLink`: caixa alta 13px 700 com "›"
+  que anda 3px no hover. Para "ver todos", "saiba mais" e ações secundárias.
+- **Campo** `.input`: 48px, linha #ccc, foco em tinta; erro em `--error`.
+  Rótulo 14px 700 em cima, dica 14px cinza embaixo (`Field` em `account.tsx`).
+- **Ficha de filtro** `.chip`: reta, linha #ccc; ativa (`aria-pressed`) em tinta cheia.
+- **Opção de configurador** `.tile`: linha #ccc; escolhida (`aria-checked`,
+  `aria-pressed` ou `.is-active`) com 2px azul.
+- **Aba** `.tab`: caixa alta 13px 700 cinza; ativa em tinta com 2px embaixo.
+- **Etiqueta** `.tag`: reta, branca, 13px 700, sobre foto (Laudo 96/100).
+- **Cartão de carro**: foto em `--card`, canto reto, sem borda; embaixo
+  marca em `.t-spec` cinza, modelo 18px 700, versão 14px 300, ficha (ano · km)
+  14px, preço `.t-num` 20–22px, e `.link-caps` quando houver ação.
+- **Ficha técnica**: valor 24–48px 700 em cima, rótulo `.t-spec` embaixo;
+  células separadas por linha fina vertical.
+
+## Grade e ritmo
+
+- `.container-p`: largura máxima 1440px, margens `clamp(20px, 4vw, 64px)`.
+- `.section-y`: 64–96px entre seções. Espaços em múltiplos de 8.
+- Navegação: barra branca de 64px fixa no topo, links 15px 400, o ativo com
+  2px de tinta embaixo, "Criar conta" em `.btn-primary .btn-sm`. As páginas
+  compensam com `pt-[calc(4rem+…)]`.
 
 ## Movimento (Motion + Lenis)
 
-- Rolagem suave com **Lenis** (já no shell).
-- Entradas: título por palavra com máscara (`WordReveal`), mídia por cortina
-  (`MediaReveal`: clip-path de baixo para cima + escala 1.15→1), escalonamento de
-  60–90ms. Tudo com fallback de `prefers-reduced-motion`.
-- Assinaturas: vídeo da Marginal no topo; linha de luz que se desenha; letreiro
-  gigante que inclina com a velocidade da rolagem (`VelocityMarquee`); odômetro
-  com dígitos que rolam (`Odometer`); vitrine com o carro entrando de lado;
-  placa 3D que inclina com o mouse; cursor próprio com rótulo ("Ver", "Arraste").
-- Cursor: elementos com `data-cursor="Ver"` mostram o rótulo no cursor.
+Comedido. Rolagem suave (Lenis), entradas por rolagem (`Reveal`,
+`WordReveal`, `MediaReveal`), troca de cor nos botões, a seta do link de
+texto, o odômetro. Saíram: cursor próprio, botão magnético, letreiro que
+inclina, contorno vazado, grão de filme. A abertura (uma vez por sessão) dura
+pouco mais de um segundo e mostra o par "Autos"/"Flow". Tudo com
+`prefers-reduced-motion`.
 
 ## Voz
 

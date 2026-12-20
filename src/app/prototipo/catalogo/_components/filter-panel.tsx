@@ -32,8 +32,8 @@ import {
 
 type Patch = (patch: Partial<Filters>) => void;
 
-const fieldBase =
-  "w-full rounded-[10px] bg-white text-[15px] text-[var(--ink)] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[var(--blue)] disabled:cursor-not-allowed disabled:bg-[var(--paper-3)] disabled:text-[var(--ink-mute)]";
+/** Campo reto do sistema (`.input`): linha #ccc, foco em tinta, erro pelo aria-invalid. */
+const fieldBase = "input text-[15px]";
 const selectClass = `${fieldBase} appearance-none py-3 pr-10 pl-3.5`;
 
 /** Grupos que já começam abertos (CAT-03). */
@@ -50,7 +50,9 @@ export function FilterPanel({ cars, filters, onPatch }: { cars: ProtoCar[]; filt
   const hiddenLocation = new Set(cars.map((car) => car.city)).size <= 1;
 
   return (
-    <div className={`relative flex flex-col gap-2 transition-[padding] duration-300 ${feOn ? "pt-[3.75rem]" : ""}`}>
+    <div
+      className={`relative flex flex-col border-t border-[var(--hairline)] transition-[padding] duration-300 ${feOn ? "pt-[3.75rem]" : ""}`}
+    >
       <FeTag code="CAT-03" title="Filtros com múltipla escolha, chips e URL" className="top-0 left-0" />
 
       <Group
@@ -61,7 +63,7 @@ export function FilterPanel({ cars, filters, onPatch }: { cars: ProtoCar[]; filt
         <Cascade cars={cars} filters={filters} onPatch={onPatch} />
       </Group>
 
-      <div className={`relative flex flex-col gap-2 transition-[padding] duration-300 ${feOn ? "pt-[3.75rem]" : ""}`}>
+      <div className={`relative flex flex-col transition-[padding] duration-300 ${feOn ? "pt-[3.75rem]" : ""}`}>
         <FeTag code="CAT-02" title="Ano, preço e quilometragem lado a lado" className="top-1 left-0" />
         <Group id="ano" title="Ano" active={filters.anoDe || filters.anoAte ? 1 : 0}>
           <YearRange cars={cars} from={filters.anoDe} to={filters.anoAte} onPatch={onPatch} />
@@ -99,7 +101,7 @@ export function FilterPanel({ cars, filters, onPatch }: { cars: ProtoCar[]; filt
       ))}
 
       {hiddenLocation && (
-        <p className="px-1 pt-3 text-[14px] leading-snug text-[var(--ink-mute)]">
+        <p className="pt-4 text-[14px] leading-snug text-[var(--ink-mute)]">
           Todos os carros estão em {cars[0]?.city ?? "São Paulo"}, então o filtro de localização fica escondido até termos outra
           cidade.
         </p>
@@ -116,25 +118,27 @@ function Group({ id, title, active, children }: { id: string; title: string; act
   const [open, setOpen] = useState(OPEN_BY_DEFAULT.has(id) || active > 0);
   const regionId = useId();
   return (
-    <section className="rounded-[14px] bg-[var(--paper-2)]">
+    <section className="border-b border-[var(--hairline)]">
       <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={regionId}
           onClick={() => setOpen((value) => !value)}
-          className="flex w-full items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left text-[15px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue)]"
+          className="flex min-h-14 w-full items-center justify-between gap-3 py-3 text-left text-[15px] font-semibold text-[var(--ink)] focus-visible:-outline-offset-2"
         >
           <span className="flex items-center gap-2">
             {title}
             {active > 0 && (
-              <span className="t-num grid h-5 min-w-5 place-items-center rounded-full bg-[var(--blue)] px-1.5 text-[11.5px] text-white">
+              <span className="t-num grid h-6 min-w-6 place-items-center bg-[var(--blue)] px-1.5 text-[13px] leading-none text-white">
                 {active}
                 <span className="sr-only"> {active === 1 ? "filtro ativo" : "filtros ativos"}</span>
               </span>
             )}
           </span>
-          <ChevronDown className={`h-4.5 w-4.5 shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+          <ChevronDown
+            className={`h-4.5 w-4.5 shrink-0 text-[var(--ink-mute)] transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          />
         </button>
       </h3>
       <motion.div
@@ -147,7 +151,7 @@ function Group({ id, title, active, children }: { id: string; title: string; act
         inert={!open}
         className="overflow-hidden"
       >
-        <div className="px-4 pt-0.5 pb-4">{children}</div>
+        <div className="pt-0.5 pb-5">{children}</div>
       </motion.div>
     </section>
   );
@@ -428,7 +432,7 @@ function NumberRange({
                     commit(draft, 0);
                   }
                 }}
-                className={`${fieldBase} py-3 font-medium tabular-nums ${prefix ? "pl-10" : "pl-3.5"} ${suffix ? "pr-10" : "pr-3"} ${inverted ? "ring-2 ring-[#c2410c]" : ""}`}
+                className={`${fieldBase} py-3 font-medium tabular-nums ${prefix ? "pl-10" : "pl-3.5"} ${suffix ? "pr-10" : "pr-3"}`}
               />
               {suffix && (
                 <span
@@ -452,7 +456,7 @@ function NumberRange({
 
 function Warning({ id, show }: { id: string; show: boolean }) {
   return (
-    <p id={id} aria-live="polite" className="text-[14px] font-semibold text-[#c2410c]">
+    <p id={id} aria-live="polite" className="text-[14px] font-semibold text-[var(--error)]">
       <AnimatePresence initial={false}>
         {show && (
           <motion.span
@@ -500,19 +504,19 @@ function Checkboxes({
         const dim = n === 0 && !checked;
         return (
           <li key={option.value}>
-            <label
-              className={`flex cursor-pointer items-center gap-3 rounded-[8px] px-1.5 py-2 transition-colors hover:bg-[var(--paper)] ${dim ? "opacity-50" : ""}`}
-            >
+            <label className={`group/opt flex min-h-10 cursor-pointer items-center gap-3 py-1.5 ${dim ? "opacity-50" : ""}`}>
               <span className="relative grid h-5 w-5 shrink-0 place-items-center">
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={(event) => onPatch({ [group]: toggle(filters[group], option.value, event.target.checked) })}
-                  className="peer h-5 w-5 cursor-pointer appearance-none rounded-[6px] bg-[var(--paper-3)] transition-colors checked:bg-[var(--blue)] focus-visible:ring-2 focus-visible:ring-[var(--blue)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper-2)]"
+                  className="peer h-5 w-5 cursor-pointer appearance-none border border-[#8f8f8f] bg-white transition-colors checked:border-[var(--blue)] checked:bg-[var(--blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]"
                 />
                 <Check className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition-opacity peer-checked:opacity-100" />
               </span>
-              <span className="flex-1 text-[15px]">{option.label}</span>
+              <span className="flex-1 text-[15px] text-[var(--ink)] underline-offset-4 group-hover/opt:underline">
+                {option.label}
+              </span>
               <span aria-hidden="true" className="t-num text-[14px] text-[var(--ink-mute)]">
                 {n}
               </span>
@@ -548,7 +552,7 @@ function PlateGrid({
           return (
             <li key={option.value}>
               <label
-                className={`relative grid h-12 cursor-pointer place-items-center rounded-[10px] bg-white transition-colors has-[:checked]:bg-[var(--ink)] has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--blue)] ${n === 0 && !checked ? "opacity-50" : ""}`}
+                className={`relative flex h-14 cursor-pointer flex-col items-center justify-center gap-1 border border-[var(--hairline-strong)] bg-white leading-none transition-colors hover:border-[var(--ink)] has-[:checked]:border-[var(--ink)] has-[:checked]:bg-[var(--ink)] has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--blue)] ${n === 0 && !checked ? "opacity-50" : ""}`}
               >
                 <input
                   type="checkbox"
@@ -559,7 +563,7 @@ function PlateGrid({
                 <span aria-hidden="true" className="t-num text-[18px]">
                   {option.value}
                 </span>
-                <span aria-hidden="true" className="absolute top-1 right-1.5 text-[11.5px] font-semibold opacity-60">
+                <span aria-hidden="true" className="text-[13px] font-normal opacity-70">
                   {n}
                 </span>
                 <span className="sr-only">
@@ -662,7 +666,7 @@ export function FilterDrawer({
             tabIndex={-1}
             aria-label="Fechar filtros"
             onClick={onClose}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-[rgb(26_33_41/0.6)]"
           />
           <motion.div
             ref={panelRef}
@@ -673,10 +677,10 @@ export function FilterDrawer({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ duration: 0.5, ease }}
-            className="absolute inset-x-0 bottom-0 flex max-h-[92svh] flex-col rounded-t-[22px] bg-[var(--paper)] text-[var(--ink)]"
+            className="absolute inset-x-0 bottom-0 flex max-h-[92svh] flex-col bg-white text-[var(--ink)] shadow-[0_-12px_32px_-16px_rgb(0_0_0/0.35)]"
           >
-            <div className="flex items-center justify-between px-5 pt-5 pb-3">
-              <h2 id={titleId} className="text-[22px] font-bold tracking-[-0.02em]">
+            <div className="flex items-center justify-between border-b border-[var(--hairline)] px-5 py-3">
+              <h2 id={titleId} className="text-[22px] font-bold">
                 Filtros
               </h2>
               <button
@@ -684,7 +688,7 @@ export function FilterDrawer({
                 data-autofocus
                 onClick={onClose}
                 aria-label="Fechar filtros"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue)]"
+                className="-mr-2 grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-[var(--paper-2)]"
               >
                 <Close className="h-5 w-5" />
               </button>
@@ -692,7 +696,7 @@ export function FilterDrawer({
             <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
               {children}
             </div>
-            <div className="flex items-center gap-4 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="flex items-center gap-5 border-t border-[var(--hairline)] px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               {active > 0 && (
                 <button
                   type="button"
@@ -702,11 +706,7 @@ export function FilterDrawer({
                   Limpar tudo
                 </button>
               )}
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex-1 rounded-full bg-[var(--blue)] px-6 py-4 text-[16px] font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2"
-              >
+              <button type="button" onClick={onClose} className="btn btn-primary flex-1 px-6">
                 {cta}
               </button>
             </div>

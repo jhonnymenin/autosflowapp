@@ -28,14 +28,14 @@ export function SentConfirmation({ id }: { id?: string }) {
       <AccountPage>
         <Card className="text-center">
           <h1 className="t-title">Não achamos esse cadastro</h1>
-          <p className="mt-3 text-[17px] text-[var(--ink-mute)]">
+          <p className="mt-3 text-[17px] text-[var(--body)]">
             Ele pode ter sido feito em outro navegador. Seus carros enviados ficam em Meus carros.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <PillLink href="/prototipo/meus-carros" size="md">
               Ver meus carros
             </PillLink>
-            <PillLink href="/prototipo/vender" tone="ghost-paper" size="md" magnetic={false}>
+            <PillLink href="/prototipo/vender" tone="ghost-paper" size="md">
               Cadastrar carro
             </PillLink>
           </div>
@@ -55,19 +55,19 @@ export function SentConfirmation({ id }: { id?: string }) {
           initial={reduce ? false : { scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 380, damping: 22 }}
-          className="grid h-16 w-16 place-items-center rounded-full bg-[var(--blue)] text-white"
+          className="grid h-14 w-14 place-items-center rounded-full bg-[var(--blue)] text-white"
         >
-          <Check className="h-8 w-8" />
+          <Check className="h-7 w-7" />
         </motion.span>
         <motion.h1
           initial={{ opacity: 0, y: reduce ? 0 : 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease }}
-          className="t-display mt-6 text-[clamp(2.2rem,4.4vw,3.6rem)]"
+          className="t-display mt-6"
         >
           Recebemos seu carro!
         </motion.h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-[var(--ink-mute)]">
+        <p className="t-lead mt-4 text-[var(--body)]">
           A equipe vai combinar a data da vistoria com você. Avisamos por e-mail a cada novo passo.
         </p>
       </div>
@@ -81,10 +81,10 @@ export function SentConfirmation({ id }: { id?: string }) {
         <Card>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <StatusPill status={listing.status} />
-            <span className="text-[13.5px] text-[var(--ink-mute)]">Cadastro {listing.id}</span>
+            <span className="text-[14px] text-[var(--ink-mute)]">Cadastro {listing.id}</span>
           </div>
           <h2 className="t-title mt-5">{carTitle(listing)}</h2>
-          <p className="mt-1.5 text-[15.5px] text-[var(--ink-mute)]">
+          <p className="mt-1.5 text-[15px] text-[var(--body)]">
             {listing.version} · {listing.km.toLocaleString("pt-BR")} km
           </p>
 
@@ -92,9 +92,9 @@ export function SentConfirmation({ id }: { id?: string }) {
             <StatusTimeline current={timelineIndex(listing.status)} />
           </div>
 
-          <div className="mt-7 flex flex-col gap-2.5 rounded-[12px] bg-[var(--paper-2)] p-4">
+          <div className="mt-8 flex flex-col gap-2.5 border-t border-[var(--hairline)] pt-5">
             <InspectionDate listing={listing} />
-            <p className="flex items-start gap-2 text-[15px]">
+            <p className="flex items-start gap-2 text-[15px] text-[var(--ink)]">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 {listing.point}
@@ -105,8 +105,8 @@ export function SentConfirmation({ id }: { id?: string }) {
             </p>
           </div>
 
-          <h3 className="mt-7 text-[15px] font-semibold">O que acontece agora</h3>
-          <ul className="mt-2.5 flex flex-col gap-2 text-[15px] leading-snug text-[var(--ink-mute)]">
+          <h3 className="t-spec mt-8 text-[var(--ink-mute)]">O que acontece agora</h3>
+          <ul className="mt-3 flex flex-col gap-2 text-[15px] leading-snug text-[var(--body)]">
             <li>A equipe confere o cadastro e combina com você o dia da vistoria.</li>
             <li>Na vistoria, o laudo confirma o estado do carro e o preço final.</li>
             <li>Com o laudo, o carro ganha fotos e entra no anúncio.</li>
@@ -114,28 +114,28 @@ export function SentConfirmation({ id }: { id?: string }) {
         </Card>
 
         <Card>
-          <h2 className="text-[17px] font-semibold">A estimativa que você viu</h2>
+          <h2 className="text-[18px] font-semibold text-[var(--ink)]">A estimativa que você viu</h2>
           <div className="mt-4">
             <ValuationLines valuation={v} compact />
           </div>
-          <div className="mt-5 rounded-[12px] bg-[var(--paper-2)] p-4">
-            <p className="text-[13.5px] font-semibold text-[var(--ink-mute)]">Faixa estimada de venda</p>
-            <p className="t-num mt-1 text-[1.25rem]">
+          <div className="mt-5 border-t border-[var(--hairline)] pt-4">
+            <p className="t-num text-[1.375rem] text-[var(--ink)]">
               {money(v.min)} a {money(v.max)}
             </p>
+            <p className="t-spec mt-1 text-[var(--ink-mute)]">Faixa estimada de venda</p>
           </div>
-          <div className="mt-3 rounded-[12px] bg-[var(--ink)] p-4 text-white">
-            <p className="text-[13.5px] font-semibold text-white/70">Fica para você, cerca de</p>
-            <p className="t-num mt-1 text-[1.25rem]">{money(v.net)}</p>
+          <div className="mt-4 border-t border-[var(--hairline)] pt-4">
+            <p className="t-num text-[1.375rem] text-[var(--blue)]">{money(v.net)}</p>
+            <p className="t-spec mt-1 text-[var(--ink-mute)]">Fica para você, cerca de</p>
           </div>
-          <p className="mt-3 text-[13px] leading-snug text-[var(--ink-mute)]">{NET_NOTE}</p>
-          <p className="mt-2 text-[14px] font-medium">{ESTIMATE_NOTE}</p>
+          <p className="mt-4 text-[14px] leading-snug text-[var(--ink-mute)]">{NET_NOTE}</p>
+          <p className="mt-2 text-[14px] font-medium text-[var(--ink)]">{ESTIMATE_NOTE}</p>
         </Card>
       </motion.div>
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <PillLink href="/prototipo/meus-carros">Ver meus carros</PillLink>
-        <PillLink href="/prototipo/vender" tone="ghost-paper" magnetic={false}>
+        <PillLink href="/prototipo/vender" tone="ghost-paper">
           Cadastrar outro carro
         </PillLink>
       </div>

@@ -19,7 +19,7 @@ import { useId, useState } from "react";
 import { contact, journeySteps, pitch } from "@/data/brand";
 
 import { DEMO_PLATE, lookupPlateDemo, valuate } from "../../_lib/valuation";
-import { ArrowRight, WhatsApp } from "../icons";
+import { WhatsApp } from "../icons";
 import { Reveal, WordReveal, ease } from "../motion";
 import { FeTag } from "../shell";
 import { Odometer } from "../ui";
@@ -88,28 +88,22 @@ export function Sell() {
   }
 
   return (
-    <section id="vender" aria-label="Venda seu carro" className="night grain section-y relative scroll-mt-20 overflow-hidden">
+    <section id="vender" aria-label="Venda seu carro" className="night section-y relative scroll-mt-20 overflow-hidden">
       <FeTag code="FE-07" title="Venda seu carro: pré-avaliação rápida" status="Proposta" className="left-4 top-6 sm:left-10" />
-
-      {/* Poça de luz azul atrás da placa. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[18%] right-[-12%] h-[70vw] max-h-[60rem] w-[70vw] max-w-[60rem] rounded-full bg-[radial-gradient(closest-side,rgb(20_96_242/0.26),transparent)]"
-      />
 
       <div className="container-p relative z-[2] grid gap-20 lg:grid-cols-12 lg:gap-12">
         {/* ---------------- O que a AutosFlow faz ---------------- */}
         <div className="lg:col-span-5">
-          <WordReveal as="h2" text="Você acompanha. A AutosFlow cuida." className="t-display text-[clamp(2.2rem,3.6vw,3.6rem)]" />
+          <WordReveal as="h2" text="Você acompanha. A AutosFlow cuida." className="t-display" />
           <Reveal delay={0.2}>
             <p className="t-lead mt-8 max-w-md text-[var(--on-night-mute)]">{pitch.lead}</p>
           </Reveal>
 
           <ol className="relative mt-14 flex flex-col pl-9" aria-label="O que a AutosFlow faz por você">
-            <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-[2px] rounded-full bg-white/10" />
+            <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-px bg-white/20" />
             <motion.span
               aria-hidden="true"
-              className="absolute left-[5px] h-14 w-[6px] rounded-full bg-[linear-gradient(180deg,transparent,var(--blue-glow),#fff)]"
+              className="absolute left-[6px] h-12 w-[3px] bg-[var(--blue-glow)]"
               initial={{ top: "0%", opacity: 0 }}
               animate={{ top: ["0%", "88%"], opacity: [0, 1, 1, 0] }}
               transition={{ duration: journeySteps.length * CYCLE, repeat: Infinity, repeatDelay: PAUSE, ease: "linear" }}
@@ -127,14 +121,14 @@ export function Sell() {
                   aria-hidden="true"
                   className="absolute top-1/2 -left-9 h-4 w-4 -translate-y-1/2 rounded-full"
                   animate={{
-                    backgroundColor: ["rgb(255 255 255 / 0.16)", "#ffd60a", "rgb(255 255 255 / 0.16)"],
+                    backgroundColor: ["rgb(255 255 255 / 0.2)", "#6ea1ff", "rgb(255 255 255 / 0.2)"],
                     scale: [1, 1.35, 1],
                   }}
                   transition={{ duration: total, repeat: Infinity, delay: i * CYCLE, times: [0, 0.05, 0.22] }}
                 />
                 <motion.span
-                  className="block text-[clamp(1.1rem,1.5vw,1.375rem)] font-medium tracking-[-0.015em]"
-                  animate={{ color: ["rgb(244 242 238 / 0.62)", "#f4f2ee", "rgb(244 242 238 / 0.62)"] }}
+                  className="block text-[clamp(1.1rem,1.4vw,1.25rem)] font-medium"
+                  animate={{ color: ["#bbbbbb", "#ffffff", "#bbbbbb"] }}
                   transition={{ duration: total, repeat: Infinity, delay: i * CYCLE, times: [0, 0.05, 0.3] }}
                 >
                   {step}
@@ -149,11 +143,13 @@ export function Sell() {
             rel="noopener noreferrer"
             className="group mt-12 inline-flex items-center gap-2.5 text-[16px] font-semibold text-[var(--on-night)]"
           >
-            <WhatsApp className="h-5 w-5 text-[#3ddc84]" />
-            <span className="border-b border-white/25 pb-0.5 transition-colors group-hover:border-white">
+            <WhatsApp className="h-5 w-5" />
+            <span className="border-b border-white/40 pb-0.5 transition-colors group-hover:border-white">
               Prefere conversar? Fale pelo WhatsApp
             </span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
+            <span aria-hidden="true" className="text-[1.25em] leading-none transition-transform duration-300 group-hover:translate-x-1">
+              ›
+            </span>
           </a>
         </div>
 
@@ -171,7 +167,7 @@ export function Sell() {
                 <Reveal>
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="t-title">Quanto vale o seu carro?</h3>
-                    <span className="t-spec text-[var(--signal)]">Leva 30 segundos</span>
+                    <span className="t-spec text-[var(--on-night-mute)]">Leva 30 segundos</span>
                   </div>
                   <p id={ids.hint} className="mt-3 text-[17px] text-[var(--on-night-mute)]">
                     Digite a placa direto nela. Depois, a quilometragem e o seu WhatsApp. Placa de teste: {DEMO_PLATE}.
@@ -216,7 +212,7 @@ export function Sell() {
                       onChange={(event) => setKm(Number(event.target.value))}
                       aria-valuetext={`${km.toLocaleString("pt-BR")} quilômetros`}
                       className="km-range mt-6 w-full"
-                      style={{ background: `linear-gradient(90deg, var(--blue) 0 ${fill}, rgb(255 255 255 / 0.14) ${fill} 100%)` }}
+                      style={{ background: `linear-gradient(90deg, var(--blue-glow) 0 ${fill}, rgb(255 255 255 / 0.2) ${fill} 100%)` }}
                     />
                     <div className="mt-3 flex justify-between text-[13px] text-[var(--on-night-mute)]">
                       <span>0 km</span>
@@ -235,7 +231,7 @@ export function Sell() {
                       inputMode="tel"
                       autoComplete="tel"
                       placeholder="(11) 99999-9999"
-                      className="mt-4 w-full rounded-[6px] bg-white/[0.07] px-5 py-4 text-[18px] font-medium text-[var(--on-night)] outline-none ring-[var(--blue-glow)] placeholder:text-white/30 focus:ring-2"
+                      className="input mt-4 min-h-[56px] text-[17px]"
                     />
                   </div>
                 </div>
@@ -248,7 +244,7 @@ export function Sell() {
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: [0, -6, 6, -3, 0] }}
                       exit={{ opacity: 0 }}
-                      className="mt-8 text-[16px] font-medium text-[#ff8a80]"
+                      className="mt-8 text-[16px] font-medium text-[var(--error-on-night)]"
                     >
                       {error}
                     </motion.p>
@@ -256,27 +252,22 @@ export function Sell() {
                 </AnimatePresence>
 
                 <motion.button
-                  whileHover={state === "idle" ? { scale: 1.015 } : undefined}
-                  whileTap={{ scale: 0.98 }}
-                  disabled={state === "loading"}
-                  className="group mt-10 flex w-full items-center justify-between gap-4 rounded-full bg-[var(--blue)] py-2.5 pr-2.5 pl-8 text-[18px] font-semibold text-white disabled:opacity-90"
+                  whileTap={{ scale: 0.99 }}
+                  aria-busy={state === "loading"}
+                  className={`btn btn-primary btn-block mt-10 min-h-[56px] text-[15px] ${state === "loading" ? "pointer-events-none" : ""}`}
                 >
                   {state === "loading" ? (
-                    <span className="flex items-center gap-3 py-2.5">
+                    <>
                       <motion.span
+                        aria-hidden="true"
                         animate={{ rotate: 360 }}
                         transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-                        className="h-5 w-5 rounded-full border-[3px] border-white/30 border-t-white"
+                        className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white"
                       />
                       Consultando FIPE e histórico…
-                    </span>
-                  ) : (
-                    <>
-                      <span>Ver estimativa</span>
-                      <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--blue)]">
-                        <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1" />
-                      </span>
                     </>
+                  ) : (
+                    "Ver estimativa"
                   )}
                 </motion.button>
                 <p className="mt-5 text-[14px] leading-relaxed text-[var(--on-night-mute)]">
@@ -295,7 +286,7 @@ export function Sell() {
                   Placa {plate} · {km.toLocaleString("pt-BR")} km
                 </p>
                 <h3 className="t-title mt-3">Faixa estimada para o seu carro</h3>
-                <p className="mt-3 inline-flex rounded-full bg-white/[0.08] px-3 py-1 text-[13.5px] font-medium text-[var(--on-night-mute)]">
+                <p className="mt-4 inline-flex bg-white/10 px-3 py-1.5 text-[14px] font-medium text-white">
                   {car ? `${car} · mesma conta do cadastro do carro` : "Estimativa de exemplo"}
                 </p>
 
@@ -318,8 +309,8 @@ export function Sell() {
                 <p className="t-lead mx-auto mt-10 max-w-xl text-center text-[var(--on-night)]">
                   Recebemos seu contato. A gente te chama no WhatsApp em até 2 horas para marcar a avaliação.
                 </p>
-                <p className="mx-auto mt-6 flex max-w-xl gap-3 rounded-[6px] bg-white/[0.06] px-5 py-4 text-[14px] leading-relaxed text-[var(--on-night-mute)]">
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--signal)]" />
+                <p className="mx-auto mt-6 flex max-w-xl gap-3 bg-[var(--night-2)] px-5 py-4 text-[14px] leading-relaxed text-[var(--on-night-mute)]">
+                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--blue-glow)]" />
                   <span>
                     {car
                       ? "Placa de teste: Honda City EX 2018. Mesma conta do cadastro do carro (valores de exemplo). "
@@ -332,12 +323,9 @@ export function Sell() {
                   <FeTag code="FE-07 + VEI" title="Da pré-avaliação para o cadastro do carro" status="Proposta" className="-top-12 left-1/2 -translate-x-1/2" />
                   <Link
                     href={`/prototipo/vender?placa=${encodeURIComponent(plate)}&km=${km}`}
-                    className="group inline-flex items-center gap-4 rounded-full bg-[var(--blue)] py-2 pr-2 pl-7 text-[17px] font-semibold text-white transition-colors hover:bg-[#0b46b8]"
+                    className="btn btn-primary min-h-[56px]"
                   >
                     Continuar no cadastro do carro
-                    <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-[var(--blue)]">
-                      <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1" />
-                    </span>
                   </Link>
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -345,9 +333,9 @@ export function Sell() {
                     href={sellHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.08] px-7 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-white/[0.14]"
+                    className="btn btn-on-dark"
                   >
-                    <WhatsApp className="h-5 w-5 text-[#3ddc84]" /> Falar agora
+                    <WhatsApp className="h-5 w-5" /> Falar agora
                   </a>
                   <button
                     type="button"
@@ -355,7 +343,7 @@ export function Sell() {
                       setState("idle");
                       setPlate("");
                     }}
-                    className="rounded-full bg-white/[0.08] px-7 py-4 text-[16px] font-semibold transition-colors hover:bg-white/[0.14]"
+                    className="btn btn-on-dark"
                   >
                     Avaliar outro carro
                   </button>

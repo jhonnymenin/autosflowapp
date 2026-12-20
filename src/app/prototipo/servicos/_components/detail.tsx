@@ -10,7 +10,6 @@ import { waUrl as whatsappUrl } from "../../_lib/whatsapp";
 import type { Partner, Service, ServiceCategory } from "../../_data/services";
 import { FeTag, useProto } from "../../_components/shell";
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -78,10 +77,10 @@ function maskPhone(raw: string): string {
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
-const panel = "rounded-[10px] bg-[var(--paper-2)] p-6 sm:p-7";
-const sideH2 = "text-[19px] leading-tight font-semibold tracking-[-0.015em] text-[var(--ink)]";
-const fieldCls =
-  "w-full rounded-[10px] bg-[var(--paper-3)] px-4 py-3.5 text-[16px] font-medium text-[var(--ink)] outline-none ring-[var(--blue)] transition-shadow placeholder:font-normal placeholder:text-[var(--ink-mute)] focus:ring-2";
+/** Painéis da coluna lateral: degrau de tom, canto reto, sem borda (v3). */
+const panel = "bg-[var(--paper-2)] p-6 sm:p-7";
+const sideH2 = "text-[18px] leading-tight font-bold text-[var(--ink)]";
+const fieldCls = "input";
 
 /* -------------------------------------------------------------------------
    Página
@@ -109,8 +108,13 @@ export function Detail({
 
   return (
     <>
-      <section className="paper relative pt-[calc(4.75rem+2.25rem)] pb-24 sm:pb-32">
-        <FeTag code="FE-13" title="Serviços: página de detalhe" phase="Fase 2" className="top-[calc(4.75rem+0.5rem)] right-4 sm:right-8" />
+      <section className="paper relative pt-[calc(4rem+2.25rem)] pb-24 sm:pb-28">
+        <FeTag
+          code="FE-13"
+          title="Serviços: página de detalhe"
+          phase="Fase 2"
+          className="top-[calc(4rem+0.5rem)] right-4 sm:right-8"
+        />
         <div className="container-p">
           <nav aria-label="Você está em" className="text-[14px] text-[var(--ink-mute)]">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -119,7 +123,7 @@ export function Detail({
                   Início
                 </Link>
               </li>
-              <li aria-hidden="true">/</li>
+              <li aria-hidden="true">›</li>
               <li>
                 <Link href="/prototipo/servicos" className="transition-colors hover:text-[var(--ink)]">
                   Serviços
@@ -127,15 +131,18 @@ export function Detail({
               </li>
               {category && (
                 <>
-                  <li aria-hidden="true">/</li>
+                  <li aria-hidden="true">›</li>
                   <li>
-                    <Link href={`/prototipo/servicos?categoria=${category.slug}`} className="transition-colors hover:text-[var(--ink)]">
+                    <Link
+                      href={`/prototipo/servicos?categoria=${category.slug}`}
+                      className="transition-colors hover:text-[var(--ink)]"
+                    >
                       {category.label}
                     </Link>
                   </li>
                 </>
               )}
-              <li aria-hidden="true">/</li>
+              <li aria-hidden="true">›</li>
               <li aria-current="page" className="font-medium text-[var(--ink)]">
                 {service.title}
               </li>
@@ -144,28 +151,28 @@ export function Detail({
 
           {/* Título no topo: está na primeira tela. */}
           <div className="mt-6">
-            <WordReveal as="h1" inView={false} text={service.title} className="t-display text-[clamp(2.6rem,5.6vw,5.75rem)]" />
+            <WordReveal as="h1" inView={false} text={service.title} className="t-display text-[clamp(2.5rem,4.6vw,4.5rem)]" />
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease }}
               className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"
             >
-              <p className="t-lead max-w-2xl text-[var(--ink-mute)]">
+              <p className="t-lead max-w-2xl text-[var(--body)]">
                 Orçamento sem compromisso com {service.partner}. A resposta chega no seu WhatsApp.
               </p>
               <ul className="flex flex-wrap gap-2">
                 {category && (
-                  <li className="flex items-center gap-2 rounded-full bg-[var(--ink)] px-3.5 py-2 text-[14px] font-semibold text-white sm:px-4 sm:text-[15px]">
-                    <ServiceGlyph icon={category.icon} className="h-[18px] w-[18px] text-[var(--signal)]" />
+                  <li className="flex min-h-10 items-center gap-2 bg-[var(--ink)] px-3.5 text-[14px] font-semibold text-white">
+                    <ServiceGlyph icon={category.icon} className="h-[18px] w-[18px] text-[var(--blue-glow)]" />
                     {category.label}
                   </li>
                 )}
-                <li className="flex items-center gap-2 rounded-full bg-[var(--paper-3)] px-3.5 py-2 text-[14px] font-medium sm:px-4 sm:text-[15px]">
-                  <MapPin className="h-4.5 w-4.5 text-[var(--blue)]" /> {service.city}
+                <li className="flex min-h-10 items-center gap-2 bg-[var(--paper-2)] px-3.5 text-[14px] font-medium text-[var(--ink)]">
+                  <MapPin className="h-4.5 w-4.5 text-[var(--ink-mute)]" /> {service.city}
                 </li>
-                <li className="flex items-center gap-2 rounded-full bg-[var(--paper-3)] px-3.5 py-2 text-[14px] font-medium sm:px-4 sm:text-[15px]">
-                  <Clock className="h-4.5 w-4.5 text-[var(--blue)]" /> {service.duration}
+                <li className="flex min-h-10 items-center gap-2 bg-[var(--paper-2)] px-3.5 text-[14px] font-medium text-[var(--ink)]">
+                  <Clock className="h-4.5 w-4.5 text-[var(--ink-mute)]" /> {service.duration}
                 </li>
               </ul>
             </motion.div>
@@ -173,7 +180,7 @@ export function Detail({
 
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
             {/* ---------------- Coluna principal ---------------- */}
-            <div className="flex min-w-0 flex-col gap-20 lg:col-span-8">
+            <div className="flex min-w-0 flex-col gap-16 lg:col-span-8">
               <Gallery images={service.images} title={service.title} />
 
               <section aria-labelledby="sobre" className="grid gap-6 md:grid-cols-8">
@@ -183,7 +190,7 @@ export function Detail({
                   </h2>
                 </Reveal>
                 <Reveal delay={0.1} className="md:col-span-5">
-                  <p className="t-lead text-[var(--ink)]">{service.summary}</p>
+                  <p className="t-lead text-[var(--body)]">{service.summary}</p>
                 </Reveal>
               </section>
 
@@ -221,14 +228,14 @@ export function Detail({
             animate={{ y: 0 }}
             exit={{ y: "110%" }}
             transition={{ duration: 0.5, ease }}
-            className="fixed inset-x-0 bottom-0 z-40 bg-[var(--night)] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-[var(--on-night)] shadow-[0_-16px_40px_-16px_rgb(0_0_0/0.6)] lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 bg-[var(--night)] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] text-[var(--on-night)] lg:hidden"
           >
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-[13px] text-[var(--on-night-mute)]">{service.price === null ? "Preço" : "a partir de"}</p>
                 <p className="t-num text-[22px] leading-tight">{priceText(service.price)}</p>
               </div>
-              <PillButton tone="signal" size="md" magnetic={false} onClick={goToForm}>
+              <PillButton tone="blue" size="md" onClick={goToForm}>
                 Orçamento
               </PillButton>
             </div>
@@ -260,7 +267,7 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
         initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
         animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
         transition={{ duration: 1.3, delay: 0.15, ease }}
-        className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[var(--night)]"
+        className="relative aspect-[16/10] overflow-hidden bg-[var(--night)]"
         role="group"
         aria-roledescription="galeria"
         aria-label={`Fotos de ${title}`}
@@ -301,7 +308,7 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
 
         {many && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-5">
-            <span className="pointer-events-auto rounded-full bg-[var(--night)] px-3.5 py-2 text-[14px] font-medium text-white">
+            <span className="pointer-events-auto bg-[var(--night)] px-3 py-2 text-[14px] font-medium text-white">
               Foto {index + 1} de {images.length}
             </span>
             <span className="pointer-events-auto flex gap-2">
@@ -310,7 +317,7 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
                 whileTap={{ scale: 0.9 }}
                 onClick={() => go(index - 1)}
                 aria-label="Foto anterior"
-                className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--ink)] transition-colors hover:bg-[var(--signal)]"
+                className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--ink)] transition-colors hover:bg-[var(--paper-3)]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </motion.button>
@@ -319,7 +326,7 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
                 whileTap={{ scale: 0.9 }}
                 onClick={() => go(index + 1)}
                 aria-label="Próxima foto"
-                className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--ink)] transition-colors hover:bg-[var(--signal)]"
+                className="grid h-12 w-12 place-items-center rounded-full bg-white text-[var(--ink)] transition-colors hover:bg-[var(--paper-3)]"
               >
                 <ChevronRight className="h-5 w-5" />
               </motion.button>
@@ -337,7 +344,7 @@ function Gallery({ images, title }: { images: string[]; title: string }) {
               aria-pressed={i === index}
               aria-label={`Foto ${i + 1} de ${images.length}`}
               onClick={() => go(i)}
-              className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--night)]"
+              className="relative aspect-[16/10] overflow-hidden bg-[var(--night)]"
             >
               <Image
                 src={src}
@@ -380,25 +387,15 @@ function CheckSection({ id, title, items, muted = false }: { id: string; title: 
         whileInView="show"
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } } }}
-        className="mt-6 flex flex-col"
+        className="mt-6 flex flex-col border-t border-[var(--hairline)]"
       >
         {items.map((item) => (
           <motion.li
             key={item}
             variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { duration: 0.5, ease } } }}
-            className="flex items-start gap-4 py-3 text-[17px] leading-snug text-[var(--ink)]"
+            className="flex items-start gap-3.5 border-b border-[var(--hairline)] py-4 text-[16px] leading-snug text-[var(--ink)]"
           >
-            <motion.span
-              variants={{
-                hidden: { scale: 0, rotate: -45 },
-                show: { scale: 1, rotate: 0, transition: { type: "spring", stiffness: 500, damping: 18 } },
-              }}
-              className={`mt-px grid h-7 w-7 shrink-0 place-items-center rounded-full ${
-                muted ? "bg-[var(--paper-3)] text-[var(--ink)]" : "bg-[var(--blue)] text-white"
-              }`}
-            >
-              <Check className="h-4 w-4" />
-            </motion.span>
+            <Check className={`mt-0.5 h-5 w-5 shrink-0 ${muted ? "text-[var(--ink-mute)]" : "text-[var(--blue)]"}`} />
             {item}
           </motion.li>
         ))}
@@ -423,7 +420,7 @@ function HowItWorks() {
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
 
   return (
-    <section aria-labelledby="como-funciona" className="rounded-[10px] bg-[var(--night)] p-7 text-[var(--on-night)] sm:p-10">
+    <section aria-labelledby="como-funciona" className="bg-[var(--paper-2)] p-7 text-[var(--ink)] sm:p-10">
       <Reveal>
         <h2 id="como-funciona" className="t-title">
           Como funciona
@@ -431,17 +428,20 @@ function HowItWorks() {
       </Reveal>
       <ol ref={ref} className="relative mt-10 grid gap-10 pl-12 sm:grid-cols-3 sm:gap-8 sm:pt-12 sm:pl-0">
         {/* Trilho e rastro de luz (horizontal no desktop, vertical no celular). */}
-        <span aria-hidden="true" className="absolute top-[11px] right-[14%] left-[13px] hidden h-[3px] rounded-full bg-white/10 sm:block" />
+        <span
+          aria-hidden="true"
+          className="absolute top-[5px] right-[14%] left-[6px] hidden h-[2px] bg-[var(--hairline-strong)] sm:block"
+        />
         <motion.span
           aria-hidden="true"
           style={{ scaleX: line }}
-          className="absolute top-[11px] right-[14%] left-[13px] hidden h-[3px] origin-left rounded-full bg-[linear-gradient(90deg,var(--blue),var(--blue-glow),#fff)] sm:block"
+          className="absolute top-[5px] right-[14%] left-[6px] hidden h-[2px] origin-left bg-[var(--blue)] sm:block"
         />
-        <span aria-hidden="true" className="absolute top-3 bottom-6 left-[11px] w-[3px] rounded-full bg-white/10 sm:hidden" />
+        <span aria-hidden="true" className="absolute top-2 bottom-6 left-[5px] w-[2px] bg-[var(--hairline-strong)] sm:hidden" />
         <motion.span
           aria-hidden="true"
           style={{ scaleY: line }}
-          className="absolute top-3 bottom-6 left-[11px] w-[3px] origin-top rounded-full bg-[var(--blue-glow)] sm:hidden"
+          className="absolute top-2 bottom-6 left-[5px] w-[2px] origin-top bg-[var(--blue)] sm:hidden"
         />
         {steps.map((step, i) => (
           <motion.li
@@ -454,12 +454,10 @@ function HowItWorks() {
           >
             <span
               aria-hidden="true"
-              className="absolute top-0 -left-12 grid h-[25px] w-[25px] place-items-center rounded-full bg-[var(--night)] ring-[3px] ring-[var(--blue-glow)] sm:-top-12 sm:left-0"
-            >
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--signal)]" />
-            </span>
-            <h3 className="text-[19px] leading-snug font-semibold">{step.title}</h3>
-            <p className="mt-2 text-[16px] leading-relaxed text-[var(--on-night-mute)]">{step.text}</p>
+              className="absolute top-0.5 -left-12 h-3 w-3 rounded-full bg-[var(--blue)] sm:-top-12 sm:left-0"
+            />
+            <h3 className="text-[18px] leading-snug font-bold">{step.title}</h3>
+            <p className="mt-2 text-[16px] leading-relaxed text-[var(--body)]">{step.text}</p>
           </motion.li>
         ))}
       </ol>
@@ -496,25 +494,25 @@ function Faq({ service }: { service: Service }) {
           Perguntas frequentes
         </h2>
       </Reveal>
-      <div className="mt-6 flex flex-col gap-2">
+      <div className="mt-6 flex flex-col border-t border-[var(--hairline)]">
         {faqs.map((faq, index) => {
           const expanded = open === index;
           const panelId = `${baseId}-p${index}`;
           return (
-            <div key={faq.q} className={`rounded-[10px] transition-colors ${expanded ? "bg-[var(--paper-2)]" : "hover:bg-[var(--paper-2)]"}`}>
+            <div key={faq.q} className="border-b border-[var(--hairline)]">
               <h3>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onClick={() => setOpen(expanded ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[19px] font-semibold tracking-[-0.01em] text-[var(--ink)]"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left text-[18px] font-semibold text-[var(--ink)] transition-colors hover:text-[var(--blue)] focus-visible:-outline-offset-2"
                 >
                   {faq.q}
                   <motion.span
                     animate={{ rotate: expanded ? 180 : 0 }}
                     transition={{ duration: 0.4, ease }}
-                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${expanded ? "bg-[var(--ink)] text-white" : "bg-[var(--paper-3)]"}`}
+                    className="grid h-9 w-9 shrink-0 place-items-center text-[var(--ink)]"
                   >
                     <ChevronDown className="h-4.5 w-4.5" />
                   </motion.span>
@@ -531,7 +529,7 @@ function Faq({ service }: { service: Service }) {
                     transition={{ duration: 0.45, ease }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-2xl px-5 pb-6 text-[17px] leading-relaxed text-[var(--ink-mute)]">{faq.a}</p>
+                    <p className="max-w-2xl pb-6 text-[16px] leading-relaxed text-[var(--body)]">{faq.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -578,20 +576,23 @@ function OrderCard({ service, nameId }: { service: Service; nameId: string }) {
     `Veículo: ${vehicle.trim() || "informo depois"}`,
   ].join("\n");
 
-  const inputCls = (field: "name" | "phone") => `${fieldCls} ${error?.field === field ? "ring-2 ring-[#c0262d]" : ""}`;
+  const inputCls = (field: "name" | "phone") => (error?.field === field ? `${fieldCls} border-[var(--error)]` : fieldCls);
 
   return (
-    <section aria-labelledby="orcamento" className="relative overflow-hidden rounded-[10px] bg-white p-6 sm:p-7">
+    <section
+      aria-labelledby="orcamento"
+      className="relative overflow-hidden border border-[var(--hairline-strong)] bg-white p-6 sm:p-7"
+    >
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="t-num text-[clamp(2.4rem,3.4vw,3.2rem)] leading-none text-[var(--ink)]">{priceText(service.price)}</span>
         {service.price !== null && <span className="text-[15px] text-[var(--ink-mute)]">a partir de</span>}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] text-[var(--ink-mute)]">
         <span className="flex items-center gap-1.5">
-          <MapPin className="h-4 w-4 text-[var(--blue)]" /> {service.city}
+          <MapPin className="h-4 w-4" /> {service.city}
         </span>
         <span className="flex items-center gap-1.5">
-          <Clock className="h-4 w-4 text-[var(--blue)]" /> {service.duration}
+          <Clock className="h-4 w-4" /> {service.duration}
         </span>
       </p>
 
@@ -609,23 +610,22 @@ function OrderCard({ service, nameId }: { service: Service; nameId: string }) {
               initial={{ scale: 0, rotate: -40 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 380, damping: 14 }}
-              className="grid h-14 w-14 place-items-center rounded-full bg-[var(--signal)] text-[var(--ink)]"
+              className="grid h-14 w-14 place-items-center rounded-full bg-[var(--blue)] text-white"
             >
               <Check className="h-7 w-7" />
             </motion.span>
             <h2 id="orcamento" className="t-title mt-5">
               Pedido enviado.
             </h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-[var(--ink-mute)]">
+            <p className="mt-3 text-[16px] leading-relaxed text-[var(--body)]">
               O parceiro responde pelo WhatsApp. No produto, o pedido cai no admin com status “novo”.
             </p>
             <motion.a
               href={whatsappUrl(message)}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#0f7a40] py-4 text-[16px] font-semibold text-white"
+              whileTap={{ scale: 0.985 }}
+              className="btn btn-primary btn-block mt-6"
             >
               <WhatsApp className="h-5 w-5" /> Abrir conversa no WhatsApp
             </motion.a>
@@ -660,7 +660,14 @@ function OrderCard({ service, nameId }: { service: Service; nameId: string }) {
               <label htmlFor={nameId} className="text-[14px] font-semibold text-[var(--ink)]">
                 Nome
               </label>
-              <input id={nameId} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" aria-invalid={error?.field === "name"} className={inputCls("name")} />
+              <input
+                id={nameId}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                autoComplete="name"
+                aria-invalid={error?.field === "name"}
+                className={inputCls("name")}
+              />
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor={phoneId} className="text-[14px] font-semibold text-[var(--ink)]">
@@ -681,17 +688,29 @@ function OrderCard({ service, nameId }: { service: Service; nameId: string }) {
               <label htmlFor={vehicleId} className="text-[14px] font-semibold text-[var(--ink)]">
                 Seu veículo <span className="font-normal text-[var(--ink-mute)]">(opcional)</span>
               </label>
-              <input id={vehicleId} value={vehicle} onChange={(event) => setVehicle(event.target.value)} placeholder="Ex.: Onix 2020" className={fieldCls} />
-            </div>
-            <label htmlFor={consentId} className="flex cursor-pointer items-start gap-3 text-[15px] leading-snug text-[var(--ink)]">
               <input
-                id={consentId}
-                type="checkbox"
-                checked={consent}
-                onChange={(event) => setConsent(event.target.checked)}
-                aria-invalid={error?.field === "consent"}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#1460f2]"
+                id={vehicleId}
+                value={vehicle}
+                onChange={(event) => setVehicle(event.target.value)}
+                placeholder="Ex.: Onix 2020"
+                className={fieldCls}
               />
+            </div>
+            <label
+              htmlFor={consentId}
+              className="flex cursor-pointer items-start gap-3 text-[15px] leading-snug text-[var(--ink)]"
+            >
+              <span className="relative mt-0.5 grid h-5 w-5 shrink-0 place-items-center">
+                <input
+                  id={consentId}
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(event) => setConsent(event.target.checked)}
+                  aria-invalid={error?.field === "consent"}
+                  className="peer h-5 w-5 cursor-pointer appearance-none border border-[#8f8f8f] bg-white transition-colors checked:border-[var(--blue)] checked:bg-[var(--blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)] aria-invalid:border-[var(--error)]"
+                />
+                <Check className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 peer-checked:opacity-100" />
+              </span>
               Aceito que a AutosFlow passe meu contato ao parceiro.
             </label>
             <AnimatePresence>
@@ -703,16 +722,16 @@ function OrderCard({ service, nameId }: { service: Service; nameId: string }) {
                   animate={{ opacity: 1, height: "auto", x: [0, -6, 6, -3, 0] }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="text-[14.5px] font-medium text-[#b42318]"
+                  className="text-[14px] font-medium text-[var(--error)]"
                 >
                   {error.message}
                 </motion.p>
               )}
             </AnimatePresence>
-            <PillButton type="submit" tone="blue" magnetic={false} aria-busy={status === "loading"} className="mt-1 w-full justify-between">
+            <PillButton type="submit" tone="blue" aria-busy={status === "loading"} className="btn-block mt-1">
               {status === "loading" ? (
                 <span className="flex items-center gap-2.5">
-                  <span className="h-5 w-5 animate-spin rounded-full border-[3px] border-white/30 border-t-white" />
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                   Enviando…
                 </span>
               ) : (
@@ -742,10 +761,9 @@ function ContactCard({ partner }: { partner: Partner }) {
       <div className="mt-4 flex flex-col gap-2.5">
         <motion.button
           type="button"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.97 }}
+          whileTap={{ scale: 0.985 }}
           onClick={() => toast("Abriria o WhatsApp do parceiro com a mensagem pronta.")}
-          className="flex items-center justify-center gap-2 rounded-full bg-[#0f7a40] py-3.5 font-semibold text-white"
+          className="btn btn-ink btn-block"
         >
           <WhatsApp className="h-5 w-5" /> Chamar no WhatsApp
         </motion.button>
@@ -758,9 +776,9 @@ function ContactCard({ partner }: { partner: Partner }) {
               animate={{ opacity: 1, rotateX: 0 }}
               transition={{ duration: 0.45, ease }}
               onClick={() => toast(`No celular, abriria o discador com ${partner.phone}.`)}
-              className="flex items-center justify-center gap-2 rounded-full bg-[var(--ink)] py-3.5 font-semibold text-white"
+              className="btn btn-secondary btn-block"
             >
-              <Phone className="h-5 w-5 text-[var(--signal)]" /> Ligar <span className="tnum">{partner.phone}</span>
+              <Phone className="h-5 w-5 text-[var(--blue)]" /> Ligar <span className="tnum">{partner.phone}</span>
             </motion.button>
           ) : (
             <motion.button
@@ -769,7 +787,7 @@ function ContactCard({ partner }: { partner: Partner }) {
               exit={{ opacity: 0, rotateX: 80 }}
               transition={{ duration: 0.25 }}
               onClick={() => setShowPhone(true)}
-              className="flex items-center justify-center gap-2 rounded-full bg-[var(--paper-3)] py-3.5 font-semibold text-[var(--ink)] transition-colors hover:bg-[#d8d4cb]"
+              className="btn btn-secondary btn-block"
             >
               <Phone className="h-5 w-5 text-[var(--blue)]" /> Ver telefone
             </motion.button>
@@ -783,7 +801,7 @@ function ContactCard({ partner }: { partner: Partner }) {
 
 function IllustratedMap({ pin }: { pin: [number, number] }) {
   return (
-    <div className="relative aspect-[5/3] overflow-hidden rounded-[6px] bg-[#dedad2]">
+    <div className="relative aspect-[5/3] overflow-hidden bg-[#e9e9e9]">
       <svg viewBox="0 0 400 240" className="absolute inset-0 h-full w-full" aria-hidden="true">
         {[
           [14, 14, 96, 58],
@@ -799,14 +817,26 @@ function IllustratedMap({ pin }: { pin: [number, number] }) {
           [222, 150, 70, 76],
           [308, 174, 80, 52],
         ].map(([x, y, w, h]) => (
-          <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="3" fill="#cfcac0" />
+          <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} fill="#d9d9d9" />
         ))}
-        <rect x="90" y="88" width="116" height="46" rx="3" fill="#c3d3b8" />
-        <g stroke="#f7f6f3" strokeWidth="9" strokeLinecap="round" fill="none">
+        <rect x="90" y="88" width="116" height="46" fill="#cfd9cb" />
+        <g stroke="#ffffff" strokeWidth="9" strokeLinecap="square" fill="none">
           <path d="M0 80h400M0 162h400M118 0v240M214 0v240M300 0v240" />
         </g>
-        <path d="M-10 214 C 90 190, 150 130, 230 120 S 360 70, 420 40" stroke="#0b0f17" strokeWidth="16" fill="none" strokeLinecap="round" />
-        <path d="M-10 214 C 90 190, 150 130, 230 120 S 360 70, 420 40" stroke="#ffd60a" strokeWidth="2" strokeDasharray="10 10" fill="none" />
+        <path
+          d="M-10 214 C 90 190, 150 130, 230 120 S 360 70, 420 40"
+          stroke="#262626"
+          strokeWidth="16"
+          fill="none"
+          strokeLinecap="butt"
+        />
+        <path
+          d="M-10 214 C 90 190, 150 130, 230 120 S 360 70, 420 40"
+          stroke="#ffffff"
+          strokeWidth="2"
+          strokeDasharray="10 10"
+          fill="none"
+        />
       </svg>
       <span className="absolute -translate-x-1/2 -translate-y-full" style={{ left: `${pin[0]}%`, top: `${pin[1]}%` }}>
         <span className="ping absolute bottom-0 left-1/2 -ml-3 h-6 w-6 rounded-full bg-[var(--blue)]/40" />
@@ -815,12 +845,14 @@ function IllustratedMap({ pin }: { pin: [number, number] }) {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 320, damping: 14, delay: 0.2 }}
-          className="relative grid h-10 w-10 place-items-center rounded-full rounded-br-none bg-[var(--blue)] text-white shadow-[0_10px_20px_-8px_rgb(20_96_242/0.7)] [transform:rotate(45deg)]"
+          className="relative grid h-10 w-10 place-items-center rounded-full rounded-br-none bg-[var(--blue)] text-white [transform:rotate(45deg)]"
         >
           <MapPin className="h-5 w-5 -rotate-45" />
         </motion.span>
       </span>
-      <span className="absolute bottom-2.5 left-2.5 rounded-full bg-[var(--night)] px-3 py-1.5 text-[13px] font-medium text-white">Mapa ilustrativo</span>
+      <span className="absolute bottom-0 left-0 bg-[var(--night)] px-2.5 py-1.5 text-[13px] font-medium text-white">
+        Mapa ilustrativo
+      </span>
     </div>
   );
 }
@@ -835,7 +867,7 @@ function AddressCard({ partner }: { partner: Partner }) {
       <div className="mt-4">
         <IllustratedMap pin={partner.pin} />
       </div>
-      <address className="mt-4 text-[16px] leading-relaxed text-[var(--ink)] not-italic">
+      <address className="mt-4 text-[15px] leading-relaxed text-[var(--ink)] not-italic">
         <span className="font-semibold">{partner.name}</span>
         <br />
         {partner.street}, {partner.district}
@@ -849,7 +881,7 @@ function AddressCard({ partner }: { partner: Partner }) {
           type="button"
           whileTap={{ scale: 0.96 }}
           onClick={() => toast("Abriria o endereço no Google Maps (endereço de exemplo).")}
-          className="rounded-full bg-[var(--ink)] py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[var(--blue)]"
+          className="btn btn-ink btn-sm px-3"
         >
           Abrir no Maps
         </motion.button>
@@ -857,7 +889,7 @@ function AddressCard({ partner }: { partner: Partner }) {
           type="button"
           whileTap={{ scale: 0.96 }}
           onClick={() => toast("Traçaria a rota a partir da sua localização, se você permitir.")}
-          className="rounded-full bg-[var(--paper-3)] py-3 text-[15px] font-semibold text-[var(--ink)] transition-colors hover:bg-[#d8d4cb]"
+          className="btn btn-secondary btn-sm px-3"
         >
           Traçar rota
         </motion.button>
@@ -892,31 +924,31 @@ function HoursCard({ partner }: { partner: Partner }) {
             <motion.span
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold ${
-                open ? "bg-[#dff3e8] text-[#0c6b42]" : "bg-[#f8e2df] text-[#a1262b]"
+              className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 text-[13px] font-semibold ${
+                open ? "bg-[var(--success-tint)] text-[var(--success)]" : "bg-[var(--error-tint)] text-[var(--error)]"
               }`}
             >
-              <span className={`relative h-2 w-2 rounded-full ${open ? "bg-[#0f9d63]" : "bg-[#c0262d]"}`}>
-                {open && <span className="ping absolute inset-0 rounded-full bg-[#0f9d63]" />}
+              <span className={`relative h-2 w-2 rounded-full ${open ? "bg-[var(--success)]" : "bg-[var(--error)]"}`}>
+                {open && <span className="ping absolute inset-0 rounded-full bg-[var(--success)]" />}
               </span>
               {open ? "Aberto agora" : "Fechado agora"}
             </motion.span>
           )}
         </AnimatePresence>
       </div>
-      <dl className="mt-4 flex flex-col gap-1">
+      <dl className="mt-4 flex flex-col border-t border-[var(--hairline-strong)]">
         {hourRows(partner).map((row) => {
           const today = now ? row.days.includes(now.day) : false;
           return (
             <div
               key={row.label}
-              className={`flex items-center justify-between rounded-[8px] px-3 py-2.5 text-[15.5px] ${
-                today ? "bg-[var(--paper-3)] font-semibold text-[var(--ink)]" : "text-[var(--ink-mute)]"
+              className={`flex items-center justify-between border-b border-[var(--hairline-strong)] py-3 text-[15px] ${
+                today ? "font-semibold text-[var(--ink)]" : "text-[var(--body)]"
               }`}
             >
               <dt>
                 {row.label}
-                {today && <span className="ml-2 text-[13px] font-semibold text-[#0b46b8]">hoje</span>}
+                {today && <span className="ml-2 text-[13px] font-semibold text-[var(--blue)]">hoje</span>}
               </dt>
               <dd className="tnum">{row.value}</dd>
             </div>
@@ -941,9 +973,11 @@ function PartnerCard({ partner }: { partner: Partner }) {
         Sobre o parceiro
       </h2>
       <div className="flex items-center gap-4">
-        <span className="t-num grid h-14 w-14 shrink-0 place-items-center rounded-[6px] bg-[var(--night)] text-[18px] text-[var(--signal)]">{initials}</span>
+        <span className="t-num grid h-14 w-14 shrink-0 place-items-center bg-[var(--night)] text-[18px] text-white">
+          {initials}
+        </span>
         <div>
-          <p className="text-[17px] font-semibold text-[var(--ink)]">{partner.name}</p>
+          <p className="text-[17px] font-bold text-[var(--ink)]">{partner.name}</p>
           <p className="text-[15px] text-[var(--ink-mute)]">
             {partner.city} · parceiro desde {partner.since}
           </p>
@@ -952,9 +986,8 @@ function PartnerCard({ partner }: { partner: Partner }) {
       <p className="mt-4 flex items-center gap-2 text-[15px] font-medium text-[var(--ink)]">
         <Shield className="h-5 w-5 text-[var(--blue)]" /> Parceiro verificado AutosFlow
       </p>
-      <Link href={`/prototipo/servicos?q=${encodeURIComponent(partner.name)}`} className="group mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--blue)]">
+      <Link href={`/prototipo/servicos?q=${encodeURIComponent(partner.name)}`} className="link-caps mt-5 text-[var(--ink)]">
         Ver outros serviços deste parceiro
-        <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
       </Link>
     </section>
   );
@@ -966,19 +999,30 @@ function PartnerCard({ partner }: { partner: Partner }) {
 
 function Related({ services }: { services: Service[] }) {
   const railRef = useRef<HTMLUListElement>(null);
-  const scroll = (direction: number) => railRef.current?.scrollBy({ left: direction * railRef.current.clientWidth * 0.8, behavior: "smooth" });
+  const scroll = (direction: number) =>
+    railRef.current?.scrollBy({ left: direction * railRef.current.clientWidth * 0.8, behavior: "smooth" });
 
   if (services.length === 0) return null;
 
   return (
-    <section aria-label="Serviços relacionados" className="mt-28 sm:mt-36">
+    <section aria-label="Serviços relacionados" className="mt-24 sm:mt-28">
       <div className="flex items-end justify-between gap-4">
-        <WordReveal as="h2" text="Serviços relacionados" className="t-display text-[clamp(2.2rem,4.4vw,4.5rem)]" />
+        <WordReveal as="h2" text="Serviços relacionados" className="t-display" />
         <div className="flex gap-2 lg:hidden">
-          <button type="button" onClick={() => scroll(-1)} aria-label="Anteriores" className="grid h-11 w-11 place-items-center rounded-full bg-[var(--paper-3)] text-[var(--ink)]">
+          <button
+            type="button"
+            onClick={() => scroll(-1)}
+            aria-label="Anteriores"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--hairline-strong)] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+          >
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <button type="button" onClick={() => scroll(1)} aria-label="Próximos" className="grid h-11 w-11 place-items-center rounded-full bg-[var(--paper-3)] text-[var(--ink)]">
+          <button
+            type="button"
+            onClick={() => scroll(1)}
+            aria-label="Próximos"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--hairline-strong)] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+          >
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>

@@ -48,7 +48,7 @@ function inBand(value: number, band: { min?: number; max?: number }) {
 
 /**
  * Nova home (protótipo), bloco a bloco como no material de apoio de
- * 23/11/2026 (FE-01 a FE-11), com o visual da direção "Fluxo" (DESIGN.md).
+ * 23/11/2026 (FE-01 a FE-11), com o visual da v3 "Precisão" (DESIGN.md).
  */
 export default function PrototypeHome() {
   const tiles = carsByBody().map((entry) => ({

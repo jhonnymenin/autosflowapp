@@ -24,7 +24,7 @@ export function AccountPage({
 }) {
   const max = width === "narrow" ? "max-w-[34rem]" : width === "wide" ? "max-w-[56rem]" : "max-w-[78rem]";
   return (
-    <div className="paper min-h-[80svh] pt-[calc(4.75rem+3rem)] pb-28 sm:pt-[calc(4.75rem+4.5rem)]">
+    <div className="soft min-h-[80svh] pt-[calc(4rem+3rem)] pb-24 sm:pt-[calc(4rem+4.5rem)]">
       <div className={`container-p mx-auto ${max}`}>{children}</div>
     </div>
   );
@@ -37,7 +37,7 @@ export function PageTitle({ title, lead, className }: { title: string; lead?: Re
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease }}
-        className="t-display text-[clamp(2.2rem,4.4vw,3.6rem)]"
+        className="t-display text-[clamp(2rem,3.4vw,3rem)]"
       >
         {title}
       </motion.h1>
@@ -46,7 +46,7 @@ export function PageTitle({ title, lead, className }: { title: string; lead?: Re
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08, ease }}
-          className="mt-4 text-[17px] leading-relaxed text-[var(--ink-mute)]"
+          className="t-lead mt-4 text-[var(--body)]"
         >
           {lead}
         </motion.p>
@@ -56,7 +56,7 @@ export function PageTitle({ title, lead, className }: { title: string; lead?: Re
 }
 
 export function Card({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-[16px] bg-white p-6 sm:p-8 ${className ?? ""}`}>{children}</div>;
+  return <div className={`bg-white p-6 sm:p-10 ${className ?? ""}`}>{children}</div>;
 }
 
 /** Campo com rótulo, dica e erro embaixo, em linguagem comum (ACE-01). */
@@ -80,23 +80,21 @@ export function Field({
   const describedBy = error ? errorId : hint ? hintId : undefined;
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[14px] font-semibold">
+      <label htmlFor={id} className="text-[14px] font-semibold text-[var(--ink)]">
         {label} {optional && <span className="font-normal text-[var(--ink-mute)]">(opcional)</span>}
       </label>
       {children({
         id,
         "aria-invalid": !!error,
         "aria-describedby": describedBy,
-        className: `w-full rounded-[12px] bg-[var(--paper)] px-4 py-3.5 text-[17px] font-medium outline-none transition-shadow placeholder:text-[#8a8a85] focus:ring-2 disabled:cursor-not-allowed disabled:opacity-55 ${
-          error ? "ring-2 ring-[#b42318]" : "ring-[var(--blue)]"
-        }`,
+        className: "input",
       })}
       {error ? (
-        <p id={errorId} className="text-[14px] font-medium text-[#b42318]">
+        <p id={errorId} className="text-[14px] font-medium text-[var(--error)]">
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-[13.5px] text-[var(--ink-mute)]">
+        <p id={hintId} className="text-[14px] text-[var(--ink-mute)]">
           {hint}
         </p>
       ) : null}
@@ -122,11 +120,11 @@ export function Checkbox({
           type="checkbox"
           checked={checked}
           onChange={(event) => onChange(event.target.checked)}
-          className="peer h-6 w-6 cursor-pointer appearance-none rounded-[7px] bg-[var(--paper)] ring-1 ring-[#c4c4bf] transition-colors checked:bg-[var(--blue)] checked:ring-[var(--blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]"
+          className="peer h-6 w-6 cursor-pointer appearance-none border border-[#8f8f8f] bg-white transition-colors checked:border-[var(--blue)] checked:bg-[var(--blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]"
         />
         <Check className="pointer-events-none absolute h-4 w-4 text-white opacity-0 peer-checked:opacity-100" />
       </span>
-      <label htmlFor={id} className="cursor-pointer text-[15.5px] leading-snug">
+      <label htmlFor={id} className="cursor-pointer text-[15px] leading-snug text-[var(--body)]">
         {children}
       </label>
     </div>
@@ -154,18 +152,16 @@ export function SubmitButton({
       type={type}
       onClick={onClick}
       disabled={disabled || busy}
-      whileTap={{ scale: disabled || busy ? 1 : 0.97 }}
+      whileTap={{ scale: disabled || busy ? 1 : 0.985 }}
       aria-busy={busy}
-      className={`flex w-full items-center justify-center gap-3 rounded-full py-4 text-[17px] font-semibold text-white transition-[background-color,opacity] disabled:cursor-not-allowed disabled:opacity-45 ${
-        tone === "blue" ? "bg-[var(--blue)] hover:bg-[#0b46b8]" : "bg-[var(--ink)] hover:bg-[#1f2633]"
-      }`}
+      className={`btn btn-block ${tone === "blue" ? "btn-primary" : "btn-ink"}`}
     >
       {busy && (
         <motion.span
           aria-hidden="true"
           animate={{ rotate: 360 }}
           transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
-          className="h-5 w-5 rounded-full border-[3px] border-white/30 border-t-white"
+          className="h-4 w-4 rounded-full border-2 border-current/30 border-t-current"
         />
       )}
       {children}
@@ -175,7 +171,7 @@ export function SubmitButton({
 
 /** Nota de protótipo: deixa claro o que é simulação. */
 export function ProtoNote({ children }: { children: React.ReactNode }) {
-  return <p className="mt-5 rounded-[12px] bg-[#fff3d6] px-4 py-3 text-[14px] leading-relaxed text-[#6b4500]">{children}</p>;
+  return <p className="mt-5 bg-[var(--blue-tint)] px-4 py-3 text-[14px] leading-relaxed text-[var(--ink)]">{children}</p>;
 }
 
 /* -------------------------------------------------------------------------
@@ -220,10 +216,10 @@ export function RequireSession({
       <AccountPage>
         <Card className="text-center">
           <h1 className="t-title">Sua sessão terminou</h1>
-          <p className="mt-3 text-[17px] text-[var(--ink-mute)]">Por segurança, tiramos seus dados da tela.</p>
+          <p className="mt-3 text-[17px] text-[var(--body)]">Por segurança, tiramos seus dados da tela.</p>
           <Link
             href={`/prototipo/entrar?next=${encodeURIComponent(pathname)}`}
-            className="mt-7 inline-flex rounded-full bg-[var(--blue)] px-8 py-4 text-[17px] font-semibold text-white"
+            className="btn btn-primary mt-7"
           >
             Entrar
           </Link>
@@ -236,9 +232,9 @@ export function RequireSession({
     return (
       <AccountPage>
         <div aria-busy="true" aria-label="Carregando" className="flex flex-col gap-4">
-          <div className="h-12 w-2/3 animate-pulse rounded-[12px] bg-[var(--paper-3)]" />
-          <div className="h-5 w-1/2 animate-pulse rounded-[8px] bg-[var(--paper-3)]" />
-          <div className="mt-6 h-64 animate-pulse rounded-[16px] bg-white" />
+          <div className="h-12 w-2/3 animate-pulse bg-[var(--paper-3)]" />
+          <div className="h-5 w-1/2 animate-pulse bg-[var(--paper-3)]" />
+          <div className="mt-6 h-64 animate-pulse bg-white" />
         </div>
       </AccountPage>
     );

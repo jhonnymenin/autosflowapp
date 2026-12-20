@@ -9,19 +9,26 @@ import { statusLabels, timelineIndex, type ProtoListing } from "../../_lib/sessi
 import { Calendar, Check, Clock } from "../icons";
 import { formatInspection, money } from "./data";
 
-const tone: Record<ProtoListing["status"], string> = {
-  "aguardando-agendamento": "bg-[var(--paper)] text-[var(--ink)]",
-  "vistoria-agendada": "bg-[#e3ecff] text-[#0b46b8]",
-  "laudo-em-analise": "bg-[#fff3d6] text-[#6b4500]",
-  anunciado: "bg-[#e1f4e8] text-[#0f5e33]",
-  vendido: "bg-[var(--ink)] text-white",
+/** Cor só no ponto: cinza esperando a equipe, azul em andamento, verde no ar, tinta vendido. */
+const dot: Record<ProtoListing["status"], string> = {
+  "aguardando-agendamento": "bg-[var(--ink-soft)]",
+  "vistoria-agendada": "bg-[var(--blue)]",
+  "laudo-em-analise": "bg-[var(--blue)]",
+  anunciado: "bg-[var(--success)]",
+  vendido: "bg-[var(--ink)]",
 };
 
 export function StatusPill({ status }: { status: ProtoListing["status"] }) {
   const done = status === "vendido";
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13.5px] font-semibold ${tone[status]}`}>
-      {done ? <Check className="h-3.5 w-3.5" /> : status === "aguardando-agendamento" ? <Clock className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}
+    <span className="inline-flex items-center gap-2 border border-[var(--hairline-strong)] bg-white px-2.5 py-1 text-[13px] font-semibold text-[var(--ink)]">
+      {done ? (
+        <Check className="h-3.5 w-3.5" />
+      ) : status === "aguardando-agendamento" ? (
+        <Clock className="h-3.5 w-3.5 text-[var(--ink-mute)]" />
+      ) : (
+        <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dot[status]}`} />
+      )}
       {statusLabels[status]}
     </span>
   );
@@ -36,7 +43,7 @@ export function inspectionText(listing: ProtoListing): string {
 
 export function InspectionDate({ listing, className }: { listing: ProtoListing; className?: string }) {
   return (
-    <p className={`flex items-center gap-2 text-[15px] ${listing.inspectionAt ? "font-semibold" : "text-[var(--ink-mute)]"} ${className ?? ""}`}>
+    <p className={`flex items-center gap-2 text-[15px] ${listing.inspectionAt ? "font-semibold text-[var(--ink)]" : "text-[var(--ink-mute)]"} ${className ?? ""}`}>
       <Calendar className="h-4 w-4 shrink-0" />
       {inspectionText(listing)}
     </p>
@@ -51,15 +58,15 @@ export function EstimateLine({ listing, onNight }: { listing: ProtoListing; onNi
   return (
     <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
       <p className="text-[15px]">
-        <span className={onNight ? "text-white/70" : "text-[var(--ink-mute)]"}>Faixa estimada </span>
+        <span className={onNight ? "text-[var(--on-night-mute)]" : "text-[var(--ink-mute)]"}>Faixa estimada </span>
         <span className="t-num">
           {money(v.min)} a {money(v.max)}
         </span>
       </p>
       <p className="text-[15px]">
-        <span className={onNight ? "text-white/70" : "text-[var(--ink-mute)]"}>Fica para você, cerca de </span>
+        <span className={onNight ? "text-[var(--on-night-mute)]" : "text-[var(--ink-mute)]"}>Fica para você, cerca de </span>
         <span className="t-num">{money(v.net)}</span>
-        <span className={onNight ? "text-white/70" : "text-[var(--ink-mute)]"}> (estimativa)</span>
+        <span className={onNight ? "text-[var(--on-night-mute)]" : "text-[var(--ink-mute)]"}> (estimativa)</span>
       </p>
     </div>
   );

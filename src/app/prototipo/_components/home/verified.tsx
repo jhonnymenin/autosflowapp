@@ -26,17 +26,8 @@ export function Verified() {
   const run = seen || !!reduce;
 
   return (
-    <section ref={ref} aria-labelledby="verified-titulo" className="night grain relative overflow-hidden py-16 sm:py-20">
+    <section ref={ref} aria-labelledby="verified-titulo" className="night relative overflow-hidden py-16 sm:py-20">
       <FeTag code="FE-09" title="Selo Verified como banner de separação" className="left-4 top-4 sm:left-10" />
-
-      {/* Rastro de luz que cruza o banner quando ele aparece. */}
-      <motion.span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-0 h-[2px] w-[45vw] bg-[linear-gradient(90deg,transparent,var(--blue-glow),#fff)]"
-        initial={{ x: "-50vw", opacity: 0 }}
-        animate={run && !reduce ? { x: "150vw", opacity: [0, 1, 1, 0] } : {}}
-        transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1] }}
-      />
 
       <div className="container-p relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="flex items-center gap-6 lg:col-span-4">
@@ -61,21 +52,21 @@ export function Verified() {
             </span>
           </motion.div>
           <div>
-            <h2 id="verified-titulo" className="text-[clamp(1.6rem,2.4vw,2.25rem)] leading-tight font-bold tracking-[-0.03em]" style={{ fontStretch: "112%" }}>
+            <h2 id="verified-titulo" className="t-title">
               Selo Verified AutosFlow
             </h2>
             <p className="mt-2 text-[16px] text-[var(--on-night-mute)]">O que é checado em cada veículo</p>
           </div>
         </div>
 
-        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-5">
+        <ul className="grid gap-x-8 gap-y-4 border-t border-white/20 pt-8 sm:grid-cols-2 lg:col-span-5 lg:border-t-0 lg:border-l lg:py-2 lg:pt-2 lg:pl-10">
           {checks.map((check, i) => (
             <li key={check} className="flex items-center gap-3 text-[17px] font-semibold">
               <motion.span
                 initial={{ scale: 0 }}
                 animate={run ? { scale: 1 } : {}}
                 transition={{ type: "spring", stiffness: 460, damping: 15, delay: 0.5 + i * 0.18 }}
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--signal)] text-[var(--ink)]"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/30 text-[var(--blue-glow)]"
               >
                 <Check className="h-4 w-4" />
               </motion.span>
@@ -85,7 +76,7 @@ export function Verified() {
         </ul>
 
         <div className="lg:col-span-3 lg:justify-self-end">
-          <PillLink href="/prototipo/catalogo?selos=verified" tone="white">
+          <PillLink href="/prototipo/catalogo?selos=verified" tone="ghost-night">
             Ver carros com laudo
           </PillLink>
         </div>

@@ -1,5 +1,11 @@
 /* ==========================================================================
-   Protótipo AutosFlow — v2 "Fluxo". Ver DESIGN.md.
+   Protótipo AutosFlow — v3 "Precisão". Ver DESIGN.md.
+   Gramática do sistema de design de referência (BMW corporativo): tela
+   branca, faixas escuras só nos blocos de destaque, um azul de ação, cantos
+   retos, contraste de peso 700/300, linhas finas só em formulário e tabela,
+   nenhuma sombra em coisa parada. A identidade é da AutosFlow: o azul da
+   marca, a Archivo, o logo, as fotos reais, a placa Mercosul.
+
    Tudo aqui vale só dentro de `.proto` (ou quando ela está na página): o
    site em produção não é afetado.
    ========================================================================== */
@@ -10,32 +16,78 @@ body:has(#proto-root) > header {
   display: none !important;
 }
 body:has(#proto-root) {
-  background: #05080f;
+  background: #ffffff;
 }
 
 @layer components {
   .proto {
-    --night: #05080f;
-    --night-2: #0b111d;
-    --night-3: #141c2c;
-    --on-night: #f5f5f3;
-    --on-night-mute: rgb(245 245 243 / 0.64);
-    --paper: #ebebe8;
-    --paper-2: #f6f6f4;
-    --paper-3: #dededa;
-    --ink: #0b0f17;
-    --ink-mute: #585d68;
-    --blue: #1460f2;
-    --blue-glow: #4d8dff;
-    --signal: #ffd60a;
+    /* --- Cores ----------------------------------------------------------
+       Os nomes vêm da v2 (night/paper/ink) para os componentes seguirem
+       funcionando; os valores são os do sistema novo. */
+    --paper: #ffffff; /* tela */
+    --paper-2: #f7f7f7; /* faixa suave, cartão */
+    --paper-3: #ebebeb; /* degrau mais forte */
+    --card: #fafafa; /* fundo da foto do carro */
+    --ink: #262626; /* títulos e texto */
+    --ink-strong: #1a1a1a;
+    --body: #3c3c3c; /* texto corrido */
+    --ink-mute: #6b6b6b; /* legenda, nota */
+    --ink-soft: #9a9a9a; /* desabilitado */
+    --hairline: #e6e6e6;
+    --hairline-strong: #cccccc;
+    --night: #1a2129; /* faixa escura (azul-marinho) */
+    --night-2: #262e38; /* cartão sobre a faixa escura */
+    --night-3: #323b47;
+    --on-night: #ffffff;
+    --on-night-mute: #bbbbbb;
+    --on-night-line: rgb(255 255 255 / 0.18);
+    --blue: #1460f2; /* azul da marca: a única cor de ação */
+    --blue-hover: #0f55dc;
+    --blue-active: #0b46b8;
+    --blue-glow: #6ea1ff; /* azul legível sobre a faixa escura */
+    --blue-tint: #eaf1ff;
+    --disabled: #d6d6d6;
+    --success: #15803d;
+    --success-tint: #e8f5ec;
+    --warning: #b45309;
+    --warning-tint: #fdf3e3;
+    --error: #c81e1e;
+    --error-tint: #fdecec;
+    --error-on-night: #ff9c9c;
+    /* O amarelo da v2 saiu: um azul só. Quem ainda usa --signal recebe o
+       azul legível na faixa escura. */
+    --signal: var(--blue-glow);
     --p-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* --- Pesos e cantos do Tailwind seguem o sistema ---------------------
+       700 para título, botão e rótulo; 400 para legenda e navegação; 300
+       para o texto. Não existe 500 nem 600. Cantos retos em tudo; círculo
+       só em botão de ícone, avatar e ponto (rounded-full). */
+    --font-weight-thin: 300;
+    --font-weight-extralight: 300;
+    --font-weight-light: 300;
+    --font-weight-normal: 300;
+    --font-weight-medium: 400;
+    --font-weight-semibold: 700;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 700;
+    --font-weight-black: 700;
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+    --radius-3xl: 0px;
+    --radius-4xl: 0px;
 
     background: var(--paper);
     color: var(--ink);
     font-family: var(--font-proto-wide), var(--font-display), sans-serif;
     font-stretch: 100%;
-    font-size: 17px;
-    line-height: 1.6;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   .proto h1,
@@ -43,9 +95,14 @@ body:has(#proto-root) {
   .proto h3,
   .proto h4 {
     font-family: var(--font-proto-wide), var(--font-display), sans-serif;
+    font-weight: 700;
+  }
+  .proto strong,
+  .proto b {
+    font-weight: 700;
   }
 
-  /* Campos de cor (uma seção é noite ou papel). */
+  /* Campos de cor: uma faixa é tela, suave ou escura (campo inteiro). */
   .proto .night {
     background: var(--night);
     color: var(--on-night);
@@ -54,85 +111,362 @@ body:has(#proto-root) {
     background: var(--paper);
     color: var(--ink);
   }
+  .proto .soft {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
 
-  /* --- Tipografia ------------------------------------------------------ */
+  /* --- Tipografia: Archivo em dois pesos -------------------------------
+     O logo já faz o contraste ("Autos" pesado, "Flow" leve); o texto todo
+     repete esse par. Sem espaçamento negativo forte, sem caixa alta em
+     título. */
   .proto .t-mega {
-    font-stretch: 125%;
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(3.5rem, 11vw, 12rem);
-    line-height: 0.84;
-    letter-spacing: -0.045em;
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: clamp(2.375rem, 1.4rem + 4.6vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
   }
   .proto .t-display {
-    font-stretch: 112%;
+    font-stretch: 100%;
     font-weight: 700;
-    font-size: clamp(2.6rem, 6vw, 6.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.375rem);
+    line-height: 1.08;
+    letter-spacing: -0.008em;
     text-wrap: balance;
   }
   .proto .t-title {
     font-stretch: 100%;
-    font-weight: 650;
-    font-size: clamp(1.6rem, 2.6vw, 2.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    font-size: clamp(1.375rem, 1.85vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: 0;
     text-wrap: balance;
   }
   .proto .t-lead {
     font-stretch: 100%;
-    font-weight: 400;
-    font-size: clamp(1.125rem, 1.35vw, 1.375rem);
-    line-height: 1.5;
-    letter-spacing: -0.01em;
+    font-weight: 300;
+    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+    line-height: 1.55;
+    letter-spacing: 0;
   }
+  /* Rótulo em caixa alta: ficha técnica (ANO, KM), abas e links de texto. */
   .proto .t-spec {
-    font-stretch: 87%;
-    font-weight: 600;
-    font-size: 12.5px;
-    line-height: 1.2;
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.3;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.115em;
   }
   .proto .t-num {
-    font-stretch: 125%;
-    font-weight: 800;
+    font-stretch: 100%;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
   }
-  /* Compatibilidade com os componentes da v1. */
-  .proto .font-wide {
-    font-stretch: 125%;
+  .proto .t-caption {
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
   }
+  /* Compatibilidade com os componentes da v1 e v2 (a largura variável saiu). */
+  .proto .font-wide,
   .proto .font-tight {
     font-stretch: 100%;
   }
 
+  /* --- Botões: retângulo de 48px, rótulo 14px 700 ----------------------- */
+  .proto .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 48px;
+    padding: 0 32px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.035em;
+    text-align: center;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .proto .btn-sm {
+    min-height: 40px;
+    padding: 0 20px;
+  }
+  .proto .btn-block {
+    display: flex;
+    width: 100%;
+  }
+  .proto .btn-primary {
+    background: var(--blue);
+    color: #fff;
+  }
+  .proto .btn-primary:hover {
+    background: var(--blue-hover);
+  }
+  .proto .btn-primary:active {
+    background: var(--blue-active);
+  }
+  .proto .btn-secondary {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+  .proto .btn-secondary:hover {
+    border-color: var(--ink);
+  }
+  .proto .btn-ink {
+    background: var(--ink);
+    color: #fff;
+  }
+  .proto .btn-ink:hover {
+    background: #000;
+  }
+  .proto .btn-white {
+    background: #fff;
+    color: var(--ink);
+  }
+  .proto .btn-white:hover {
+    background: var(--paper-3);
+  }
+  .proto .btn-on-dark {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+  }
+  .proto .btn-on-dark:hover {
+    background: #fff;
+    color: var(--night);
+  }
+  .proto .btn:disabled,
+  .proto .btn[aria-disabled="true"] {
+    background: var(--disabled);
+    border-color: var(--disabled);
+    color: var(--ink-mute);
+    cursor: not-allowed;
+  }
+
+  /* Link de texto em caixa alta com a seta "›" (VER TODOS ›). */
+  .proto .link-caps {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.115em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .proto .link-caps::after {
+    content: "\203A";
+    font-size: 1.35em;
+    line-height: 0.8;
+    letter-spacing: 0;
+    transition: transform 0.25s var(--p-ease);
+  }
+  .proto .link-caps:hover::after {
+    transform: translateX(3px);
+  }
+  .proto .link-caps:hover {
+    color: var(--blue);
+  }
+  .proto .night .link-caps:hover {
+    color: var(--blue-glow);
+  }
+
+  /* --- Campos: retângulo de 48px, linha fina que engrossa no foco -------- */
+  .proto .input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 0;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .proto .input::placeholder {
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+  .proto .input:hover {
+    border-color: #8f8f8f;
+  }
+  .proto .input:focus,
+  .proto .input:focus-visible {
+    border-color: var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: -2px;
+  }
+  .proto .input[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .proto .input[aria-invalid="true"]:focus {
+    outline-color: var(--error);
+  }
+  .proto .input:disabled {
+    background: var(--paper-2);
+    color: var(--ink-mute);
+    cursor: not-allowed;
+  }
+  .proto .night .input {
+    background: var(--night-2);
+    border-color: var(--on-night-line);
+    color: #fff;
+  }
+  .proto .night .input:focus {
+    border-color: #fff;
+    outline-color: #fff;
+  }
+
+  /* --- Fichas de filtro: retas; ativa em tinta cheia ------------------- */
+  .proto .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .proto .chip:hover {
+    border-color: var(--ink);
+  }
+  .proto .chip[aria-pressed="true"],
+  .proto .chip[aria-checked="true"],
+  .proto .chip[aria-selected="true"],
+  .proto .chip.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  /* --- Opção de configurador: linha fina; escolhida, 2px azul ---------- */
+  .proto .tile {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--hairline-strong);
+    border-radius: 0;
+    padding: 16px 24px;
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+  .proto .tile:hover {
+    border-color: var(--ink);
+  }
+  .proto .tile[aria-checked="true"],
+  .proto .tile[aria-pressed="true"],
+  .proto .tile[aria-selected="true"],
+  .proto .tile.is-active {
+    border-color: var(--blue);
+    outline: 1px solid var(--blue);
+    outline-offset: -2px;
+  }
+
+  /* --- Abas: caixa alta, ativa em tinta com sublinhado de 2px ----------- */
+  .proto .tab {
+    position: relative;
+    padding: 12px 0;
+    color: var(--ink-mute);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.115em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .proto .tab::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--p-ease);
+  }
+  .proto .tab:hover {
+    color: var(--ink);
+  }
+  .proto .tab[aria-selected="true"],
+  .proto .tab[aria-current="true"],
+  .proto .tab[aria-current="page"],
+  .proto .tab.is-active {
+    color: var(--ink);
+  }
+  .proto .tab[aria-selected="true"]::after,
+  .proto .tab[aria-current="true"]::after,
+  .proto .tab[aria-current="page"]::after,
+  .proto .tab.is-active::after {
+    transform: scaleX(1);
+  }
+  .proto .night .tab {
+    color: var(--on-night-mute);
+  }
+  .proto .night .tab:hover,
+  .proto .night .tab[aria-selected="true"],
+  .proto .night .tab[aria-current="true"],
+  .proto .night .tab.is-active {
+    color: #fff;
+  }
+
+  /* Etiqueta reta sobre foto ou ficha (Laudo 96/100, Baixa km). */
+  .proto .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 4px 8px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* --- Grade e ritmo ---------------------------------------------------- */
   .proto .container-p {
     width: 100%;
-    max-width: 96rem;
+    max-width: 90rem;
     margin-inline: auto;
     padding-inline: clamp(20px, 4vw, 64px);
   }
   .proto .section-y {
-    padding-block: clamp(6rem, 11vw, 12rem);
+    padding-block: clamp(4rem, 7vw, 6rem);
+  }
+  .proto .hairline-t {
+    border-top: 1px solid var(--hairline);
+  }
+  .proto .hairline-b {
+    border-bottom: 1px solid var(--hairline);
   }
 
-  /* Grão de filme nas seções noturnas. */
+  /* A v2 tinha grão de filme nas faixas escuras; o sistema novo é chapado. */
   .proto .grain {
     position: relative;
     isolation: isolate;
-  }
-  .proto .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
   /* Rolagem horizontal sem barra, com encaixe. */
@@ -174,20 +508,18 @@ body:has(#proto-root) {
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
 
-  /* Texto vazado (contorno) para o letreiro gigante. */
   .proto .outline-text {
     color: transparent;
     -webkit-text-stroke: 1.5px currentColor;
   }
 
-  /* Placa Mercosul (FE-07). */
+  /* Placa Mercosul (FE-07): objeto real, guarda o canto arredondado dela. */
   .proto .plate {
     --plate-blue: #003399;
     background: #fff;
-    border: 3px solid #0b1424;
-    border-radius: 14px;
+    border: 3px solid #1a1a1a;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px #c9d1de;
   }
   .proto .plate-band {
     background: var(--plate-blue);
@@ -198,30 +530,30 @@ body:has(#proto-root) {
     letter-spacing: 0.06em;
   }
 
-  /* Régua de quilometragem. */
+  /* Régua de quilometragem: trilho reto, polegar redondo (controle). */
   .proto input[type="range"].km-range {
     appearance: none;
-    height: 8px;
-    border-radius: 999px;
-    outline-offset: 6px;
+    height: 4px;
+    border-radius: 0;
+    outline-offset: 8px;
   }
   .proto input[type="range"].km-range::-webkit-slider-thumb {
     appearance: none;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 999px;
     background: #fff;
-    border: 7px solid var(--blue);
+    border: 6px solid var(--blue);
     cursor: grab;
     transition: transform 0.2s var(--p-ease);
   }
   .proto input[type="range"].km-range:active::-webkit-slider-thumb {
-    transform: scale(1.18);
+    transform: scale(1.12);
     cursor: grabbing;
   }
   .proto input[type="range"].km-range::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     border-radius: 999px;
     background: #fff;
     border: 6px solid var(--blue);
@@ -231,7 +563,7 @@ body:has(#proto-root) {
   .proto .p-collapse {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.6s var(--p-ease);
+    transition: grid-template-rows 0.5s var(--p-ease);
   }
   .proto .p-collapse[data-open="true"] {
     grid-template-rows: 1fr;
@@ -275,14 +607,13 @@ body:has(#proto-root) {
     animation: proto-spin 22s linear infinite;
   }
 
-  /* Cursor próprio só com mouse; o nativo some onde ele aparece. */
-  @media (hover: hover) and (pointer: fine) {
-    .proto[data-cursor-ready="true"],
-    .proto[data-cursor-ready="true"] a,
-    .proto[data-cursor-ready="true"] button,
-    .proto[data-cursor-ready="true"] [role="button"] {
-      cursor: none;
-    }
+  /* Foco visível em tudo que é clicável. */
+  .proto :is(a, button, [role="button"], [role="tab"], summary):focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .proto .night :is(a, button, [role="button"], [role="tab"], summary):focus-visible {
+    outline-color: #fff;
   }
 
   @media (prefers-reduced-motion: reduce) {

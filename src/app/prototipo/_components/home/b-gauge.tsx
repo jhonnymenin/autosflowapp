@@ -3,7 +3,7 @@
 /**
  * FE-07 — Velocímetro de valor: o ponteiro varre o mostrador (de R$ 30 mil
  * a R$ 170 mil) até o meio da estimativa, e o trecho [mínimo, máximo] acende
- * em amarelo.
+ * em azul.
  */
 import { motion, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useEffect } from "react";
@@ -53,13 +53,13 @@ export function ValueGauge({ range }: { range: [number, number] }) {
       className="w-full overflow-visible"
     >
       {/* Mostrador */}
-      <path d={arc(G.start, G.start + G.sweep, G.r)} stroke="rgb(255 255 255 / 0.1)" strokeWidth="14" fill="none" strokeLinecap="round" />
+      <path d={arc(G.start, G.start + G.sweep, G.r)} stroke="rgb(255 255 255 / 0.14)" strokeWidth="10" fill="none" strokeLinecap="butt" />
       <motion.path
         d={arc(angleOf(range[0]), angleOf(range[1]), G.r)}
-        stroke="var(--signal)"
-        strokeWidth="14"
+        stroke="var(--blue-glow)"
+        strokeWidth="10"
         fill="none"
-        strokeLinecap="round"
+        strokeLinecap="butt"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
         transition={{ duration: 1.1, delay: 0.9, ease }}
@@ -73,9 +73,9 @@ export function ValueGauge({ range }: { range: [number, number] }) {
         const [lx, ly] = point(a, G.r - 58);
         return (
           <g key={v}>
-            <line x1={x0} y1={y0} x2={x1} y2={y1} stroke={major ? "rgb(255 255 255 / 0.85)" : "rgb(255 255 255 / 0.35)"} strokeWidth={major ? 3 : 2} strokeLinecap="round" />
+            <line x1={x0} y1={y0} x2={x1} y2={y1} stroke={major ? "rgb(255 255 255 / 0.85)" : "rgb(255 255 255 / 0.35)"} strokeWidth={major ? 2.5 : 1.5} strokeLinecap="butt" />
             {major && (
-              <text x={lx} y={ly} fill="rgb(255 255 255 / 0.7)" fontSize="15" fontWeight="600" textAnchor="middle" dominantBaseline="middle">
+              <text x={lx} y={ly} fill="#bbbbbb" fontSize="15" fontWeight="400" textAnchor="middle" dominantBaseline="middle">
                 {v / 1000}
               </text>
             )}
@@ -83,14 +83,14 @@ export function ValueGauge({ range }: { range: [number, number] }) {
         );
       })}
 
-      <text x={G.cx} y={G.cy - 54} fill="rgb(255 255 255 / 0.45)" fontSize="12" fontWeight="600" letterSpacing="2" textAnchor="middle">
+      <text x={G.cx} y={G.cy - 54} fill="#bbbbbb" fontSize="13" fontWeight="700" letterSpacing="2" textAnchor="middle">
         R$ MIL
       </text>
 
       {/* Ponteiro */}
-      <motion.line x1={tailX} y1={tailY} x2={tipX} y2={tipY} stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
-      <circle cx={G.cx} cy={G.cy} r="15" fill="#ffffff" />
-      <circle cx={G.cx} cy={G.cy} r="6" fill="var(--blue)" />
+      <motion.line x1={tailX} y1={tailY} x2={tipX} y2={tipY} stroke="#ffffff" strokeWidth="4" strokeLinecap="butt" />
+      <circle cx={G.cx} cy={G.cy} r="13" fill="#ffffff" />
+      <circle cx={G.cx} cy={G.cy} r="5" fill="var(--blue)" />
     </svg>
   );
 }

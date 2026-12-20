@@ -61,14 +61,14 @@ function MiniMap() {
     transition: { duration: 1.6, delay, ease },
   });
   return (
-    <figure className="overflow-hidden rounded-[6px] bg-white">
+    <figure className="overflow-hidden bg-white">
       <svg
         viewBox="0 0 480 250"
         role="img"
         aria-label="Mapa ilustrativo do entorno da loja: Rua Silva Bueno, no Ipiranga, perto do Museu do Ipiranga"
         className="block h-auto w-full"
       >
-        <rect width="480" height="250" fill="#0b111d" />
+        <rect width="480" height="250" fill="#ffffff" />
         {/* quadras */}
         {[
           [196, 22, 70, 44],
@@ -83,43 +83,43 @@ function MiniMap() {
           [278, 168, 86, 58],
           [376, 150, 84, 76],
         ].map(([x, y, w, h], i) => (
-          <rect key={i} x={x} y={y} width={w} height={h} rx="4" fill="#141c2c" />
+          <rect key={i} x={x} y={y} width={w} height={h} fill="#ebebeb" />
         ))}
         {/* parque do Museu do Ipiranga */}
-        <rect x="24" y="22" width="160" height="112" rx="6" fill="#123326" />
-        <rect x="74" y="58" width="60" height="22" rx="2" fill="#1f4a37" />
-        <text x="104" y="104" textAnchor="middle" fontSize="12" fontWeight="600" fill="rgb(244 242 238 / 0.62)">
+        <rect x="24" y="22" width="160" height="112" fill="#e3eee6" />
+        <rect x="74" y="58" width="60" height="22" fill="#cfe2d4" />
+        <text x="104" y="104" textAnchor="middle" fontSize="13" fontWeight="400" fill="#4d5a51">
           Museu do Ipiranga
         </text>
         {/* ruas */}
-        <motion.path d="M0 140 H480" stroke="#26324a" strokeWidth="7" fill="none" {...draw(0)} />
-        <motion.path d="M190 0 V250" stroke="#26324a" strokeWidth="6" fill="none" {...draw(0.1)} />
-        <motion.path d="M272 0 V250" stroke="#26324a" strokeWidth="5" fill="none" {...draw(0.2)} />
-        <motion.path d="M370 0 V250" stroke="#26324a" strokeWidth="5" fill="none" {...draw(0.3)} />
+        <motion.path d="M0 140 H480" stroke="#cccccc" strokeWidth="2" fill="none" {...draw(0)} />
+        <motion.path d="M190 0 V250" stroke="#cccccc" strokeWidth="2" fill="none" {...draw(0.1)} />
+        <motion.path d="M272 0 V250" stroke="#cccccc" strokeWidth="1.5" fill="none" {...draw(0.2)} />
+        <motion.path d="M370 0 V250" stroke="#cccccc" strokeWidth="1.5" fill="none" {...draw(0.3)} />
         {/* Rua Silva Bueno, em destaque */}
         <motion.path
           d="M0 74 C 120 74, 200 72, 272 74 S 420 74, 480 74"
-          stroke="var(--blue-glow)"
-          strokeWidth="5"
-          strokeLinecap="round"
+          stroke="var(--blue)"
+          strokeWidth="4"
+          strokeLinecap="butt"
           fill="none"
           {...draw(0.5)}
         />
-        <text x="286" y="66" fontSize="12" fontWeight="600" fill="#9fc0ff">
+        <text x="286" y="64" fontSize="13" fontWeight="700" fill="#1460f2">
           R. Silva Bueno
         </text>
-        <text x="380" y="158" fontSize="11.5" fill="rgb(244 242 238 / 0.45)">
+        <text x="380" y="160" fontSize="13" fill="#6b6b6b">
           Ipiranga
         </text>
         {/* pino da loja */}
-        <motion.circle cx="404" cy="74" r="10" fill="var(--signal)" opacity="0.5" animate={{ r: [10, 30], opacity: [0.5, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }} />
-        <circle cx="404" cy="74" r="9" fill="var(--signal)" stroke="#05080f" strokeWidth="3" />
-        <rect x="350" y="94" width="108" height="26" rx="13" fill="#f4f2ee" />
-        <text x="404" y="111.5" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#0b0f17">
+        <motion.circle cx="404" cy="74" r="9" fill="#262626" opacity="0.35" animate={{ r: [9, 26], opacity: [0.35, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }} />
+        <circle cx="404" cy="74" r="8" fill="#262626" stroke="#ffffff" strokeWidth="3" />
+        <rect x="350" y="92" width="108" height="28" fill="#262626" />
+        <text x="404" y="110.5" textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff">
           AutosFlow
         </text>
       </svg>
-      <figcaption className="flex items-center justify-between gap-4 px-4 py-3 text-[13px] text-[var(--ink-mute)]">
+      <figcaption className="flex items-center justify-between gap-4 border-t border-[var(--hairline)] px-4 py-3 text-[13px] text-[var(--ink-mute)]">
         <span>{contact.address.street} · {contact.address.district}</span>
         <span>mapa ilustrativo</span>
       </figcaption>
@@ -154,11 +154,11 @@ export function Visit() {
   const chosen = days.find((d) => d.key === day);
 
   return (
-    <section id="loja" aria-label="Visite a loja" className="paper section-y relative">
+    <section id="loja" aria-label="Visite a loja" className="soft section-y relative">
       <FeTag code="FE-10" title="Visite a loja: agenda e mapa" status="Proposta" className="left-4 top-6 sm:left-10" />
       <div className="container-p relative z-[2] grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="relative lg:col-span-7">
-          <MediaReveal parallax={6} className="aspect-[4/5] rounded-[6px] sm:aspect-[4/3] lg:aspect-auto lg:h-[min(86vh,54rem)]">
+          <MediaReveal parallax={6} className="aspect-[4/5] bg-[var(--card)] sm:aspect-[4/3] lg:aspect-auto lg:h-[min(86vh,54rem)]">
             <Image
               src="/imagens/loja-showroom.jpg"
               alt="Showroom da AutosFlow no Ipiranga, com um Corolla Cross e um Audi Q3 do estoque"
@@ -172,17 +172,17 @@ export function Visit() {
               <motion.span
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="absolute top-5 left-5 z-10 inline-flex items-center gap-2.5 rounded-full bg-[var(--night)] py-2.5 pr-5 pl-4 text-[15px] font-semibold text-white"
+                className="tag absolute top-0 left-0 z-10 gap-2.5 px-4 py-3 text-[14px]"
               >
                 <span className="relative grid h-2.5 w-2.5 place-items-center">
-                  <span className={`ping absolute h-2.5 w-2.5 rounded-full ${openNow ? "bg-[#3ddc84]" : "bg-white/40"}`} />
-                  <span className={`h-2.5 w-2.5 rounded-full ${openNow ? "bg-[#3ddc84]" : "bg-white/40"}`} />
+                  <span className={`ping absolute h-2.5 w-2.5 rounded-full ${openNow ? "bg-[var(--success)]" : "bg-[var(--ink-soft)]"}`} />
+                  <span className={`h-2.5 w-2.5 rounded-full ${openNow ? "bg-[var(--success)]" : "bg-[var(--ink-soft)]"}`} />
                 </span>
                 {openNow ? "Aberto agora" : "Fechado agora"}
               </motion.span>
             )}
           </AnimatePresence>
-          <p className="absolute bottom-5 left-5 z-10 rounded-full bg-[var(--night)]/80 px-4 py-2 text-[13px] text-white/80">
+          <p className="absolute bottom-0 left-0 z-10 bg-[var(--night)] px-4 py-2.5 text-[13px] text-white">
             Showroom AutosFlow · Ipiranga, São Paulo
           </p>
         </div>
@@ -190,12 +190,12 @@ export function Visit() {
         <div className="lg:sticky lg:top-28 lg:col-span-5">
           <WordReveal as="h2" text="Venha ver de perto." className="t-display" />
           <Reveal delay={0.15}>
-            <p className="t-lead mt-6 text-[var(--ink-mute)]">{manifesto.order}</p>
+            <p className="t-lead mt-6 text-[var(--body)]">{manifesto.order}</p>
           </Reveal>
 
           <Reveal delay={0.25} className="mt-10 flex flex-col gap-5">
             <p className="flex gap-4 text-[17px]">
-              <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-[var(--blue-glow)]" />
+              <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-[var(--ink)]" />
               <span>
                 <b className="font-semibold">{contact.address.street}</b>
                 <br />
@@ -205,7 +205,7 @@ export function Visit() {
               </span>
             </p>
             <p className="flex gap-4 text-[17px]">
-              <Clock className="mt-0.5 h-6 w-6 shrink-0 text-[var(--blue-glow)]" />
+              <Clock className="mt-0.5 h-6 w-6 shrink-0 text-[var(--ink)]" />
               <span>
                 <b className="font-semibold">Seg a sáb · 9h às 18h</b>
                 <br />
@@ -219,7 +219,7 @@ export function Visit() {
           </Reveal>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <PillLink href={mapsHref} external tone="white">
+            <PillLink href={mapsHref} external tone="blue">
               Como chegar
             </PillLink>
             <PillButton tone="ghost-paper" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((value) => !value)}>
@@ -237,7 +237,7 @@ export function Visit() {
                 transition={{ duration: 0.6, ease }}
                 className="overflow-hidden"
               >
-                <div className="mt-6 rounded-[10px] bg-white p-5 sm:p-7">
+                <div className="mt-6 bg-white p-5 sm:p-7">
                   <AnimatePresence mode="wait" initial={false}>
                     {booked ? (
                       <motion.div key="ok" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex items-start gap-4">
@@ -245,7 +245,7 @@ export function Visit() {
                           initial={{ rotate: -20, scale: 0 }}
                           animate={{ rotate: [0, -10, 10, 0], scale: 1 }}
                           transition={{ duration: 0.7 }}
-                          className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[var(--signal)] text-[var(--ink)]"
+                          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--blue)] text-white"
                         >
                           <Check className="h-7 w-7" />
                         </motion.span>
@@ -261,7 +261,7 @@ export function Visit() {
                     ) : (
                       <motion.div key="form" exit={{ opacity: 0 }}>
                         <p className="flex items-center gap-2 text-[14px] font-semibold">
-                          <Calendar className="h-4 w-4 text-[var(--blue-glow)]" /> Escolha o dia
+                          <Calendar className="h-4 w-4 text-[var(--ink)]" /> Escolha o dia
                         </p>
                         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
                           {days.map((d) => (
@@ -270,11 +270,9 @@ export function Visit() {
                               type="button"
                               aria-pressed={day === d.key}
                               onClick={() => setDay(d.key)}
-                              className={`flex flex-col items-center rounded-[6px] py-2.5 transition-colors ${
-                                day === d.key ? "bg-[var(--ink)] text-white" : "bg-[var(--paper)] hover:bg-[var(--paper-3)]"
-                              }`}
+                              className="tile flex flex-col items-center px-2 py-2.5"
                             >
-                              <span className="text-[13px] opacity-70">{d.week}</span>
+                              <span className="text-[13px] text-[var(--ink-mute)]">{d.week}</span>
                               <span className="t-num text-[17px]">{d.date}</span>
                             </button>
                           ))}
@@ -289,9 +287,7 @@ export function Visit() {
                               aria-pressed={hour === h}
                               onClick={() => setHour(h)}
                               title={full.has(h) ? "Horário lotado" : undefined}
-                              className={`t-num rounded-full px-4 py-2 text-[15px] transition-colors disabled:cursor-not-allowed disabled:bg-transparent disabled:text-[#a3a39e] disabled:line-through ${
-                                hour === h ? "bg-[var(--blue)] text-white" : "bg-[var(--paper)] hover:bg-[var(--paper-3)]"
-                              }`}
+                              className="chip t-num text-[15px] disabled:cursor-not-allowed disabled:border-[var(--hairline)] disabled:text-[var(--ink-soft)] disabled:line-through"
                             >
                               {h}
                             </button>
@@ -307,10 +303,10 @@ export function Visit() {
                           inputMode="tel"
                           autoComplete="tel"
                           placeholder="(11) 99999-9999"
-                          className="mt-2 w-full rounded-[6px] bg-[var(--paper)] px-4 py-4 text-[17px] font-medium text-[var(--ink)] outline-none ring-[var(--blue)] placeholder:text-[#8a8a85] focus:ring-2"
+                          className="input mt-2"
                         />
                         {error && (
-                          <p role="alert" className="mt-3 text-[15px] font-medium text-[#ff8a80]">
+                          <p role="alert" className="mt-3 text-[15px] font-medium text-[var(--error)]">
                             {error}
                           </p>
                         )}
@@ -323,7 +319,7 @@ export function Visit() {
                             setError("");
                             setBooked(true);
                           }}
-                          className="mt-6 w-full rounded-full bg-[var(--blue)] py-4 text-[17px] font-semibold text-white"
+                          className="btn btn-primary btn-block mt-6"
                         >
                           Confirmar visita
                         </motion.button>

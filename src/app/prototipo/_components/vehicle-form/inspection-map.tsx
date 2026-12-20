@@ -37,13 +37,13 @@ export function InspectionMap({
     : "Mapa ilustrativo da região.";
 
   return (
-    <figure className="relative overflow-hidden rounded-[6px] bg-[#e3e2dc]">
+    <figure className="relative overflow-hidden bg-[var(--paper-3)]">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="block h-auto w-full">
         {/* Quadras */}
-        <g fill="#efeee9">
+        <g fill="#f7f7f7">
           {Array.from({ length: 6 }, (_, c) =>
             Array.from({ length: 4 }, (_, r) => (
-              <rect key={`${c}-${r}`} x={c * 70 - 8 + (r % 2) * 14} y={r * 66 - 10} width={58} height={54} rx={3} />
+              <rect key={`${c}-${r}`} x={c * 70 - 8 + (r % 2) * 14} y={r * 66 - 10} width={58} height={54} rx={0} />
             )),
           )}
         </g>
@@ -83,10 +83,10 @@ export function InspectionMap({
                 animate={{ scale: on ? 1.15 : 1 }}
                 transition={{ duration: 0.4, ease }}
               >
-                <path d="M0 0 C -9 -12, -11 -16, -11 -21 A 11 11 0 1 1 11 -21 C 11 -16, 9 -12, 0 0 Z" fill={on ? "var(--blue)" : "#585d68"} />
+                <path d="M0 0 C -9 -12, -11 -16, -11 -21 A 11 11 0 1 1 11 -21 C 11 -16, 9 -12, 0 0 Z" fill={on ? "var(--blue)" : "#6b6b6b"} />
                 <circle cy={-21} r={4.2} fill="#ffffff" />
               </motion.g>
-              <text y={16} textAnchor="middle" fontSize={12} fontWeight={700} fill={on ? "var(--blue)" : "#585d68"}>
+              <text y={16} textAnchor="middle" fontSize={12} fontWeight={700} fill={on ? "var(--blue)" : "#6b6b6b"}>
                 {point.km.toLocaleString("pt-BR")} km
               </text>
             </g>
@@ -103,7 +103,7 @@ export function InspectionMap({
           </text>
         </g>
       </svg>
-      <figcaption className="absolute bottom-2 right-3 rounded-full bg-white/85 px-2.5 py-1 text-[12px] font-medium text-[var(--ink-mute)]">
+      <figcaption className="absolute right-0 bottom-0 bg-white px-2.5 py-1 text-[13px] font-medium text-[var(--ink-mute)]">
         Mapa ilustrativo
       </figcaption>
     </figure>

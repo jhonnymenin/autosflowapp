@@ -176,16 +176,16 @@ function ConfirmContent() {
                   )}
                 </Field>
                 <div className="flex flex-wrap gap-3">
-                  <button type="submit" className="rounded-full bg-[var(--ink)] px-6 py-3 font-semibold text-white">
+                  <button type="submit" className="btn btn-ink">
                     Salvar e reenviar
                   </button>
-                  <button type="button" onClick={() => setEditing(false)} className="rounded-full bg-[var(--paper)] px-6 py-3 font-semibold">
+                  <button type="button" onClick={() => setEditing(false)} className="btn btn-secondary">
                     Cancelar
                   </button>
                 </div>
               </motion.form>
             ) : (
-              <motion.p key="shown" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[16px] text-[var(--ink-mute)]">
+              <motion.p key="shown" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[16px] text-[var(--body)]">
                 Enviado para <b className="font-semibold text-[var(--ink)]">{user.email}</b>
                 {" · "}
                 <button
@@ -204,7 +204,7 @@ function ConfirmContent() {
 
           <form noValidate onSubmit={submit} className="mt-7">
             <fieldset>
-              <legend className="mb-3 text-[14px] font-semibold">Código de confirmação</legend>
+              <legend className="mb-3 text-[14px] font-semibold text-[var(--ink)]">Código de confirmação</legend>
               <div ref={grid} className="grid grid-cols-6 gap-2 sm:gap-3">
                 {digits.map((digit, i) => (
                   <input
@@ -230,15 +230,13 @@ function ConfirmContent() {
                     aria-label={`Dígito ${i + 1} de 6`}
                     aria-invalid={!!error}
                     autoFocus={i === 0}
-                    className={`t-num aspect-[4/5] w-full min-w-0 rounded-[12px] text-center text-[clamp(1.5rem,4vw,2.2rem)] font-semibold outline-none transition-[box-shadow,background-color] focus:ring-2 focus:ring-[var(--blue)] ${
-                      error ? "ring-2 ring-[#b42318]" : digit ? "bg-white ring-1 ring-[#c4c4bf]" : "bg-[var(--paper)]"
-                    }`}
+                    className={`input t-num h-14 w-full min-w-0 px-0 text-center text-[1.75rem] font-semibold ${digit && !error ? "border-[var(--ink)]" : ""}`}
                   />
                 ))}
               </div>
             </fieldset>
 
-            <p role="alert" className="mt-3 min-h-[1.5em] text-[14.5px] font-medium text-[#b42318]">
+            <p role="alert" className="mt-3 min-h-[1.5em] text-[14px] font-medium text-[var(--error)]">
               {error}
             </p>
 
@@ -248,7 +246,7 @@ function ConfirmContent() {
                   "Confirmando…"
                 ) : (
                   <>
-                    <Check className="h-5 w-5" /> Confirmar
+                    <Check className="h-4 w-4" /> Confirmar
                   </>
                 )}
               </SubmitButton>
@@ -268,7 +266,7 @@ function ConfirmContent() {
               </button>
             )}
             {" · "}
-            {codeLeft > 0 ? <>o código vale por mais {clock(codeLeft)}</> : <b className="text-[#b42318]">o código expirou</b>}
+            {codeLeft > 0 ? <>o código vale por mais {clock(codeLeft)}</> : <b className="text-[var(--error)]">o código expirou</b>}
           </p>
         </Card>
       </motion.div>

@@ -32,7 +32,7 @@ export default function VitrinePage() {
     .filter((item): item is StageCar => item !== null);
 
   return (
-    <div className="pt-[4.75rem]">
+    <div className="pt-16">
       <Showroom items={items} />
     </div>
   );

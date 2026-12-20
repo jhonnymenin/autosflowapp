@@ -18,15 +18,16 @@ import { useState } from "react";
 import Image from "@/components/image";
 
 import { badgeLabels, type BadgeKey, type ProtoCar } from "../_lib/types";
-import { ArrowRight, Car, Heart, MapPin } from "./icons";
+import { Car, Heart, MapPin } from "./icons";
 import { useProto } from "./shell";
 
+/** Etiquetas retas sobre a foto (v3): azul é só o Verified; o resto é branco ou tinta. */
 const badgeTone: Record<BadgeKey, string> = {
   verified: "bg-[var(--blue)] text-white",
   "baixa-km": "bg-white text-[var(--ink)]",
-  "abaixo-fipe": "bg-[#0f9d63] text-white",
-  "super-preco": "bg-[var(--signal)] text-[var(--ink)]",
-  hibrido: "bg-white text-[#0c7a4c]",
+  "abaixo-fipe": "bg-[var(--success)] text-white",
+  "super-preco": "bg-white text-[var(--blue)]",
+  hibrido: "bg-white text-[var(--success)]",
   assistida: "bg-[var(--ink)] text-white",
 };
 
@@ -67,8 +68,7 @@ export function VehicleCard({
       <Link
         ref={linkRef}
         href={`/veiculos/${car.slug}`}
-        data-cursor="Ver"
-        className="flex h-full flex-col rounded-[8px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)]"
+        className="flex h-full flex-col focus-visible:outline-offset-4"
         onPointerMove={(event) => {
           if (event.pointerType !== "mouse" || photos.length < 2) return;
           const rect = event.currentTarget.getBoundingClientRect();
@@ -77,7 +77,7 @@ export function VehicleCard({
         }}
         onPointerLeave={() => setPhoto(0)}
       >
-        <span className="relative block aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--paper-3)]">
+        <span className="relative block aspect-[4/3] overflow-hidden bg-[var(--card)]">
           {photos.length > 0 ? (
             photos.map((p, i) => (
               <Image
@@ -88,11 +88,11 @@ export function VehicleCard({
                 priority={priority && i === 0}
                 sizes={sizes}
                 onError={() => setFailed((prev) => new Set(prev).add(p.src))}
-                className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${i === current ? "opacity-100" : "opacity-0"}`}
+                className={`object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${i === current ? "opacity-100" : "opacity-0"}`}
               />
             ))
           ) : (
-            <span className="absolute inset-0 grid place-items-center bg-[var(--paper-3)] text-[var(--ink-mute)]">
+            <span className="absolute inset-0 grid place-items-center bg-[var(--paper-2)] text-[var(--ink-mute)]">
               <span className="flex flex-col items-center gap-2">
                 <Car className="h-10 w-10" />
                 <span className="text-[13px] font-medium">Foto em breve</span>
@@ -102,16 +102,16 @@ export function VehicleCard({
 
           {/* Selos de cima: laudo e placa mascarada. */}
           {(car.laudo || car.maskedPlate) && (
-            <span className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+            <span className="absolute top-0 left-0 flex flex-wrap">
               {car.laudo && (
-                <span className="inline-flex items-baseline gap-1 rounded-full bg-white py-1 pr-2.5 pl-2.5 text-[13px] font-semibold text-[#0a7a55]">
+                <span className="tag items-baseline gap-1 px-2.5 py-1.5 text-[var(--success)]">
                   Laudo <span className="t-num text-[13px]">{car.laudo}/100</span>
                 </span>
               )}
               {car.maskedPlate && (
                 <span
                   title="Placa parcialmente oculta"
-                  className="t-num rounded-full bg-[var(--ink)] px-2.5 py-1 text-[13px] tracking-[0.04em] text-white"
+                  className="tag t-num bg-[var(--ink)] px-2.5 py-1.5 tracking-[0.06em] text-white"
                 >
                   <span className="sr-only">Placa parcialmente oculta: </span>
                   {car.maskedPlate}
@@ -121,9 +121,9 @@ export function VehicleCard({
           )}
 
           {highlights.length > 0 && (
-            <span className="absolute bottom-4 left-3 flex flex-wrap gap-1.5">
+            <span className="absolute bottom-0 left-0 flex flex-wrap">
               {highlights.map((badge) => (
-                <span key={badge} className={`t-spec rounded-full px-2.5 py-1 text-[12.5px] ${badgeTone[badge]}`}>
+                <span key={badge} className={`tag t-spec px-2.5 py-1.5 ${badgeTone[badge]}`}>
                   {badgeLabels[badge]}
                 </span>
               ))}
@@ -133,31 +133,26 @@ export function VehicleCard({
           {photos.length > 1 && (
             <span
               aria-hidden="true"
-              className="absolute inset-x-3 bottom-1.5 flex gap-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute right-3 bottom-3 flex w-16 gap-1 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             >
               {photos.map((p, i) => (
-                <span
-                  key={p.src}
-                  className={`h-[3px] flex-1 rounded-full transition-colors ${i === current ? "bg-white" : "bg-white/40"}`}
-                />
+                <span key={p.src} className={`h-[2px] flex-1 transition-colors ${i === current ? "bg-white" : "bg-white/45"}`} />
               ))}
             </span>
           )}
         </span>
 
-        {reason && <span className="mt-3 block text-[13.5px] font-semibold text-[var(--blue)]">{reason}</span>}
+        {reason && <span className="mt-4 block text-[14px] font-semibold text-[var(--blue)]">{reason}</span>}
 
         <span className={`${reason ? "mt-2" : "mt-4"} t-spec block text-[var(--ink-mute)]`}>{car.make}</span>
-        <span className={`mt-1 block leading-tight font-bold tracking-[-0.02em] ${listing ? "text-[20px]" : "text-[18px]"}`}>
+        <span className="mt-1.5 block text-[18px] leading-tight font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--blue)]">
           {car.model}
         </span>
-        <span className={`mt-0.5 line-clamp-2 block text-[var(--ink-mute)] ${listing ? "text-[15px]" : "text-[14.5px]"}`}>
-          {car.version}
+        <span className="mt-1 line-clamp-2 block text-[14px] leading-snug text-[var(--ink-mute)]">{car.version}</span>
+        <span className="mt-3 block text-[14px] text-[var(--body)]">
+          {car.year} · {car.kmLabel} · {car.gearbox}
         </span>
-        <span className="mt-2.5 block text-[14.5px]">
-          {car.year} · {car.kmLabel}
-        </span>
-        <span className="mt-1 flex items-center gap-1 text-[14px] text-[var(--ink-mute)]">
+        <span className="mt-1 flex items-center gap-1.5 text-[14px] text-[var(--ink-mute)]">
           <MapPin className="h-3.5 w-3.5 shrink-0" />
           {listing ? car.city : car.location}
         </span>
@@ -165,17 +160,12 @@ export function VehicleCard({
         <span
           className={
             listing
-              ? "mt-auto flex flex-col gap-3.5 pt-4 @xs:flex-row @xs:items-end @xs:justify-between"
-              : "mt-3 flex items-end justify-between gap-3"
+              ? "mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-3 pt-5"
+              : "mt-4 flex items-end justify-between gap-3"
           }
         >
-          <span className={`t-num leading-none ${listing ? "text-[26px]" : "text-[24px]"}`}>{car.priceLabel}</span>
-          {listing && (
-            <span className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] py-3 pr-4 pl-5 text-[15px] font-semibold text-white transition-colors duration-300 group-hover:bg-[var(--blue)] @xs:py-2.5">
-              Ver detalhes
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none" />
-            </span>
-          )}
+          <span className="t-num text-[22px] leading-none text-[var(--ink)]">{car.priceLabel}</span>
+          {listing && <span className="link-caps pb-0.5 text-[var(--ink)] group-hover:text-[var(--blue)]">Ver detalhes</span>}
         </span>
       </Link>
 
@@ -206,7 +196,7 @@ function FavoriteButton({ car }: { car: ProtoCar }) {
           animate={{ scale: 1, rotate: 0 }}
           exit={{ scale: 0.3 }}
           transition={{ type: "spring", stiffness: 520, damping: 14 }}
-          className={liked ? "text-[#e0245e]" : ""}
+          className={liked ? "text-[var(--error)]" : ""}
         >
           <Heart className="h-5 w-5" filled={liked} />
         </motion.span>
@@ -219,14 +209,14 @@ function FavoriteButton({ car }: { car: ProtoCar }) {
 export function VehicleCardSkeleton() {
   return (
     <div aria-hidden="true" className="flex h-full flex-col">
-      <span className="block aspect-[4/3] rounded-[6px] bg-[var(--paper-3)] motion-safe:animate-pulse" />
-      <span className="mt-4 block h-3 w-16 rounded-full bg-[var(--paper-3)] motion-safe:animate-pulse" />
-      <span className="mt-2.5 block h-5 w-2/3 rounded-full bg-[var(--paper-3)] motion-safe:animate-pulse" />
-      <span className="mt-2 block h-4 w-4/5 rounded-full bg-[var(--paper-3)] motion-safe:animate-pulse" />
-      <span className="mt-3 block h-4 w-1/2 rounded-full bg-[var(--paper-3)] motion-safe:animate-pulse" />
-      <span className="mt-auto flex flex-col gap-3.5 pt-5">
-        <span className="block h-7 w-28 rounded-full bg-[var(--paper-3)] motion-safe:animate-pulse" />
-        <span className="block h-11 w-full rounded-full bg-[var(--paper-3)] motion-safe:animate-pulse" />
+      <span className="block aspect-[4/3] bg-[var(--paper-2)] motion-safe:animate-pulse" />
+      <span className="mt-4 block h-3 w-16 bg-[var(--paper-3)] motion-safe:animate-pulse" />
+      <span className="mt-2.5 block h-5 w-2/3 bg-[var(--paper-3)] motion-safe:animate-pulse" />
+      <span className="mt-2 block h-4 w-4/5 bg-[var(--paper-2)] motion-safe:animate-pulse" />
+      <span className="mt-3 block h-4 w-1/2 bg-[var(--paper-2)] motion-safe:animate-pulse" />
+      <span className="mt-auto flex items-end justify-between pt-5">
+        <span className="block h-6 w-28 bg-[var(--paper-3)] motion-safe:animate-pulse" />
+        <span className="block h-4 w-24 bg-[var(--paper-2)] motion-safe:animate-pulse" />
       </span>
     </div>
   );

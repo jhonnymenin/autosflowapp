@@ -23,7 +23,7 @@ import {
   type Parsed,
 } from "../../_lib/search";
 import type { ProtoCar } from "../../_lib/types";
-import { ArrowRight, Close, Search, Sparkle } from "../icons";
+import { Close, Search, Sparkle } from "../icons";
 import { FeTag, useProto } from "../shell";
 import { ease } from "../motion";
 
@@ -149,7 +149,7 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.3, ease }}
-        className="rounded-[20px] bg-white p-3 text-[var(--ink)] shadow-[0_50px_100px_-40px_rgb(5_8_15/0.6)] sm:p-5"
+        className="border border-[var(--hairline)] bg-white p-4 text-[var(--ink)] sm:p-8"
       >
         <form
           role="search"
@@ -160,9 +160,10 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
           }}
           className="relative"
         >
-          <motion.div
-            animate={{ boxShadow: focused ? "inset 0 0 0 2px #1460f2" : "inset 0 0 0 0px #1460f2" }}
-            className="flex items-center gap-3 rounded-[14px] bg-[var(--paper-2)] px-4 sm:px-6"
+          <div
+            className={`flex items-center gap-3 border bg-white px-4 transition-colors sm:px-6 ${
+              focused ? "border-[var(--ink)] outline outline-1 -outline-offset-2 outline-[var(--ink)]" : "border-[var(--hairline-strong)] hover:border-[#8f8f8f]"
+            }`}
           >
             <motion.span animate={{ rotate: focused ? 90 : 0, scale: focused ? 1.15 : 1 }} transition={{ type: "spring", stiffness: 300, damping: 16 }}>
               <Sparkle className="h-6 w-6 text-[var(--blue)]" />
@@ -200,10 +201,10 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
                 aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
                 aria-label="Descreva o carro que você procura"
                 autoComplete="off"
-                className="w-full bg-transparent py-5 text-[17px] font-medium outline-none sm:py-6 sm:text-[20px]"
+                className="w-full bg-transparent py-4 text-[17px] font-medium outline-none focus-visible:outline-none sm:py-5 sm:text-[20px]"
               />
               {!text && (
-                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex items-center truncate text-[17px] text-[var(--ink-mute)] sm:text-[20px]">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center overflow-hidden whitespace-nowrap text-[17px] font-light text-[var(--ink-mute)] sm:text-[20px]">
                   Ex.: {placeholder}
                   <motion.span animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} className="ml-0.5 inline-block h-[1.1em] w-[2px] bg-[var(--blue)]" />
                 </span>
@@ -217,12 +218,12 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
                   inputRef.current?.focus();
                 }}
                 aria-label="Limpar busca"
-                className="grid h-9 w-9 place-items-center rounded-full text-[var(--ink-mute)] hover:bg-white"
+                className="grid h-10 w-10 place-items-center text-[var(--ink-mute)] hover:bg-[var(--paper-2)] hover:text-[var(--ink)]"
               >
                 <Close className="h-5 w-5" />
               </button>
             )}
-          </motion.div>
+          </div>
 
           <AnimatePresence>
             {open && suggestions.length > 0 && (
@@ -231,7 +232,7 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
-                className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-[14px] bg-white p-2 shadow-[0_30px_70px_-20px_rgb(5_8_15/0.45)]"
+                className="absolute inset-x-0 top-full z-30 -mt-px overflow-hidden border border-[var(--ink)] bg-white py-2 shadow-[0_16px_40px_-20px_rgb(0_0_0/0.35)]"
               >
                 <p className="t-spec px-4 pt-2 pb-1 text-[var(--ink-mute)]">Sugestões</p>
                 <ul id={listId} role="listbox">
@@ -246,7 +247,7 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
                         update(s.name);
                         setOpen(false);
                       }}
-                      className={`cursor-pointer rounded-[10px] px-4 py-3 text-[16px] ${i === active ? "bg-[var(--paper)]" : "hover:bg-[var(--paper-2)]"}`}
+                      className={`cursor-pointer px-4 py-3 text-[16px] ${i === active ? "bg-[var(--paper-2)]" : "hover:bg-[var(--paper-2)]"}`}
                     >
                       <span className="font-semibold">{s.name}</span> <span className="text-[var(--ink-mute)]">· {s.version}</span>
                     </li>
@@ -280,14 +281,14 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               exit={{ opacity: 0, scale: 0.6 }}
                               transition={{ type: "spring", stiffness: 500, damping: 28 }}
-                              className="inline-flex items-center gap-1 rounded-full bg-[var(--ink)] py-1.5 pr-1.5 pl-3.5 text-[14px] font-medium text-white"
+                              className="inline-flex min-h-9 items-center gap-1 bg-[var(--ink)] py-1 pr-1 pl-3.5 text-[14px] font-medium text-white"
                             >
                               {chip.label}
                               <button
                                 type="button"
                                 aria-label={`Remover ${chip.label}`}
                                 onClick={() => setParsed((p) => removeKey(p, chip.key))}
-                                className="grid h-6 w-6 place-items-center rounded-full hover:bg-white/20"
+                                className="grid h-7 w-7 place-items-center hover:bg-white/20"
                               >
                                 <Close className="h-3.5 w-3.5" />
                               </button>
@@ -298,18 +299,18 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
                       <span aria-live="polite" className="ml-auto flex items-center gap-3 text-[15px]">
                         <span className="flex -space-x-3">
                           {results.slice(0, 3).map((car) => (
-                            <span key={car.slug} className="relative h-9 w-12 overflow-hidden rounded-[6px] ring-2 ring-white">
+                            <span key={car.slug} className="relative h-9 w-12 overflow-hidden bg-[var(--card)] ring-2 ring-white">
                               <Image src={car.photos[0].src} alt="" fill sizes="160px" className="object-cover" />
                             </span>
                           ))}
                         </span>
                         <b className="t-num">{results.length}</b> {results.length === 1 ? "carro combina" : "carros combinam"}
                         {results.length > 0 ? (
-                          <Link href={catalogHref(parsed)} className="group inline-flex items-center gap-1 font-semibold text-[var(--blue)]">
-                            Ver resultados <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          <Link href={catalogHref(parsed)} className="link-caps text-[var(--blue)]">
+                            Ver resultados
                           </Link>
                         ) : (
-                          <button type="button" onClick={() => toast("Alerta criado: avisamos no WhatsApp quando entrar um carro assim.")} className="font-semibold text-[var(--blue)]">
+                          <button type="button" onClick={() => toast("Alerta criado: avisamos no WhatsApp quando entrar um carro assim.")} className="link-caps text-[var(--blue)]">
                             Criar alerta
                           </button>
                         )}
@@ -326,7 +327,7 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
           </AnimatePresence>
 
           {/* Filtros clássicos + Buscar carros. */}
-          <div className="grid grid-cols-1 gap-2 pt-3 sm:grid-cols-2 sm:gap-3 sm:pt-4 lg:grid-cols-[1fr_1fr_1fr_auto]">
+          <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-2 sm:pt-4 lg:grid-cols-[1fr_1fr_1fr_auto]">
             <LightSelect
               label="Marca"
               value={parsed.make ?? ""}
@@ -350,26 +351,19 @@ export function QuickSearch({ cars }: { cars: ProtoCar[] }) {
             />
             <Link
               href={catalogHref(parsed)}
-              className="group flex items-center justify-center gap-2 rounded-[14px] bg-[var(--blue)] px-8 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-[#0b46b8]"
+              className="btn btn-primary min-h-[60px]"
             >
               <Search className="h-5 w-5" /> Buscar carros
             </Link>
           </div>
         </form>
 
-        <div className="flex flex-wrap items-center gap-2 px-1 pt-4 pb-1">
-          <span className="text-[14px] text-[var(--ink-mute)]">Experimente:</span>
+        <div className="flex flex-wrap items-center gap-2 pt-5">
+          <span className="mr-1 text-[14px] text-[var(--ink-mute)]">Experimente:</span>
           {examples.map((example) => (
-            <motion.button
-              key={example}
-              type="button"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => typeExample(example)}
-              className="rounded-full bg-[#e8f0ff] px-3.5 py-1.5 text-[14px] font-medium text-[#0b46b8] transition-colors hover:bg-[var(--blue)] hover:text-white"
-            >
+            <button key={example} type="button" onClick={() => typeExample(example)} className="chip">
               {example}
-            </motion.button>
+            </button>
           ))}
         </div>
       </motion.div>
@@ -389,9 +383,9 @@ function LightSelect({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="relative flex flex-col rounded-[14px] bg-[var(--paper-2)] px-4 pt-2.5 pb-2 transition-colors focus-within:bg-[#e8f0ff] hover:bg-[var(--paper)]">
-      <span className="text-[12.5px] font-medium text-[var(--ink-mute)]">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} className="appearance-none bg-transparent pr-6 text-[16px] font-semibold outline-none">
+    <label className="relative flex min-h-[60px] flex-col justify-center border border-[var(--hairline-strong)] bg-white px-4 pt-2 pb-1.5 transition-colors hover:border-[#8f8f8f] focus-within:border-[var(--ink)] focus-within:outline focus-within:outline-1 focus-within:-outline-offset-2 focus-within:outline-[var(--ink)]">
+      <span className="text-[13px] font-medium text-[var(--ink-mute)]">{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="appearance-none bg-transparent pr-6 text-[16px] font-medium outline-none focus-visible:outline-none">
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

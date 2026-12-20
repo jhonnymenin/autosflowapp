@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Peças da v2 "Fluxo" (ver DESIGN.md): botões pílula com seta, revelação de
- * mídia por cortina, odômetro, letreiro que inclina com a velocidade da
- * rolagem e cabeçalho de seção.
+ * Peças do protótipo (ver DESIGN.md, v3 "Precisão"): botões retos, link de
+ * texto em caixa alta, revelação de mídia por cortina, odômetro, letreiro e
+ * cabeçalho de seção.
  */
 import {
   motion,
@@ -20,85 +20,93 @@ import {
 import Link from "next/link";
 import { useRef } from "react";
 
-import { ArrowRight } from "./icons";
-import { Magnetic, WordReveal, ease } from "./motion";
+import { WordReveal, ease } from "./motion";
 
 /* -------------------------------------------------------------------------
-   Botões
+   Botões (v3): retângulo de 48px, rótulo 14px 700, sem seta. Os nomes
+   PillLink/PillButton ficaram da v2 para não mexer em todas as telas.
    ---------------------------------------------------------------------- */
 
 type Tone = "blue" | "white" | "ink" | "ghost-night" | "ghost-paper" | "signal";
 
-const tones: Record<Tone, { shell: string; dot: string }> = {
-  blue: { shell: "bg-[var(--blue)] text-white", dot: "bg-white text-[var(--blue)]" },
-  white: { shell: "bg-white text-[var(--ink)]", dot: "bg-[var(--blue)] text-white" },
-  ink: { shell: "bg-[var(--ink)] text-white", dot: "bg-white text-[var(--ink)]" },
-  signal: { shell: "bg-[var(--signal)] text-[var(--ink)]", dot: "bg-[var(--ink)] text-[var(--signal)]" },
-  "ghost-night": { shell: "bg-white/[0.08] text-white hover:bg-white/[0.14]", dot: "bg-white text-[var(--ink)]" },
-  "ghost-paper": { shell: "bg-[var(--paper-3)] text-[var(--ink)] hover:bg-[#d8d4cb]", dot: "bg-[var(--ink)] text-white" },
+const toneClass: Record<Tone, string> = {
+  blue: "btn-primary",
+  signal: "btn-primary",
+  white: "btn-white",
+  ink: "btn-ink",
+  "ghost-night": "btn-on-dark",
+  "ghost-paper": "btn-secondary",
 };
 
-function PillInner({ children, tone, size }: { children: React.ReactNode; tone: Tone; size: "md" | "lg" }) {
-  return (
-    <>
-      <span className={`relative ${size === "lg" ? "pl-7 text-[17px]" : "pl-5 text-[15px]"} font-semibold`}>{children}</span>
-      <span
-        className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full ${tones[tone].dot} ${
-          size === "lg" ? "h-11 w-11" : "h-9 w-9"
-        }`}
-      >
-        <ArrowRight className="h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[150%]" />
-        <ArrowRight className="absolute h-5 w-5 -translate-x-[150%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0" />
-      </span>
-    </>
-  );
-}
-
-const pillClass = (tone: Tone, size: "md" | "lg") =>
-  `group inline-flex items-center gap-4 rounded-full ${size === "lg" ? "py-2 pr-2" : "py-1.5 pr-1.5"} transition-colors duration-300 ${tones[tone].shell}`;
+export const buttonClass = (tone: Tone = "blue", size: "md" | "lg" = "lg") => `btn ${toneClass[tone]} ${size === "md" ? "btn-sm" : ""}`;
 
 export function PillLink({
   href,
   children,
   tone = "blue",
   size = "lg",
-  magnetic = true,
   external,
   cursor,
+  className,
 }: {
   href: string;
   children: React.ReactNode;
   tone?: Tone;
   size?: "md" | "lg";
+  /** Sem efeito na v3 (o botão não segue mais o mouse). */
   magnetic?: boolean;
   external?: boolean;
   cursor?: string;
+  className?: string;
 }) {
-  const link = external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={pillClass(tone, size)} data-cursor={cursor}>
-      <PillInner tone={tone} size={size}>{children}</PillInner>
+  const cls = `${buttonClass(tone, size)} ${className ?? ""}`;
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls} data-cursor={cursor}>
+      {children}
     </a>
   ) : (
-    <Link href={href} className={pillClass(tone, size)} data-cursor={cursor}>
-      <PillInner tone={tone} size={size}>{children}</PillInner>
+    <Link href={href} className={cls} data-cursor={cursor}>
+      {children}
     </Link>
   );
-  return magnetic ? <Magnetic strength={0.18}>{link}</Magnetic> : link;
 }
 
 export function PillButton({
   children,
   tone = "blue",
   size = "lg",
-  magnetic = true,
+  magnetic: _magnetic,
   ...rest
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone; size?: "md" | "lg"; magnetic?: boolean }) {
-  const button = (
-    <button type="button" {...rest} className={`${pillClass(tone, size)} ${rest.className ?? ""}`}>
-      <PillInner tone={tone} size={size}>{children}</PillInner>
+  void _magnetic;
+  return (
+    <button type="button" {...rest} className={`${buttonClass(tone, size)} ${rest.className ?? ""}`}>
+      {children}
     </button>
   );
-  return magnetic ? <Magnetic strength={0.18}>{button}</Magnetic> : button;
+}
+
+/** Link de texto em caixa alta com "›" (VER TODOS OS CARROS ›). */
+export function TextLink({
+  href,
+  children,
+  className,
+  external,
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  external?: boolean;
+}) {
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`link-caps ${className ?? ""}`}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={`link-caps ${className ?? ""}`}>
+      {children}
+    </Link>
+  );
 }
 
 /* -------------------------------------------------------------------------
@@ -217,7 +225,6 @@ export function VelocityMarquee({
   const velocity = useVelocity(scrollY);
   const smooth = useSpring(velocity, { damping: 50, stiffness: 400 });
   const factor = useTransform(smooth, [-2000, 0, 2000], [-4, 0, 4], { clamp: false });
-  const skew = useTransform(smooth, [-2500, 0, 2500], [8, 0, -8]);
   const direction = useRef(1);
   const pos = useTransform(x, (v) => `${wrap(-50, 0, v)}%`);
 
@@ -238,8 +245,8 @@ export function VelocityMarquee({
     <>
       {words.map((word, i) => (
         <span key={`${word}-${i}`} className="flex items-center">
-          <span className={i % 2 ? "outline-text" : undefined}>{word}</span>
-          <span aria-hidden="true" className="mx-[0.35em] inline-block h-[0.16em] w-[0.9em] rounded-full bg-[var(--signal)]" />
+          <span>{word}</span>
+          <span aria-hidden="true" className="mx-[0.5em] inline-block h-[0.14em] w-[0.6em] bg-current opacity-40" />
         </span>
       ))}
     </>
@@ -247,7 +254,7 @@ export function VelocityMarquee({
 
   return (
     <div aria-hidden="true" className={`overflow-hidden py-6 sm:py-10 ${toneClass} ${className ?? ""}`}>
-      <motion.div style={{ x: pos, skewX: skew }} className="t-mega flex w-max whitespace-nowrap">
+      <motion.div style={{ x: pos }} className="t-mega flex w-max whitespace-nowrap">
         {row}
         {row}
       </motion.div>

@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * Jornadas: para cada persona, seis passos com o ponto de contato no
+ * Jornadas (v3): abas retas, curva sobre faixa suave, passos em colunas
+ * separadas por linha. Para cada persona, seis passos com o ponto de contato no
  * protótipo e uma curva de emoção (da ansiedade à confiança) que se desenha
  * ao aparecer e a cada troca de persona.
  */
@@ -55,7 +56,7 @@ export function Journeys() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <WordReveal as="h2" text="Da desconfiança à chave na mão." className="t-display" />
-            <p className="t-lead mt-6 max-w-2xl text-[var(--ink-mute)]">
+            <p className="t-lead mt-6 max-w-2xl text-[var(--body)]">
               Seis passos por pessoa, cada um ligado à tela do protótipo onde ele acontece. A curva mostra como a confiança
               deve subir a cada passo: é a hipótese que os testes de usabilidade vão confirmar ou corrigir.
             </p>
@@ -63,7 +64,7 @@ export function Journeys() {
         </div>
 
         {/* Escolha da persona */}
-        <div role="tablist" aria-label="Escolha a persona" className="mt-12 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Escolha a persona" className="mt-12 flex flex-wrap gap-x-9 border-b border-[var(--hairline-strong)]">
           {personas.map((p) => {
             const active = p.key === key;
             return (
@@ -77,14 +78,9 @@ export function Journeys() {
                   setKey(p.key);
                   setHover(null);
                 }}
-                className={`relative rounded-full px-5 py-3 text-[16px] font-semibold transition-colors ${active ? "text-white" : "bg-[var(--paper-3)] hover:bg-[#d8d4cb]"}`}
+                className="tab -mb-px py-4"
               >
-                {active && (
-                  <motion.span layoutId="ux-persona" className="absolute inset-0 rounded-full bg-[var(--ink)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
-                )}
-                <span className="relative">
-                  {p.role} <span className={active ? "text-white/60" : "text-[var(--ink-mute)]"}>· {p.name}</span>
-                </span>
+                {p.role} <span className="font-normal">· {p.name}</span>
               </button>
             );
           })}
@@ -107,9 +103,9 @@ export function Journeys() {
           <div className="mt-10">
             <div>
               {/* Curva de emoção */}
-              <div className="relative h-[15rem] rounded-[6px] bg-[var(--paper-2)] sm:h-[17rem]">
-                <span className="absolute top-4 left-4 text-[14px] font-semibold text-[#0c7a4c]">Confiança</span>
-                <span className="absolute bottom-4 left-4 text-[14px] font-semibold text-[#b23a2e]">Ansiedade</span>
+              <div className="relative h-[15rem] bg-[var(--paper-2)] sm:h-[17rem]">
+                <span className="t-spec absolute top-4 left-4 text-[var(--ink-mute)]">Confiança</span>
+                <span className="t-spec absolute bottom-4 left-4 text-[var(--ink-mute)]">Ansiedade</span>
                 <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full">
                   <AnimatePresence mode="wait">
                     <motion.g key={key} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
@@ -124,8 +120,8 @@ export function Journeys() {
                         d={line}
                         fill="none"
                         stroke="var(--blue)"
-                        strokeWidth={4}
-                        strokeLinecap="round"
+                        strokeWidth={3}
+                        strokeLinecap="square"
                         vectorEffect="non-scaling-stroke"
                         initial={{ pathLength: 0 }}
                         whileInView={{ pathLength: 1 }}
@@ -155,7 +151,7 @@ export function Journeys() {
                         }`}
                       />
                       <span
-                        className={`absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-semibold transition-colors duration-300 lg:block ${
+                        className={`absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap px-2.5 py-1 text-[13px] font-semibold transition-colors duration-300 lg:block ${
                           lit ? "bg-[var(--ink)] text-white" : "bg-white text-[var(--ink)]"
                         }`}
                       >
@@ -174,7 +170,7 @@ export function Journeys() {
                   animate="show"
                   exit={{ opacity: 0, transition: { duration: 0.2 } }}
                   variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-                  className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+                  className="mt-8 grid grid-cols-1 gap-x-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
                 >
                   {steps.map((step, i) => (
                     <motion.li
@@ -182,16 +178,16 @@ export function Journeys() {
                       variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }}
                       onPointerEnter={() => setHover(i)}
                       onPointerLeave={() => setHover(null)}
-                      className={`flex flex-col rounded-[6px] p-4 transition-colors duration-300 ${hover === i ? "bg-[var(--paper-2)]" : ""}`}
+                      className={`flex flex-col px-1 pb-6 transition-colors duration-300 ${hover === i ? "bg-[var(--paper-2)]" : ""}`}
                     >
-                      <span aria-hidden="true" className="mb-4 block h-1 w-10 rounded-full bg-[var(--blue)]" style={{ opacity: 0.25 + step.emotion * 0.75 }} />
-                      <h3 className="text-[18px] leading-snug font-[650] tracking-[-0.02em]">{step.title}</h3>
-                      <p className="mt-1 text-[14px] font-semibold text-[#0b46b8] lg:hidden">{step.feels}</p>
-                      <p className="mt-3 flex-1 text-[15.5px] leading-relaxed text-[var(--ink-mute)]">“{step.thinks}”</p>
+                      {/* Faixa de confiança do passo: mais forte quanto mais confiança. */}
+                      <span aria-hidden="true" className="mb-5 block h-[3px] w-full bg-[var(--blue)] transition-opacity duration-300" style={{ opacity: hover === i ? 1 : 0.2 + step.emotion * 0.7 }} />
+                      <h3 className="text-[18px] leading-snug font-bold">{step.title}</h3>
+                      <p className="t-spec mt-1.5 text-[var(--blue)] lg:hidden">{step.feels}</p>
+                      <p className="mt-3 flex-1 text-[16px] leading-relaxed text-[var(--body)]">“{step.thinks}”</p>
                       {step.touch.href ? (
                         <Link
                           href={step.touch.href}
-                          data-cursor="Abrir"
                           onFocus={() => setHover(i)}
                           onBlur={() => setHover(null)}
                           className="group mt-4 inline-flex items-start gap-1.5 text-[14px] font-semibold text-[var(--blue)]"

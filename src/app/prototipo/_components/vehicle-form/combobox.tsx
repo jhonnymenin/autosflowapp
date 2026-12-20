@@ -123,7 +123,7 @@ export function Combobox({
       className={
         mobile
           ? "flex-1 overflow-y-auto overscroll-contain px-3 pb-8"
-          : "absolute inset-x-0 top-[calc(100%+6px)] z-40 max-h-72 overflow-y-auto overscroll-contain rounded-[12px] bg-white p-1.5 shadow-[0_18px_44px_-14px_rgb(11_15_23/0.35)]"
+          : "absolute inset-x-0 top-[calc(100%-1px)] z-40 max-h-72 overflow-y-auto overscroll-contain border border-[var(--ink)] bg-white py-1 shadow-[0_14px_32px_-16px_rgb(0_0_0/0.35)]"
       }
     >
       {filtered.length === 0 && (
@@ -143,8 +143,8 @@ export function Combobox({
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => pick(option)}
             onMouseMove={() => setActive(i)}
-            className={`flex cursor-pointer items-center justify-between gap-3 rounded-[9px] px-3 ${mobile ? "py-4 text-[17px]" : "py-2.5 text-[16px]"} ${
-              isActive ? "bg-[var(--paper)]" : ""
+            className={`flex cursor-pointer items-center justify-between gap-3 px-4 text-[var(--ink)] ${mobile ? "border-b border-[var(--hairline)] py-4 text-[17px]" : "py-2.5 text-[16px]"} ${
+              isActive ? "bg-[var(--paper-2)]" : ""
             } ${selected ? "font-semibold" : ""}`}
           >
             <span>{option}</span>
@@ -196,21 +196,21 @@ export function Combobox({
               exit={reduce ? { opacity: 0 } : { y: "100%" }}
               transition={{ duration: 0.45, ease }}
               data-lenis-prevent
-              className="fixed inset-0 z-[90] flex flex-col bg-[var(--paper-2)]"
+              className="fixed inset-0 z-[90] flex flex-col bg-white"
             >
               <div className="flex items-center justify-between px-5 pb-3 pt-5">
-                <p className="t-title text-[1.5rem]">{label}</p>
+                <p className="t-title">{label}</p>
                 <button
                   type="button"
                   onClick={() => close(true)}
                   aria-label="Fechar a lista"
-                  className="grid h-11 w-11 place-items-center rounded-full bg-[var(--paper-3)]"
+                  className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-[var(--paper-2)]"
                 >
                   <Close className="h-5 w-5" />
                 </button>
               </div>
               <div className="relative px-5 pb-3">
-                <Search className="pointer-events-none absolute left-9 top-1/2 h-5 w-5 -translate-y-[calc(50%+6px)] text-[var(--ink-mute)]" />
+                <Search className="pointer-events-none absolute left-9 top-1/2 z-10 h-5 w-5 -translate-y-[calc(50%+6px)] text-[var(--ink-mute)]" />
                 <input
                   ref={searchRef}
                   type="text"
@@ -229,7 +229,7 @@ export function Combobox({
                   onKeyDown={onKeyDown}
                   placeholder="Digite para filtrar"
                   autoComplete="off"
-                  className="w-full rounded-[12px] bg-white py-3.5 pl-12 pr-4 text-[17px] font-medium outline-none ring-[var(--blue)] focus:ring-2"
+                  className="input pl-12"
                 />
               </div>
               {list}

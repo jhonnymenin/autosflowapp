@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { AccountPage, Card, Field, PageTitle, ProtoNote, SubmitButton } from "../_components/account";
-import { ArrowRight, Check } from "../_components/icons";
+import { Check } from "../_components/icons";
 import { ease } from "../_components/motion";
 import { FeTag } from "../_components/shell";
 import { PASSWORD_RULE, isValidEmail, isValidPassword } from "../_lib/forms";
@@ -60,10 +60,10 @@ function RequestLink() {
         <AnimatePresence mode="wait" initial={false}>
           {sent ? (
             <motion.div key="sent" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease }}>
-              <p role="status" className="text-[18px] leading-relaxed">
+              <p role="status" className="text-[18px] leading-relaxed text-[var(--ink)]">
                 Se esse e-mail tiver cadastro, enviamos um link que vale por <b className="font-semibold">30 minutos</b>.
               </p>
-              <p className="mt-3 text-[15px] text-[var(--ink-mute)]">
+              <p className="mt-3 text-[15px] text-[var(--body)]">
                 Não chegou em alguns minutos? Olhe a caixa de spam ou{" "}
                 <button
                   type="button"
@@ -76,9 +76,9 @@ function RequestLink() {
               </p>
               <Link
                 href="/prototipo/recuperar?etapa=nova"
-                className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[#fff3d6] py-4 text-[16px] font-semibold text-[#6b4500] ring-1 ring-[#e8c873] ring-inset transition-colors hover:bg-[#ffeab8]"
+                className="btn btn-secondary btn-block mt-7 border-dashed"
               >
-                Abrir o link do e-mail (simulação) <ArrowRight className="h-4 w-4" />
+                Abrir o link do e-mail (simulação)
               </Link>
             </motion.div>
           ) : (
@@ -165,13 +165,13 @@ function NewPassword() {
     return (
       <Card>
         <div ref={doneRef} tabIndex={-1} role="status" className="outline-none">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-[#e1f5ea] text-[#0c7a4c]">
+          <span className="grid h-12 w-12 place-items-center rounded-full bg-[var(--success-tint)] text-[var(--success)]">
             <Check className="h-6 w-6" />
           </span>
-          <p className="mt-5 text-[20px] font-semibold leading-snug">
+          <p className="mt-5 text-[20px] font-semibold leading-snug text-[var(--ink)]">
             {done === "entrou" ? "Senha trocada. Encerramos as outras sessões e você já entrou." : "Senha trocada. Encerramos as outras sessões."}
           </p>
-          {done === "sem-conta" && <p className="mt-2 text-[16px] text-[var(--ink-mute)]">Agora é só entrar com a senha nova.</p>}
+          {done === "sem-conta" && <p className="mt-2 text-[16px] text-[var(--body)]">Agora é só entrar com a senha nova.</p>}
         </div>
         <div className="mt-7">
           <SubmitButton type="button" onClick={next}>
@@ -212,7 +212,7 @@ function NewPassword() {
               />
             )}
           </Field>
-          <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[var(--ink-mute)]">
+          <label className="flex cursor-pointer items-center gap-2 text-[15px] text-[var(--body)]">
             <input type="checkbox" checked={show} onChange={(event) => setShow(event.target.checked)} className="h-4 w-4 accent-[var(--blue)]" />
             Mostrar as senhas
           </label>

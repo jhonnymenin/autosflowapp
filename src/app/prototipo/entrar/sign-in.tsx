@@ -13,7 +13,6 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { AccountPage, Card, Checkbox, Field, PageTitle, ProtoNote, SubmitButton } from "../_components/account";
-import { ArrowRight } from "../_components/icons";
 import { ease } from "../_components/motion";
 import { FeTag } from "../_components/shell";
 import { PASSWORD_RULE, isValidEmail, isValidPassword } from "../_lib/forms";
@@ -103,9 +102,9 @@ export function SignIn({ next }: { next?: string }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease }}
-          className="mt-6 rounded-[12px] bg-[var(--paper-3)] px-4 py-3 text-[15px] leading-snug"
+          className="mt-6 bg-white px-5 py-3.5 text-[15px] leading-snug text-[var(--body)]"
         >
-          Você veio de: <b className="font-semibold">{placeName(target)}</b>. Depois de entrar, voltamos para lá.
+          Você veio de: <b className="font-semibold text-[var(--ink)]">{placeName(target)}</b>. Depois de entrar, voltamos para lá.
         </motion.p>
       )}
 
@@ -122,7 +121,7 @@ export function SignIn({ next }: { next?: string }) {
               <button
                 type="button"
                 onClick={signOut}
-                className="rounded-full bg-[var(--paper)] py-3.5 text-[16px] font-semibold transition-colors hover:bg-[var(--paper-3)]"
+                className="btn btn-secondary btn-block"
               >
                 Não é você? Sair
               </button>
@@ -141,10 +140,10 @@ export function SignIn({ next }: { next?: string }) {
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.35, ease }}
-                    className="overflow-hidden rounded-[12px] bg-[#fdecea] text-[15px] text-[#8a1c12] outline-none"
+                    className="overflow-hidden bg-[var(--error-tint)] text-[15px] text-[var(--ink)] outline-none"
                   >
                     <p className="px-4 py-3">
-                      <b className="font-semibold">E-mail ou senha não conferem.</b> Confira e tente de novo, ou{" "}
+                      <b className="font-semibold text-[var(--error)]">E-mail ou senha não conferem.</b> Confira e tente de novo, ou{" "}
                       <Link href="/prototipo/recuperar" className="font-semibold underline underline-offset-4">
                         troque a senha
                       </Link>
@@ -195,7 +194,7 @@ export function SignIn({ next }: { next?: string }) {
                   type="button"
                   onClick={() => setShow((s) => !s)}
                   aria-pressed={show}
-                  className="absolute right-2 top-[2.3rem] rounded-full px-3 py-2 text-[14px] font-semibold text-[var(--blue)] hover:bg-white"
+                  className="absolute right-px top-[31px] h-[46px] px-4 text-[14px] font-semibold text-[var(--blue)] transition-colors hover:text-[var(--blue-active)]"
                 >
                   {show ? "Ocultar" : "Mostrar"}
                 </button>
@@ -222,9 +221,9 @@ export function SignIn({ next }: { next?: string }) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4, ease }}
-                  className="mt-5 rounded-[12px] bg-[var(--paper)] p-4"
+                  className="mt-6 bg-[var(--paper-2)] p-5"
                 >
-                  <p className="text-[15px] leading-snug">
+                  <p className="text-[15px] leading-snug text-[var(--body)]">
                     {failed
                       ? "Neste navegador ainda não existe conta criada no protótipo. Crie uma ou veja as telas com a conta de demonstração."
                       : "Primeira vez no protótipo? Veja as telas de quem já tem conta com a conta de demonstração."}
@@ -232,9 +231,9 @@ export function SignIn({ next }: { next?: string }) {
                   <button
                     type="button"
                     onClick={demo}
-                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f2633]"
+                    className="btn btn-ink btn-block mt-4 px-5 py-3"
                   >
-                    Entrar com a conta de demonstração <ArrowRight className="h-4 w-4" />
+                    Entrar com a conta de demonstração
                   </button>
                 </motion.div>
               )}

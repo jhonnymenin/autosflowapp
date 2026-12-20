@@ -2,10 +2,10 @@
 
 /**
  * Catálogo de veículos (pacote 02 do Lee, CAT-01 a CAT-06), com o estoque
- * real e o visual "Fluxo" (DESIGN.md).
+ * real e o visual da v3 "Precisão" (DESIGN.md).
  *
- * Faixa noturna: busca em texto livre que preenche os filtros (CAT-01).
- * Papel: coluna de filtros (gaveta no celular), contagem, ordenação, chips,
+ * Faixa escura (a única da página, como faixa de destaque): busca em texto livre que preenche os filtros (CAT-01).
+ * Tela branca: coluna de filtros (gaveta no celular), contagem, ordenação, chips,
  * grade de cards (CAT-05), "Carregar mais" e "Talvez você se interesse"
  * (CAT-04). Estados de carregamento, vazio e erro (CAT-06).
  * Tudo na URL, com o vocabulário do DESIGN.md.
@@ -18,7 +18,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import Image from "@/components/image";
 
 import type { ProtoCar } from "../../_lib/types";
-import { ArrowRight, ChevronDown, Close, Search } from "../../_components/icons";
+import { ChevronDown, Close, Search } from "../../_components/icons";
 import { ease, WordReveal } from "../../_components/motion";
 import { FeTag, useProto } from "../../_components/shell";
 import { PillButton } from "../../_components/ui";
@@ -49,7 +49,11 @@ import { FilterDrawer, FilterPanel } from "./filter-panel";
 /** "Experimente:" — duas frases que batem com o estoque e duas do material do Lee. */
 const EXAMPLES = ["suv automático até 130 mil", "tracker 2024", "civic ex 2017 até 100 mil", "hatch flex até 60 mil"];
 
-const grid = "grid grid-cols-[repeat(auto-fill,minmax(min(100%,17.5rem),1fr))] gap-x-6 gap-y-12";
+const grid = "grid grid-cols-[repeat(auto-fill,minmax(min(100%,17.5rem),1fr))] gap-x-6 gap-y-14";
+
+/** Ficha reta sobre a faixa escura (sugestões e buscas recentes). */
+const nightChip =
+  "inline-flex min-h-10 items-center border border-[var(--on-night-line)] px-3.5 text-[14px] font-medium text-[var(--on-night)] transition-colors hover:border-white";
 
 export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initialQuery: string; cover: string }) {
   const router = useRouter();
@@ -167,226 +171,219 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
       {/* ---------------------------------------------------------------
           Faixa noturna: título e busca em texto livre (CAT-01)
           ------------------------------------------------------------ */}
-      <section className="night grain relative overflow-hidden pt-[calc(4.75rem+2.5rem)] pb-12 sm:pt-[calc(4.75rem+4rem)] sm:pb-16">
+      <section className="night relative overflow-hidden pt-[calc(4rem+2.5rem)] pb-12 sm:pt-[calc(4rem+4rem)] sm:pb-16">
         <FeTag
           code="CAT-01"
           title="Busca em cascata: marca, modelo e versão"
-          className="top-[calc(4.75rem+0.75rem)] left-4 sm:left-8"
+          className="top-[calc(4rem+0.75rem)] left-4 sm:left-8"
         />
 
-        <motion.div
-          aria-hidden="true"
-          initial={{ scale: 1.12, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2.2, ease }}
-          className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[58%]"
-        >
-          <Image src={cover} alt="" fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--night)_0%,rgb(5_8_15/0.88)_32%,rgb(5_8_15/0.5)_70%,rgb(5_8_15/0.65)_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,var(--night),transparent)]" />
-        </motion.div>
+        <div className="container-p relative z-[2] lg:grid lg:grid-cols-12 lg:gap-x-10">
+          <div className="min-w-0 lg:col-span-7">
+            <nav aria-label="Você está em" className="text-[14px] text-[var(--on-night-mute)]">
+              <ol className="flex items-center gap-2">
+                <li>
+                  <Link href="/prototipo" className="transition-colors hover:text-white">
+                    Início
+                  </Link>
+                </li>
+                <li aria-hidden="true">›</li>
+                <li aria-current="page" className="text-white">
+                  Catálogo
+                </li>
+              </ol>
+            </nav>
 
-        <div className="container-p relative z-[2]">
-          <nav aria-label="Você está em" className="text-[14px] text-[var(--on-night-mute)]">
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/prototipo" className="transition-colors hover:text-white">
-                  Início
-                </Link>
-              </li>
-              <li aria-hidden="true">›</li>
-              <li aria-current="page" className="text-white">
-                Catálogo
-              </li>
-            </ol>
-          </nav>
-
-          <div className="mt-5 max-w-[60rem]">
-            <WordReveal
-              as="h1"
-              inView={false}
-              text="Catálogo de veículos"
-              className="t-display text-[clamp(2.6rem,6.2vw,6.4rem)]"
-            />
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.3, ease }}
-              className="t-lead mt-5 max-w-xl text-[var(--on-night-mute)]"
-            >
-              {cars.length} carros à venda em {cars[0]?.city ?? "São Paulo"}. Escreva do seu jeito, como falaria com o vendedor,
-              ou use os filtros.
-            </motion.p>
-          </div>
-
-          <motion.form
-            role="search"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.45, ease }}
-            onSubmit={(event) => {
-              event.preventDefault();
-              search(text);
-            }}
-            className="mt-9 max-w-3xl"
-          >
-            <label htmlFor={searchId} className="sr-only">
-              Buscar carro em texto livre
-            </label>
-            <div className="relative flex h-16 items-center rounded-full bg-white text-[var(--ink)] ring-[var(--blue-glow)] transition-shadow focus-within:ring-4">
-              <Search className="pointer-events-none absolute left-5 h-6 w-6 text-[var(--blue)] sm:left-6" />
-              <input
-                id={searchId}
-                type="search"
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-                placeholder="Ex.: SUV até 130 mil"
-                autoComplete="off"
-                enterKeyHint="search"
-                className={`h-full w-full min-w-0 rounded-full bg-transparent pl-14 text-[16px] font-medium sm:pl-16 sm:text-[18px] ${text ? "pr-40" : "pr-28"} outline-none placeholder:text-[var(--ink-mute)] [&::-webkit-search-cancel-button]:hidden`}
+            <div className="mt-5 max-w-[60rem]">
+              <WordReveal
+                as="h1"
+                inView={false}
+                text="Catálogo de veículos"
+                className="t-display text-[clamp(2.5rem,4.6vw,4.5rem)]"
               />
-              <div className="absolute right-2 flex items-center gap-1.5">
-                <AnimatePresence>
-                  {text && (
-                    <motion.button
-                      type="button"
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.6 }}
-                      onClick={() => search("")}
-                      aria-label="Limpar busca"
-                      className="grid h-10 w-10 place-items-center rounded-full bg-[var(--paper-3)] text-[var(--ink)]"
-                    >
-                      <Close className="h-4 w-4" />
-                    </motion.button>
-                  )}
-                </AnimatePresence>
-                <button
-                  type="submit"
-                  className="h-12 rounded-full bg-[var(--blue)] px-5 text-[16px] font-semibold text-white transition-colors hover:bg-[var(--ink)]"
-                >
-                  Buscar
-                </button>
-              </div>
-            </div>
-          </motion.form>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease }}
-            className="mt-5 flex max-w-4xl flex-wrap items-center gap-2 text-[14.5px]"
-          >
-            <span className="mr-1 text-[var(--on-night-mute)]">Experimente:</span>
-            {EXAMPLES.map((example) => (
-              <button
-                key={example}
-                type="button"
-                onClick={() => search(example)}
-                className="rounded-full bg-white/[0.08] px-4 py-2 font-medium text-[var(--on-night)] transition-colors hover:bg-white/[0.16]"
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.3, ease }}
+                className="t-lead mt-5 max-w-xl text-[var(--on-night-mute)]"
               >
-                {example}
-              </button>
-            ))}
-          </motion.div>
+                {cars.length} carros à venda em {cars[0]?.city ?? "São Paulo"}. Escreva do seu jeito, como falaria com o vendedor,
+                ou use os filtros.
+              </motion.p>
+            </div>
 
-          {/* "Entendemos:" — chips removíveis, descartes e queda para o texto. */}
-          <div aria-live="polite" className="max-w-4xl">
-            <AnimatePresence initial={false}>
-              {fromText && (understoodChips.length > 0 || fromText.discarded.length > 0) && (
-                <motion.div
-                  key={fromText.text}
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.45, ease }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-6 rounded-[18px] bg-white/[0.06] p-4 sm:p-5">
-                    {understoodChips.some((chip) => chip.id !== "q") ? (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="mr-1 text-[15px] font-semibold text-white">Entendemos:</span>
-                        <ChipList chips={understoodChips.filter((chip) => chip.id !== "q")} onRemove={remove} tone="night" />
-                      </div>
-                    ) : (
-                      <p className="text-[15px] text-white">
-                        Não reconhecemos filtros nessa frase, então buscamos pelo texto
-                        {filters.q ? (
-                          <>
-                            {" "}
-                            <b>“{filters.q}”</b>
-                          </>
-                        ) : null}
-                        .
-                      </p>
+            <motion.form
+              role="search"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.45, ease }}
+              onSubmit={(event) => {
+                event.preventDefault();
+                search(text);
+              }}
+              className="mt-9 max-w-3xl"
+            >
+              <label htmlFor={searchId} className="sr-only">
+                Buscar carro em texto livre
+              </label>
+              <div className="relative flex h-16 items-stretch bg-white text-[var(--ink)] outline-offset-2 focus-within:outline-2 focus-within:outline-white">
+                <Search className="pointer-events-none absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2 text-[var(--ink-mute)] sm:left-6" />
+                <input
+                  id={searchId}
+                  type="search"
+                  value={text}
+                  onChange={(event) => setText(event.target.value)}
+                  placeholder="Ex.: SUV até 130 mil"
+                  autoComplete="off"
+                  enterKeyHint="search"
+                  className="h-full w-full min-w-0 bg-transparent pr-3 pl-13 text-[16px] font-medium outline-none placeholder:font-light placeholder:text-[var(--ink-mute)] sm:pl-15 sm:text-[18px] [&::-webkit-search-cancel-button]:hidden"
+                />
+                <div className="flex shrink-0 items-stretch">
+                  <AnimatePresence>
+                    {text && (
+                      <motion.button
+                        type="button"
+                        initial={{ opacity: 0, scale: 0.6 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.6 }}
+                        onClick={() => search("")}
+                        aria-label="Limpar busca"
+                        className="grid w-12 place-items-center text-[var(--ink-mute)] transition-colors hover:text-[var(--ink)]"
+                      >
+                        <Close className="h-4 w-4" />
+                      </motion.button>
                     )}
-                    {understoodChips.some((chip) => chip.id === "q") && understoodChips.some((chip) => chip.id !== "q") && (
-                      <p className="mt-3 text-[14.5px] text-[var(--on-night-mute)]">
-                        O resto da frase virou busca por texto: <b className="text-white">“{filters.q}”</b>.
-                      </p>
-                    )}
-                    {fromText.discarded.length > 0 && (
-                      <p className="mt-3 text-[14.5px] text-[var(--on-night-mute)]">
-                        Não temos <b className="text-white">{fromText.discarded.join(" nem ")}</b> no estoque agora, então ficou
-                        de fora da busca.
-                      </p>
-                    )}
-                    {understoodChips.some((chip) => chip.id !== "q") && (
-                      <p className="mt-3 text-[14.5px] text-[var(--on-night-mute)]">
-                        Os filtros já vieram preenchidos. É só ajustar.
-                      </p>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  </AnimatePresence>
+                  <button type="submit" className="btn btn-primary h-full px-6 sm:px-9">
+                    Buscar
+                  </button>
+                </div>
+              </div>
+            </motion.form>
 
-          {/* CAT-06 · buscas recentes (só neste navegador). */}
-          {recent.length > 0 && (
-            <div className="mt-6 flex max-w-4xl flex-wrap items-center gap-2 text-[14px]">
-              <span className="mr-1 text-[var(--on-night-mute)]">Buscas recentes:</span>
-              {recent.slice(0, 4).map((item) => (
-                <button
-                  key={item.query}
-                  type="button"
-                  onClick={() => {
-                    apply(fromParams(new URLSearchParams(item.query), cars).filters);
-                    setFromText(null);
-                    setText("");
-                  }}
-                  className="max-w-[22rem] truncate rounded-full bg-white/[0.08] px-3.5 py-1.5 text-[var(--on-night)] transition-colors hover:bg-white/[0.16]"
-                >
-                  {item.label}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6, ease }}
+              className="mt-5 flex max-w-4xl flex-wrap items-center gap-2 text-[14px]"
+            >
+              <span className="mr-1 text-[var(--on-night-mute)]">Experimente:</span>
+              {EXAMPLES.map((example) => (
+                <button key={example} type="button" onClick={() => search(example)} className={nightChip}>
+                  {example}
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  clearRecentSearches();
-                  toast("Buscas recentes apagadas deste navegador.");
-                }}
-                className="px-2 py-1.5 font-semibold text-[var(--on-night-mute)] underline underline-offset-4 transition-colors hover:text-white"
-              >
-                Limpar
-              </button>
+            </motion.div>
+
+            {/* "Entendemos:" — chips removíveis, descartes e queda para o texto. */}
+            <div aria-live="polite" className="max-w-4xl">
+              <AnimatePresence initial={false}>
+                {fromText && (understoodChips.length > 0 || fromText.discarded.length > 0) && (
+                  <motion.div
+                    key={fromText.text}
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.45, ease }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-6 bg-[var(--night-2)] p-4 sm:p-5">
+                      {understoodChips.some((chip) => chip.id !== "q") ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="mr-1 text-[15px] font-semibold text-white">Entendemos:</span>
+                          <ChipList chips={understoodChips.filter((chip) => chip.id !== "q")} onRemove={remove} tone="night" />
+                        </div>
+                      ) : (
+                        <p className="text-[15px] text-white">
+                          Não reconhecemos filtros nessa frase, então buscamos pelo texto
+                          {filters.q ? (
+                            <>
+                              {" "}
+                              <b>“{filters.q}”</b>
+                            </>
+                          ) : null}
+                          .
+                        </p>
+                      )}
+                      {understoodChips.some((chip) => chip.id === "q") && understoodChips.some((chip) => chip.id !== "q") && (
+                        <p className="mt-3 text-[14px] text-[var(--on-night-mute)]">
+                          O resto da frase virou busca por texto: <b className="text-white">“{filters.q}”</b>.
+                        </p>
+                      )}
+                      {fromText.discarded.length > 0 && (
+                        <p className="mt-3 text-[14px] text-[var(--on-night-mute)]">
+                          Não temos <b className="text-white">{fromText.discarded.join(" nem ")}</b> no estoque agora, então ficou
+                          de fora da busca.
+                        </p>
+                      )}
+                      {understoodChips.some((chip) => chip.id !== "q") && (
+                        <p className="mt-3 text-[14px] text-[var(--on-night-mute)]">
+                          Os filtros já vieram preenchidos. É só ajustar.
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          )}
+
+            {/* CAT-06 · buscas recentes (só neste navegador). */}
+            {recent.length > 0 && (
+              <div className="mt-6 flex max-w-4xl flex-wrap items-center gap-2 text-[14px]">
+                <span className="mr-1 text-[var(--on-night-mute)]">Buscas recentes:</span>
+                {recent.slice(0, 4).map((item) => (
+                  <button
+                    key={item.query}
+                    type="button"
+                    onClick={() => {
+                      apply(fromParams(new URLSearchParams(item.query), cars).filters);
+                      setFromText(null);
+                      setText("");
+                    }}
+                    className={`${nightChip} max-w-[22rem] truncate`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearRecentSearches();
+                    toast("Buscas recentes apagadas deste navegador.");
+                  }}
+                  className="px-2 py-2 font-semibold text-[var(--on-night-mute)] underline underline-offset-4 transition-colors hover:text-white"
+                >
+                  Limpar
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* A foto de um carro do estoque, à direita, como na faixa de destaque. */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease }}
+            className="relative mt-11 hidden aspect-[4/3] self-start overflow-hidden bg-[var(--night-2)] lg:col-span-5 lg:block"
+          >
+            <Image src={cover} alt="" fill priority sizes="(min-width: 1440px) 520px, 40vw" className="object-cover" />
+          </motion.div>
         </div>
       </section>
 
       {/* ---------------------------------------------------------------
-          Papel: filtros + resultados
+          Tela branca: filtros + resultados
           ------------------------------------------------------------ */}
-      <section aria-labelledby="resultados-titulo" className="paper relative pt-10 pb-28 sm:pt-14 sm:pb-36">
+      <section aria-labelledby="resultados-titulo" className="paper relative pt-10 pb-24 sm:pt-14 sm:pb-28">
         <div className="container-p lg:grid lg:grid-cols-[18.5rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[20rem_minmax(0,1fr)] xl:gap-14">
           <aside aria-label="Filtros" className="hidden lg:block">
             <div
               data-lenis-prevent
               className="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto overscroll-contain pr-1 pb-8 [scrollbar-width:thin]"
             >
-              <div className="mb-3 flex items-center justify-between px-1">
-                <h2 className="text-[20px] font-bold tracking-[-0.02em]">Filtros</h2>
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-[20px] font-bold">Filtros</h2>
                 {activeCount > 0 && (
                   <button
                     type="button"
@@ -429,7 +426,7 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
                   type="button"
                   onClick={() => setDrawer(true)}
                   aria-haspopup="dialog"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[15px] font-semibold text-white lg:hidden"
+                  className="btn btn-ink px-5 lg:hidden"
                 >
                   Filtros{activeCount > 0 ? ` (${activeCount})` : ""}
                 </button>
@@ -447,7 +444,7 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
                         pagina: 1,
                       }))
                     }
-                    className="h-12 appearance-none rounded-full bg-white pr-11 pl-5 text-[15px] font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue)]"
+                    className="input w-auto appearance-none pr-11 pl-4 text-[15px] font-medium"
                   >
                     {ORDENS.map((ordem) => (
                       <option key={ordem.value} value={ordem.value}>
@@ -465,14 +462,16 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
                     pulse();
                   }}
                   title="Controle do protótipo: mostra o estado de erro"
-                  className="h-12 rounded-full bg-[var(--paper-3)] px-4 text-[14px] font-semibold text-[var(--ink)] transition-colors hover:bg-[#d3d3ce] aria-pressed:bg-[#c2410c] aria-pressed:text-white"
+                  className="btn btn-secondary px-4 aria-pressed:border-[var(--error)] aria-pressed:bg-[var(--error)] aria-pressed:text-white"
                 >
                   Simular erro (protótipo)
                 </button>
               </div>
             </div>
 
-            <p className="mt-3 text-[14px] text-[var(--ink-mute)]">Protótipo: as notas de laudo são de exemplo. A nota real vem da vistoria.</p>
+            <p className="mt-3 text-[14px] text-[var(--ink-mute)]">
+              Protótipo: as notas de laudo são de exemplo. A nota real vem da vistoria.
+            </p>
 
             {/* Chips dos filtros ativos (CAT-03). Sem resultado, eles vão para o aviso. */}
             {chips.length > 0 && results.length > 0 && !failed && (
@@ -481,7 +480,7 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="ml-1 px-2 py-1.5 text-[14px] font-semibold text-[var(--blue)] underline-offset-4 hover:underline"
+                  className="ml-1 px-2 py-2 text-[14px] font-semibold text-[var(--blue)] underline-offset-4 hover:underline"
                 >
                   Limpar tudo
                 </button>
@@ -556,9 +555,7 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
                       </p>
                       {remaining > 0 && (
                         <PillButton
-                          tone="ink"
-                          size="md"
-                          magnetic={false}
+                          tone="ghost-paper"
                           onClick={() => {
                             setFocusAt(shown.length);
                             setFilters((current) => ({
@@ -580,14 +577,14 @@ export function Catalog({ cars, initialQuery, cover }: { cars: ProtoCar[]; initi
             {!failed && !loading && suggestions.length > 0 && (
               <section
                 aria-labelledby="sugestoes-titulo"
-                className={`relative border-t-2 border-dashed border-[rgb(11_15_23/0.16)] pt-10 ${results.length === 0 ? "mt-12" : "mt-16"}`}
+                className={`relative border-t border-dashed border-[var(--hairline-strong)] pt-10 ${results.length === 0 ? "mt-12" : "mt-16"}`}
               >
                 <FeTag code="CAT-04" title="Talvez você se interesse" className="-top-4 left-0" />
-                <h2 id="sugestoes-titulo" className="t-title text-[clamp(1.6rem,2.6vw,2.4rem)]">
+                <h2 id="sugestoes-titulo" className="t-title">
                   Talvez você se interesse
                 </h2>
-                <p className="mt-2 text-[16px] text-[var(--ink-mute)]">Não é exatamente o que você buscou, mas chega perto.</p>
-                <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 min-[87.5rem]:grid-cols-4">
+                <p className="mt-2 text-[16px] text-[var(--body)]">Não é exatamente o que você buscou, mas chega perto.</p>
+                <ul className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 min-[87.5rem]:grid-cols-4">
                   {suggestions.map(({ car, reasons }, i) => (
                     <motion.li
                       key={car.slug}
@@ -637,7 +634,7 @@ function ChipList({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
               transition={{ type: "spring", stiffness: 500, damping: 32 }}
-              className={`inline-flex items-center gap-1 rounded-full py-1.5 pr-1.5 pl-3.5 text-[14px] font-medium ${
+              className={`inline-flex min-h-10 items-center gap-1 py-1 pr-1 pl-3.5 text-[14px] font-medium ${
                 tone === "night" ? "bg-white text-[var(--ink)]" : "bg-[var(--ink)] text-white"
               }`}
             >
@@ -646,7 +643,7 @@ function ChipList({
                 type="button"
                 aria-label={`Remover filtro: ${chip.label}`}
                 onClick={() => onRemove(chip)}
-                className={`grid h-6 w-6 place-items-center rounded-full transition-colors ${tone === "night" ? "hover:bg-[var(--paper-3)]" : "hover:bg-white/20"}`}
+                className={`grid h-8 w-8 place-items-center transition-colors ${tone === "night" ? "hover:bg-[var(--paper-3)]" : "hover:bg-white/20"}`}
               >
                 <Close className="h-3.5 w-3.5" />
               </button>
@@ -678,11 +675,11 @@ function EmptyState({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease }}
-      className="rounded-[20px] bg-[var(--paper-2)] p-6 sm:p-10"
+      className="bg-[var(--paper-2)] p-6 sm:p-10"
     >
-      <p className="t-spec text-[var(--blue)]">Nenhum resultado</p>
-      <h3 className="t-title mt-3 text-[clamp(1.6rem,2.6vw,2.4rem)]">Não encontramos veículos com esses filtros</h3>
-      <p className="mt-3 max-w-xl text-[16px] text-[var(--ink-mute)]">
+      <p className="t-spec text-[var(--ink-mute)]">Nenhum resultado</p>
+      <h3 className="t-title mt-3">Não encontramos veículos com esses filtros</h3>
+      <p className="mt-3 max-w-xl text-[16px] text-[var(--body)]">
         Tire um dos filtros abaixo ou veja os carros parecidos logo em seguida. Se preferir, a gente avisa quando entrar um carro
         assim.
       </p>
@@ -691,16 +688,12 @@ function EmptyState({
           <ChipList chips={chips} onRemove={onRemove} tone="paper" />
         </div>
       )}
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <PillButton tone="blue" size="md" magnetic={false} onClick={onClear}>
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <PillButton tone="blue" onClick={onClear}>
           Limpar todos os filtros
         </PillButton>
-        <button
-          type="button"
-          onClick={onAlert}
-          className="inline-flex items-center gap-1.5 px-2 py-2 text-[15px] font-semibold text-[var(--blue)]"
-        >
-          Avise-me quando chegar <ArrowRight className="h-4 w-4" />
+        <button type="button" onClick={onAlert} className="link-caps py-2 text-[var(--ink)]">
+          Avise-me quando chegar
         </button>
       </div>
     </motion.div>
@@ -714,15 +707,15 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease }}
-      className="rounded-[20px] bg-[var(--paper-2)] p-6 sm:p-10"
+      className="bg-[var(--paper-2)] p-6 sm:p-10"
     >
-      <p className="t-spec text-[#c2410c]">Algo deu errado</p>
-      <h3 className="t-title mt-3 text-[clamp(1.6rem,2.6vw,2.4rem)]">Não conseguimos carregar os carros agora</h3>
-      <p className="mt-3 max-w-xl text-[16px] text-[var(--ink-mute)]">
+      <p className="t-spec text-[var(--error)]">Algo deu errado</p>
+      <h3 className="t-title mt-3">Não conseguimos carregar os carros agora</h3>
+      <p className="mt-3 max-w-xl text-[16px] text-[var(--body)]">
         Pode ser a conexão ou uma instabilidade do nosso lado. Seus filtros continuam salvos: é só tentar de novo.
       </p>
       <div className="mt-8">
-        <PillButton tone="ink" size="md" magnetic={false} onClick={onRetry}>
+        <PillButton tone="ink" onClick={onRetry}>
           Tentar de novo
         </PillButton>
       </div>

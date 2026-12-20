@@ -30,37 +30,37 @@ export interface Shortcut {
 
 export function Profiles({ tiles, shortcuts }: { tiles: ProfileTile[]; shortcuts: Shortcut[] }) {
   return (
-    <section id="perfil" aria-labelledby="perfil-titulo" className="paper relative pb-28 sm:pb-36">
-      <FeTag code="FE-05" title="Encontre pelo seu perfil: tags de critérios" className="left-4 -top-6 sm:left-10" />
+    <section id="perfil" aria-labelledby="perfil-titulo" className="paper relative py-20 sm:py-24">
+      <FeTag code="FE-05" title="Encontre pelo seu perfil: tags de critérios" className="left-4 top-4 sm:left-10" />
       <div className="container-p">
-        <p className="t-spec text-[var(--blue)]">Encontre pelo seu perfil</p>
-        <h2 id="perfil-titulo" className="t-title mt-3 text-[clamp(1.9rem,3.4vw,3.2rem)]">
+        <p className="t-spec text-[var(--ink-mute)]">Encontre pelo seu perfil</p>
+        <h2 id="perfil-titulo" className="t-display mt-3">
           Que tipo de carro você procura?
         </h2>
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
           {tiles.map((tile, i) => (
             <li key={tile.body}>
-              <Link href={`/prototipo/catalogo?carroceria=${tile.body}`} data-cursor="Ver" className="group block">
-                <MediaReveal delay={i * 0.08} className="aspect-[4/5] rounded-[6px] bg-[var(--paper-3)] sm:aspect-[3/4]">
+              <Link href={`/prototipo/catalogo?carroceria=${tile.body}`} className="group block">
+                <MediaReveal delay={i * 0.08} className="aspect-[4/5] bg-[var(--card)] sm:aspect-[3/4]">
                   <Image
                     src={tile.cover}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 24vw, 48vw"
-                    className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                    className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   />
                 </MediaReveal>
                 <span className="mt-4 flex items-start justify-between gap-3">
                   <span>
-                    <span className="block text-[clamp(1.3rem,2vw,1.75rem)] leading-none font-bold tracking-[-0.03em]" style={{ fontStretch: "112%" }}>
+                    <span className="block text-[clamp(1.25rem,1.7vw,1.5rem)] leading-tight font-bold transition-colors group-hover:text-[var(--blue)]">
                       {tile.plural}
                     </span>
-                    <span className="mt-1.5 block text-[15px] text-[var(--ink-mute)]">
+                    <span className="mt-1 block text-[15px] text-[var(--ink-mute)]">
                       {tile.count} {tile.count === 1 ? "carro" : "carros"}
                     </span>
                   </span>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white transition-[transform,background-color,color] duration-500 group-hover:rotate-45 group-hover:bg-[var(--blue)] group-hover:text-white">
+                  <span className="mt-0.5 shrink-0 text-[var(--ink)] transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--blue)]">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </span>
@@ -69,23 +69,23 @@ export function Profiles({ tiles, shortcuts }: { tiles: ProfileTile[]; shortcuts
           ))}
         </ul>
 
-        <div className="mt-14">
+        <div className="mt-16">
           <h3 className="text-[18px] font-semibold">Mais buscados</h3>
           <motion.ul
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }}
-            className="mt-4 flex flex-wrap gap-2.5"
+            className="mt-4 flex flex-wrap gap-2"
           >
             {shortcuts.map((shortcut) => (
               <motion.li key={shortcut.label} variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } } }}>
                 <Link
                   href={shortcut.href}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-white py-2.5 pr-2.5 pl-5 text-[15px] font-semibold transition-colors hover:bg-[var(--ink)] hover:text-white"
+                  className="chip group min-h-11 gap-3 px-4 text-[15px] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
                 >
                   {shortcut.label}
-                  <span className="t-num rounded-full bg-[var(--paper)] px-2.5 py-0.5 text-[13px] text-[var(--ink-mute)] transition-colors group-hover:bg-[var(--signal)] group-hover:text-[var(--ink)]">
+                  <span className="t-num text-[13px] text-[var(--ink-mute)] transition-colors group-hover:text-white/75">
                     {shortcut.count}
                   </span>
                 </Link>

@@ -32,7 +32,7 @@ import {
   type Owners,
 } from "../../_lib/valuation";
 import { AccountPage, Card, Checkbox, Field, PageTitle, SubmitButton } from "../account";
-import { ArrowRight, Check, MapPin, Search, WhatsApp } from "../icons";
+import { Check, MapPin, Search, WhatsApp } from "../icons";
 import { ease } from "../motion";
 import { FeTag } from "../shell";
 import { Combobox } from "./combobox";
@@ -241,12 +241,12 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
       </div>
 
       {restored && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-white px-4 py-3 text-[15px]">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-3.5 text-[15px] text-[var(--body)]">
           <span className="flex items-center gap-2">
-            <Check className="h-4 w-4 text-[#0f7a40]" />
+            <Check className="h-4 w-4 text-[var(--success)]" />
             Continuamos de onde você parou. O rascunho fica salvo neste navegador.
           </span>
-          <button type="button" onClick={restart} className="font-semibold text-[var(--blue)] underline-offset-4 hover:underline">
+          <button type="button" onClick={restart} className="link-caps">
             Começar do zero
           </button>
         </div>
@@ -302,8 +302,8 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
               <div className="flex flex-col gap-6">
                 <Card className="relative">
                   <FeTag code="VEI-05" title="Endereço pelo CEP e ponto de vistoria" className="-top-4 left-4" />
-                  <h3 className="text-[19px] font-semibold tracking-[-0.01em]">Onde o carro está</h3>
-                  <p className="mt-1.5 text-[15px] text-[var(--ink-mute)]">
+                  <h3 className="text-[20px] font-semibold text-[var(--ink)]">Onde o carro está</h3>
+                  <p className="mt-1.5 text-[15px] text-[var(--body)]">
                     Com o CEP, preenchemos o endereço e mostramos os pontos de vistoria mais perto.
                   </p>
                   <div className="mt-6 grid gap-5 sm:grid-cols-6">
@@ -341,12 +341,12 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
                         )}
                       </Field>
                     </div>
-                    <div className="sm:col-span-3 sm:pt-9">
+                    <div className="sm:col-span-3 sm:pt-[2.6rem]">
                       {cepComplete && (
-                        <p aria-live="polite" className="text-[14.5px] font-medium">
+                        <p aria-live="polite" className="text-[14px] font-medium text-[var(--ink)]">
                           {cepEntry ? (
                             <span className="flex items-center gap-2">
-                              <Check className="h-4 w-4 shrink-0 text-[#0f7a40]" />
+                              <Check className="h-4 w-4 shrink-0 text-[var(--success)]" />
                               {cepEntry.address.street
                                 ? "Endereço preenchido pelo CEP. Confira."
                                 : "Achamos a cidade e o bairro. Complete a rua e o número."}
@@ -443,16 +443,16 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
                 <h3 className="t-title">Confira antes de enviar</h3>
 
                 <ReviewBlock title="Carro" onEdit={() => goTo(1)}>
-                  <p className="text-[18px] font-semibold">
+                  <p className="text-[20px] font-semibold text-[var(--ink)]">
                     {form.make} {form.model} {form.year}
                   </p>
-                  <p className="mt-1 text-[15.5px] text-[var(--ink-mute)]">
+                  <p className="mt-1 text-[15px] text-[var(--body)]">
                     {form.version} · {km.toLocaleString("pt-BR")} km
                     {form.plate && isValidPlate(form.plate) ? ` · placa ${form.plate}` : ""}
                   </p>
-                  <ul className="mt-3 flex flex-wrap gap-2 text-[13.5px]">
+                  <ul className="mt-4 flex flex-wrap gap-2 text-[14px]">
                     {answerChips(form).map((chip) => (
-                      <li key={chip} className="rounded-full bg-[var(--paper)] px-3 py-1">
+                      <li key={chip} className="bg-[var(--paper-2)] px-2.5 py-1 text-[var(--ink)]">
                         {chip}
                       </li>
                     ))}
@@ -460,11 +460,11 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
                 </ReviewBlock>
 
                 <ReviewBlock title="Endereço e vistoria" onEdit={() => goTo(2)}>
-                  <p className="text-[16px]">{addressLine(form)}</p>
-                  <p className="mt-1 text-[15px] text-[var(--ink-mute)]">
+                  <p className="text-[16px] text-[var(--ink)]">{addressLine(form)}</p>
+                  <p className="mt-1 text-[15px] text-[var(--body)]">
                     {form.city}/{form.uf.toUpperCase()} · CEP {form.cep}
                   </p>
-                  <p className="mt-3 flex items-start gap-2 text-[15.5px] font-semibold">
+                  <p className="mt-3 flex items-start gap-2 text-[15px] font-semibold text-[var(--ink)]">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue)]" />
                     {point.mobile ? "Vistoria móvel (vamos até você)" : `${point.name} · ${point.km.toLocaleString("pt-BR")} km`}
                   </p>
@@ -472,27 +472,27 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
 
                 <ReviewBlock title="Estimativa" onEdit={() => goTo(1)}>
                   <ValuationLines valuation={valuation} compact />
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-[12px] bg-[var(--paper-2)] p-4">
-                      <p className="text-[13.5px] font-semibold text-[var(--ink-mute)]">Faixa estimada de venda</p>
-                      <p className="t-num mt-1 text-[1.3rem]">
+                  <div className="mt-5 grid border border-[var(--hairline)] sm:grid-cols-2">
+                    <div className="p-5">
+                      <p className="t-num text-[1.5rem] text-[var(--ink)]">
                         {money(valuation.min)} a {money(valuation.max)}
                       </p>
+                      <p className="t-spec mt-1.5 text-[var(--ink-mute)]">Faixa estimada de venda</p>
                     </div>
-                    <div className="rounded-[12px] bg-[var(--ink)] p-4 text-white">
-                      <p className="text-[13.5px] font-semibold text-white/70">Fica para você, cerca de</p>
-                      <p className="t-num mt-1 text-[1.3rem]">{money(valuation.net)}</p>
+                    <div className="border-t border-[var(--hairline)] p-5 sm:border-t-0 sm:border-l">
+                      <p className="t-num text-[1.5rem] text-[var(--blue)]">{money(valuation.net)}</p>
+                      <p className="t-spec mt-1.5 text-[var(--ink-mute)]">Fica para você, cerca de</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-[13.5px] leading-snug text-[var(--ink-mute)]">{NET_NOTE}</p>
-                  <p className="mt-2 text-[14px] font-medium">{ESTIMATE_NOTE}</p>
+                  <p className="mt-3 text-[14px] leading-snug text-[var(--ink-mute)]">{NET_NOTE}</p>
+                  <p className="mt-2 text-[14px] font-medium text-[var(--ink)]">{ESTIMATE_NOTE}</p>
                 </ReviewBlock>
               </div>
 
               <aside className="lg:sticky lg:top-28">
                 <Card>
-                  <h3 className="text-[19px] font-semibold tracking-[-0.01em]">Enviar para vistoria</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--ink-mute)]">
+                  <h3 className="text-[20px] font-semibold text-[var(--ink)]">Enviar para vistoria</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--body)]">
                     A equipe recebe o cadastro e combina a data da vistoria com você. Avisamos por e-mail a cada novo passo.
                   </p>
                   <div className="mt-5">
@@ -513,8 +513,8 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
                         transition={{ duration: 0.35, ease }}
                         className="overflow-hidden outline-none"
                       >
-                        <div className="mt-5 rounded-[12px] bg-[#fde8e6] px-4 py-3 text-[15px] text-[#7a1a12]">
-                          <p className="font-semibold">Não conseguimos enviar agora. Seus dados continuam aqui.</p>
+                        <div className="mt-5 bg-[var(--error-tint)] px-4 py-3 text-[15px] text-[var(--ink)]">
+                          <p className="font-semibold text-[var(--error)]">Não conseguimos enviar agora. Seus dados continuam aqui.</p>
                           <p className="mt-1">Confira a conexão e tente de novo. Nada do que você preencheu se perdeu.</p>
                         </div>
                       </motion.div>
@@ -526,7 +526,7 @@ export function VehicleWizard({ initialPlaca, initialKm }: { initialPlaca?: stri
                       {busy ? "Enviando" : sendError ? "Tentar de novo" : "Enviar para vistoria"}
                     </SubmitButton>
                     {!form.confirmed && !busy && (
-                      <p className="mt-2.5 text-center text-[13.5px] text-[var(--ink-mute)]">Marque a confirmação para enviar.</p>
+                      <p className="mt-2.5 text-center text-[14px] text-[var(--ink-mute)]">Marque a confirmação para enviar.</p>
                     )}
                   </div>
 
@@ -568,22 +568,22 @@ function answerChips(form: VehicleDraft): string[] {
 function StepsBar({ step, onGo, canGo }: { step: number; onGo: (s: 1 | 2 | 3) => void; canGo: (s: number) => boolean }) {
   return (
     <nav aria-label="Etapas do cadastro">
-      <ol className="grid grid-cols-3 gap-2">
+      <ol className="grid grid-cols-3 gap-1">
         {STEPS.map((label, i) => {
           const n = (i + 1) as 1 | 2 | 3;
           const done = n < step;
           const now = n === step;
           const content = (
             <>
-              <span className="relative block h-1.5 overflow-hidden rounded-full bg-[var(--paper-3)]">
+              <span className="relative block h-[3px] overflow-hidden bg-[var(--hairline-strong)]">
                 <motion.span
                   initial={false}
                   animate={{ scaleX: done || now ? 1 : 0 }}
                   transition={{ duration: 0.6, ease }}
-                  className={`absolute inset-0 origin-left rounded-full ${now ? "bg-[var(--blue)]" : "bg-[var(--ink)]"}`}
+                  className={`absolute inset-0 origin-left ${now ? "bg-[var(--blue)]" : "bg-[var(--ink)]"}`}
                 />
               </span>
-              <span className={`mt-2.5 flex items-center gap-1.5 text-[13.5px] leading-tight sm:text-[15px] ${now ? "font-semibold" : done ? "" : "text-[var(--ink-mute)]"}`}>
+              <span className={`mt-3 flex items-center gap-1.5 text-[14px] leading-tight sm:text-[15px] ${now ? "font-semibold text-[var(--ink)]" : done ? "font-medium text-[var(--ink)]" : "text-[var(--ink-mute)]"}`}>
                 {done ? <Check className="h-4 w-4 shrink-0" /> : <span className="t-num shrink-0">{n}.</span>}
                 {label}
               </span>
@@ -631,13 +631,10 @@ function NextRow({
         onClick={() => !disabled && onNext()}
         aria-disabled={disabled}
         aria-describedby={disabled && reason ? id : undefined}
-        whileTap={{ scale: disabled ? 1 : 0.97 }}
-        className={`flex w-full items-center justify-center gap-3 rounded-full bg-[var(--blue)] py-4 text-[17px] font-semibold text-white transition-[background-color,opacity] sm:w-64 ${
-          disabled ? "cursor-not-allowed opacity-45" : "hover:bg-[#0b46b8]"
-        }`}
+        whileTap={{ scale: disabled ? 1 : 0.985 }}
+        className="btn btn-primary w-full sm:w-64"
       >
         Continuar
-        <ArrowRight className="h-5 w-5" />
       </motion.button>
       {disabled && reason && (
         <p id={id} className="text-[14px] text-[var(--ink-mute)]">
@@ -653,7 +650,7 @@ function BackButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="rounded-full bg-[var(--paper-3)] px-7 py-4 text-[17px] font-semibold transition-colors hover:bg-[#d2d2cd]"
+      className="btn btn-secondary"
     >
       Voltar
     </button>
@@ -662,13 +659,13 @@ function BackButton({ onClick }: { onClick: () => void }) {
 
 function ReviewBlock({ title, onEdit, children }: { title: string; onEdit: () => void; children: React.ReactNode }) {
   return (
-    <section className="rounded-[16px] bg-white p-6" aria-label={title}>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h4 className="text-[14px] font-semibold text-[var(--ink-mute)]">{title}</h4>
+    <section className="bg-white p-6 sm:p-8" aria-label={title}>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h4 className="t-spec text-[var(--ink-mute)]">{title}</h4>
         <button
           type="button"
           onClick={onEdit}
-          className="rounded-full bg-[var(--paper)] px-4 py-1.5 text-[14px] font-semibold transition-colors hover:bg-[var(--paper-3)]"
+          className="link-caps py-2"
           aria-label={`Editar ${title.toLowerCase()}`}
         >
           Editar
@@ -705,12 +702,12 @@ function PlateCard({
   return (
     <Card className="relative">
       <FeTag code="VEI-01" title="Consulta pela placa" phase="Fase 2" className="-top-4 left-4" />
-      <label htmlFor={id} className="text-[19px] font-semibold tracking-[-0.01em]">
+      <label htmlFor={id} className="text-[20px] font-semibold text-[var(--ink)]">
         Placa do carro <span className="text-[15px] font-normal text-[var(--ink-mute)]">(opcional)</span>
       </label>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
         <div className="plate flex w-full flex-col sm:max-w-[17rem]">
-          <span className="plate-band flex items-center justify-between px-3 py-0.5 text-[10px] font-semibold tracking-[0.18em]">
+          <span className="plate-band flex items-center justify-between px-3 py-0.5 text-[13px] font-semibold tracking-[0.18em]">
             <span>BRASIL</span>
             <span aria-hidden="true">BR</span>
           </span>
@@ -732,7 +729,7 @@ function PlateCard({
             placeholder="ABC1D23"
             aria-invalid={status === "invalid"}
             aria-describedby={msgId}
-            className="plate-chars t-num w-full bg-transparent px-3 py-2 text-center text-[2rem] uppercase text-[#0b1424] outline-none placeholder:text-[#c4c8d0] focus-visible:bg-[#f3f6ff]"
+            className="plate-chars t-num w-full bg-transparent px-3 py-2 text-center text-[2rem] uppercase text-[var(--ink-strong)] outline-none placeholder:text-[#c2c2c2] focus-visible:bg-[var(--blue-tint)]"
           />
         </div>
         <button
@@ -740,7 +737,7 @@ function PlateCard({
           onClick={onSearch}
           disabled={status === "busy"}
           aria-busy={status === "busy"}
-          className="flex items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-7 py-3.5 text-[16px] font-semibold text-white transition-colors hover:bg-[#1f2633] disabled:opacity-60 sm:self-center"
+          className="btn btn-ink sm:self-center"
         >
           {status === "busy" ? (
             <motion.span
@@ -758,7 +755,7 @@ function PlateCard({
       <p
         id={msgId}
         aria-live="polite"
-        className={`mt-3 text-[14.5px] ${status === "invalid" ? "font-medium text-[#b42318]" : status === "found" ? "font-medium text-[#0f7a40]" : "text-[var(--ink-mute)]"}`}
+        className={`mt-3 text-[14px] ${status === "invalid" ? "font-medium text-[var(--error)]" : status === "found" ? "font-medium text-[var(--success)]" : "text-[var(--ink-mute)]"}`}
       >
         {message}
       </p>
@@ -794,8 +791,8 @@ function CarCard({
   return (
     <Card className="relative">
       <FeTag code="VEI-02" title="Marca, modelo, versão e ano pesquisáveis" className="-top-4 left-4" />
-      <h3 className="text-[19px] font-semibold tracking-[-0.01em]">O carro</h3>
-      <p className="mt-1.5 text-[15px] text-[var(--ink-mute)]">Digite para filtrar. Trocar a marca limpa o que vem depois.</p>
+      <h3 className="text-[20px] font-semibold text-[var(--ink)]">O carro</h3>
+      <p className="mt-1.5 text-[15px] text-[var(--body)]">Digite para filtrar. Trocar a marca limpa o que vem depois.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <Field label="Marca">
           {(p) => <Combobox field={p} label="Marca" value={form.make} options={fipeMakes()} onChange={setMake} placeholder="Ex.: Honda" />}
@@ -852,11 +849,11 @@ function CarCard({
                 onChange={(event) => update({ km: maskThousands(onlyDigits(event.target.value).slice(0, 6)) })}
                 className={`${p.className} pr-14`}
               />
-              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[15px] font-semibold text-[var(--ink-mute)]">km</span>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[15px] font-medium text-[var(--ink-mute)]">km</span>
             </div>
           )}
         </Field>
-        <div className="flex items-end pb-3.5">
+        <div className="flex items-end pb-3">
           <Checkbox
             checked={form.singleOwner}
             onChange={(singleOwner) => update(singleOwner ? { singleOwner, owners: "1" } : { singleOwner })}
@@ -887,12 +884,12 @@ function Choice<T extends string>({
   const cols = options.length === 4 ? "grid-cols-2 sm:grid-cols-4" : options.length === 3 ? "grid-cols-3" : "grid-cols-2";
   return (
     <fieldset>
-      <legend className="text-[15.5px] font-semibold">{legend}</legend>
-      <div className={`mt-2.5 grid gap-1.5 ${cols}`}>
+      <legend className="text-[15px] font-semibold text-[var(--ink)]">{legend}</legend>
+      <div className={`mt-3 grid gap-2 ${cols}`}>
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex cursor-pointer flex-col rounded-[10px] bg-[var(--paper)] px-3.5 py-2.5 transition-colors hover:bg-[var(--paper-3)] has-checked:bg-[var(--ink)] has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--blue)]"
+            className="tile flex cursor-pointer flex-col px-4 py-3 has-checked:border-[var(--blue)] has-checked:outline-1 has-checked:-outline-offset-2 has-checked:outline-[var(--blue)] has-focus-visible:ring-2 has-focus-visible:ring-[var(--blue)] has-focus-visible:ring-offset-2"
           >
             <input
               type="radio"
@@ -902,8 +899,8 @@ function Choice<T extends string>({
               onChange={() => onChange(option.value)}
               className="sr-only"
             />
-            <span className="text-[15.5px] font-semibold">{option.label}</span>
-            <span className="text-[13px] opacity-70">{effect(option.effect)}</span>
+            <span className="text-[15px] font-semibold">{option.label}</span>
+            <span className="text-[13px] text-[var(--ink-mute)]">{effect(option.effect)}</span>
           </label>
         ))}
       </div>
@@ -915,7 +912,7 @@ function RefineCard({ form, update }: { form: VehicleDraft; update: (patch: Part
   const panelId = useId();
   const open = form.refineOpen;
   return (
-    <section className="relative rounded-[16px] bg-white">
+    <section className="relative bg-white">
       <FeTag code="VEI-04" title="Perguntas que refinam a avaliação" className="-top-4 left-4" />
       <h3>
         <button
@@ -926,16 +923,16 @@ function RefineCard({ form, update }: { form: VehicleDraft; update: (patch: Part
           className="flex w-full items-center justify-between gap-4 p-6 text-left sm:p-8"
         >
           <span>
-            <span className="block text-[19px] font-semibold tracking-[-0.01em]">Conte um pouco sobre o carro (opcional)</span>
-            <span className="mt-1 block text-[15px] text-[var(--ink-mute)]">
+            <span className="block text-[20px] font-semibold text-[var(--ink)]">Conte um pouco sobre o carro (opcional)</span>
+            <span className="mt-1 block text-[15px] font-normal text-[var(--body)]">
               Deixa a estimativa mais perto do preço real. Abrir não muda nada: só muda o que você marcar.
             </span>
           </span>
           <span
             aria-hidden="true"
-            className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--paper)] text-[22px] leading-none transition-transform duration-500 ${open ? "rotate-45" : ""}`}
+            className="grid h-10 w-10 shrink-0 place-items-center border border-[var(--hairline-strong)] text-[22px] font-light leading-none text-[var(--ink)]"
           >
-            +
+            <span className={`block transition-transform duration-500 ${open ? "rotate-45" : ""}`}>+</span>
           </span>
         </button>
       </h3>
@@ -978,7 +975,7 @@ function RefineCard({ form, update }: { form: VehicleDraft; update: (patch: Part
                     transition={{ duration: 0.35, ease }}
                     className="overflow-hidden"
                   >
-                    <div role="group" aria-label="Confirmar leilão" className="mt-3 rounded-[12px] bg-[#fff3d6] p-4 text-[15px] text-[#6b4500]">
+                    <div role="group" aria-label="Confirmar leilão" className="mt-3 bg-[var(--warning-tint)] p-5 text-[15px] text-[var(--ink)]">
                       <p>
                         Carro de leilão tem regra própria: entra com {pct(RULES.auction)} na estimativa e a equipe confere o histórico
                         na vistoria. Confirma que o carro passou por leilão?
@@ -987,14 +984,14 @@ function RefineCard({ form, update }: { form: VehicleDraft; update: (patch: Part
                         <button
                           type="button"
                           onClick={() => update({ auction: true, auctionPending: false })}
-                          className="rounded-full bg-[var(--ink)] px-5 py-2.5 text-[15px] font-semibold text-white"
+                          className="btn btn-ink btn-sm"
                         >
                           Sim, passou por leilão
                         </button>
                         <button
                           type="button"
                           onClick={() => update({ auction: false, auctionPending: false })}
-                          className="rounded-full bg-white px-5 py-2.5 text-[15px] font-semibold text-[var(--ink)]"
+                          className="btn btn-secondary btn-sm"
                         >
                           Não passou
                         </button>
@@ -1057,30 +1054,30 @@ function PointsList({
   )}`;
   return (
     <fieldset>
-      <legend className="text-[19px] font-semibold tracking-[-0.01em]">Onde fazer a vistoria</legend>
+      <legend className="text-[20px] font-semibold text-[var(--ink)]">Onde fazer a vistoria</legend>
       {!hasNearPoint ? (
-        <div className="mt-3 rounded-[12px] bg-[var(--paper-2)] p-4">
-          <p className="text-[16px] font-semibold">Sem ponto credenciado perto</p>
-          <p className="mt-1 text-[15px] text-[var(--ink-mute)]">
+        <div className="mt-3 bg-[var(--paper-2)] p-5">
+          <p className="text-[16px] font-semibold text-[var(--ink)]">Sem ponto credenciado perto</p>
+          <p className="mt-1 text-[15px] text-[var(--body)]">
             Dá para fazer a vistoria móvel (vamos até você) ou falar com a equipe.
           </p>
           <a
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#0f7a40] px-5 py-2.5 text-[15px] font-semibold text-white"
+            className="btn btn-secondary btn-sm mt-4"
           >
             <WhatsApp className="h-4 w-4" /> Falar com a equipe
           </a>
         </div>
       ) : (
-        <p className="mt-1.5 text-[15px] text-[var(--ink-mute)]">Do mais perto ao mais longe. O mais perto já vem marcado.</p>
+        <p className="mt-1.5 text-[15px] text-[var(--body)]">Do mais perto ao mais longe. O mais perto já vem marcado.</p>
       )}
       <div className="mt-4 flex flex-col gap-2">
         {points.map((point, i) => (
           <label
             key={point.id}
-            className="flex cursor-pointer items-center gap-4 rounded-[12px] bg-[var(--paper)] px-4 py-3.5 transition-colors hover:bg-[var(--paper-3)] has-checked:bg-[var(--ink)] has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--blue)]"
+            className="tile group flex cursor-pointer items-center gap-4 px-4 py-4 has-checked:border-[var(--blue)] has-checked:outline-1 has-checked:-outline-offset-2 has-checked:outline-[var(--blue)] has-focus-visible:ring-2 has-focus-visible:ring-[var(--blue)] has-focus-visible:ring-offset-2"
           >
             <input
               type="radio"
@@ -1090,18 +1087,20 @@ function PointsList({
               onChange={() => onSelect(point.id)}
               className="sr-only"
             />
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/90 text-[var(--ink)]">
-              <MapPin className="h-4 w-4" />
-            </span>
+            <MapPin className="h-5 w-5 shrink-0 text-[var(--ink-mute)] group-has-[:checked]:text-[var(--blue)]" />
             <span className="min-w-0 flex-1">
               <span className="block text-[16px] font-semibold leading-snug">
                 {point.mobile ? "Vistoria móvel (vamos até você)" : point.name}
               </span>
-              <span className="block text-[14px] opacity-70">{point.detail}</span>
+              <span className="block text-[14px] text-[var(--ink-mute)]">{point.detail}</span>
+              <span className="mt-1.5 block text-[14px] font-semibold text-[var(--ink)] sm:hidden">
+                {point.mobile ? "No seu endereço" : `${point.km.toLocaleString("pt-BR")} km`}
+                {i === 0 && !point.mobile && <span className="font-medium text-[var(--ink-mute)]"> · mais perto</span>}
+              </span>
             </span>
-            <span className="shrink-0 text-right text-[14px] font-semibold">
+            <span className="hidden shrink-0 text-right text-[14px] font-semibold text-[var(--ink)] sm:block">
               {point.mobile ? "No seu endereço" : `${point.km.toLocaleString("pt-BR")} km`}
-              {i === 0 && !point.mobile && <span className="block text-[12.5px] font-medium opacity-70">mais perto</span>}
+              {i === 0 && !point.mobile && <span className="block text-[13px] font-medium text-[var(--ink-mute)]">mais perto</span>}
             </span>
           </label>
         ))}
@@ -1115,8 +1114,8 @@ function PointsList({
 function PresenterSwitch({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
   const id = useId();
   return (
-    <div className="mt-6 rounded-[12px] border border-dashed border-[#c4c4bf] p-3.5">
-      <p className="text-[12.5px] font-semibold text-[var(--ink-mute)]">Controle de apresentação (não existe no produto)</p>
+    <div className="mt-6 border border-dashed border-[var(--hairline-strong)] p-4">
+      <p className="text-[13px] font-semibold text-[var(--ink-mute)]">Controle de apresentação (não existe no produto)</p>
       <div className="mt-2 flex items-center justify-between gap-3">
         <label htmlFor={id} className="cursor-pointer text-[15px] font-medium">
           Simular falha no envio
@@ -1127,13 +1126,13 @@ function PresenterSwitch({ checked, onChange }: { checked: boolean; onChange: (v
           role="switch"
           aria-checked={checked}
           onClick={() => onChange(!checked)}
-          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? "bg-[#b42318]" : "bg-[var(--paper-3)]"}`}
+          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${checked ? "bg-[var(--error)]" : "bg-[var(--hairline-strong)]"}`}
         >
           <motion.span
             initial={false}
             animate={{ x: checked ? 22 : 2 }}
             transition={{ type: "spring", stiffness: 500, damping: 32 }}
-            className="absolute left-0 top-[2px] h-6 w-6 rounded-full bg-white shadow"
+            className="absolute left-0 top-[2px] h-6 w-6 rounded-full bg-white"
           />
         </button>
       </div>

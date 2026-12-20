@@ -185,17 +185,17 @@ export function SignUp() {
 
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease }} className="mt-10">
         <Card>
-          <div role="group" aria-label="Tipo de conta" className="grid grid-cols-2 gap-1 rounded-full bg-[var(--paper)] p-1">
+          <div role="group" aria-label="Tipo de conta" className="grid grid-cols-2 border border-[var(--hairline-strong)]">
             {(["pf", "pj"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 aria-pressed={tipo === t}
                 onClick={() => switchTipo(t)}
-                className="relative rounded-full py-3 text-[15px] font-semibold transition-colors"
+                className="relative h-12 text-[15px] font-semibold transition-colors"
               >
                 {tipo === t && (
-                  <motion.span layoutId="tipo-conta" className="absolute inset-0 rounded-full bg-[var(--ink)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                  <motion.span layoutId="tipo-conta" className="absolute -inset-px bg-[var(--ink)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                 )}
                 <span className={`relative ${tipo === t ? "text-white" : "text-[var(--ink)]"}`}>{t === "pf" ? "Pessoa Física" : "Pessoa Jurídica"}</span>
               </button>
@@ -234,14 +234,14 @@ export function SignUp() {
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="rounded-[12px] bg-[#fff3d6] px-4 py-4 text-[15.5px] text-[#6b4500] outline-none"
+                  className="bg-[var(--warning-tint)] px-5 py-4 text-[15px] text-[var(--ink)] outline-none"
                 >
                   <b className="font-semibold">Esse cadastro já existe. Quer entrar?</b>
                   <span className="mt-3 flex flex-wrap gap-3">
-                    <Link href="/prototipo/entrar" className="rounded-full bg-[var(--ink)] px-5 py-2.5 font-semibold text-white">
+                    <Link href="/prototipo/entrar" className="btn btn-ink btn-sm">
                       Entrar
                     </Link>
-                    <Link href="/prototipo/recuperar" className="rounded-full bg-white px-5 py-2.5 font-semibold text-[var(--ink)]">
+                    <Link href="/prototipo/recuperar" className="btn btn-secondary btn-sm">
                       Esqueci a senha
                     </Link>
                   </span>
@@ -266,7 +266,7 @@ export function SignUp() {
                 Quero receber novidades por e-mail <span className="text-[var(--ink-mute)]">(opcional)</span>.
               </Checkbox>
               {submitted && !terms && (
-                <p role="alert" className="text-[14px] font-medium text-[#b42318]">
+                <p role="alert" className="text-[14px] font-medium text-[var(--error)]">
                   Para criar a conta, marque o aceite dos Termos de Uso e da Política de Privacidade.
                 </p>
               )}

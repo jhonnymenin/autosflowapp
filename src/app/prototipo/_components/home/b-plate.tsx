@@ -1,15 +1,13 @@
 "use client";
 
 /**
- * FE-07 — A placa Mercosul em 3D: inclina na direção do mouse, tem brilho
- * que acompanha o cursor e letras em relevo. A pessoa digita direto nela
- * (um campo invisível cobre a placa).
+ * FE-07 — A placa Mercosul em 3D: inclina na direção do mouse. Chapada,
+ * sem brilho nem sombra (v3). A pessoa digita direto nela (um campo
+ * invisível cobre a placa).
  */
 import {
   AnimatePresence,
   motion,
-  useMotionTemplate,
-  useMotionValue,
   useReducedMotion,
   useSpring,
 } from "motion/react";
@@ -55,7 +53,7 @@ function MiniQr() {
   return (
     <svg viewBox="0 0 6 6" className="h-full w-full" aria-hidden="true">
       {cells.map((on, i) =>
-        on ? <rect key={i} x={i % 6} y={Math.floor(i / 6)} width="1" height="1" fill="#0b1424" /> : null,
+        on ? <rect key={i} x={i % 6} y={Math.floor(i / 6)} width="1" height="1" fill="#1a1a1a" /> : null,
       )}
     </svg>
   );
@@ -83,10 +81,6 @@ export function MercosulPlate({
 
   const rx = useSpring(0, { stiffness: 160, damping: 16 });
   const ry = useSpring(0, { stiffness: 160, damping: 16 });
-  const gx = useMotionValue(28);
-  const gy = useMotionValue(18);
-  const sheen = useMotionTemplate`radial-gradient(90% 140% at ${gx}% ${gy}%, rgb(255 255 255 / 0.65), transparent 55%)`;
-  const shade = useMotionTemplate`radial-gradient(120% 160% at calc(100% - ${gx}%) calc(100% - ${gy}%), rgb(11 20 36 / 0.16), transparent 60%)`;
 
   const valid = PLATE.test(value);
   const chars = value.padEnd(7, " ").split("");
@@ -101,31 +95,22 @@ export function MercosulPlate({
         const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
         ry.set((px - 0.5) * MAX_TILT * 2);
         rx.set(-(py - 0.5) * MAX_TILT * 2);
-        gx.set(px * 100);
-        gy.set(py * 100);
       }}
       onPointerLeave={() => {
         rx.set(0);
         ry.set(0);
-        gx.set(28);
-        gy.set(18);
       }}
     >
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative">
-        {/* Luz azul no chão, embaixo da placa. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[10%] -bottom-12 left-[10%] h-16 rounded-[50%] bg-[rgb(77_141_255/0.4)] blur-3xl"
-        />
         <div
           ref={plateRef}
           onClick={() => inputRef.current?.focus()}
-          className={`plate @container relative cursor-text select-none shadow-[0_40px_80px_-30px_rgb(0_0_0/0.85)] transition-[outline-color] duration-300 ${
-            focused ? "outline-4 outline-offset-4 outline-[rgb(77_141_255/0.8)]" : "outline-4 outline-offset-4 outline-transparent"
+          className={`plate @container relative cursor-text select-none transition-[outline-color] duration-300 ${
+            focused ? "outline-2 outline-offset-4 outline-[var(--blue-glow)]" : "outline-2 outline-offset-4 outline-transparent"
           }`}
-          style={{ aspectRatio: "3.08 / 1", background: "linear-gradient(180deg, #ffffff 0%, #eef1f6 100%)" }}
+          style={{ aspectRatio: "3.08 / 1" }}
         >
-          <div className="plate-band flex h-[21%] items-center justify-between px-[3.2cqw] text-[3.1cqw] leading-none font-bold tracking-[0.24em]">
+          <div className="plate-band flex h-[21%] items-center justify-between px-[3.2cqw] text-[max(13px,3.1cqw)] leading-none font-bold tracking-[0.24em]">
             <span className="flex items-center gap-[0.6em]">
               <MercosurMark />
               <span className="tracking-[0.1em]">BR</span>
@@ -135,8 +120,7 @@ export function MercosulPlate({
           </div>
 
           <div
-            className="plate-chars relative flex h-[79%] items-center justify-center gap-[0.08em] text-[13.2cqw] leading-none font-extrabold text-[#0b1424]"
-            style={{ textShadow: "0 1px 0 #fff, 0 -1px 0 rgb(0 0 0 / 0.3), 0 0.035em 0.05em rgb(0 0 0 / 0.25)" }}
+            className="plate-chars relative flex h-[79%] items-center justify-center gap-[0.08em] text-[13.2cqw] leading-none font-extrabold text-[#1a1a1a]"
           >
             <span aria-hidden="true" className="absolute top-[14%] left-[2.8cqw] h-[5cqw] w-[5cqw] opacity-80">
               <MiniQr />
@@ -158,19 +142,15 @@ export function MercosulPlate({
                   <motion.span
                     animate={{ opacity: [1, 0, 1] }}
                     transition={{ duration: 1, repeat: Infinity }}
-                    className="absolute bottom-[0.02em] h-[0.06em] w-[0.62em] rounded-full bg-[var(--blue)]"
+                    className="absolute bottom-[0.02em] h-[0.06em] w-[0.62em] bg-[var(--blue)]"
                   />
                 )}
               </span>
             ))}
             {loading && (
-              <span className="scan pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[linear-gradient(90deg,transparent,rgb(77_141_255/0.45),transparent)]" />
+              <span className="scan pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-[rgb(20_96_242/0.16)]" />
             )}
           </div>
-
-          {/* Brilho e sombra que seguem o mouse. */}
-          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: sheen }} />
-          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: shade }} />
 
           <input
             ref={inputRef}
@@ -198,7 +178,7 @@ export function MercosulPlate({
               exit={{ scale: 0 }}
               transition={{ type: "spring", stiffness: 480, damping: 16 }}
               style={{ z: 40 }}
-              className="absolute -top-4 -right-4 grid h-12 w-12 place-items-center rounded-full bg-[#0f9d63] text-white shadow-[0_10px_24px_-8px_rgb(0_0_0/0.6)]"
+              className="absolute -top-4 -right-4 grid h-11 w-11 place-items-center rounded-full bg-[var(--success)] text-white ring-4 ring-[var(--night)]"
             >
               <Check className="h-6 w-6" />
             </motion.span>

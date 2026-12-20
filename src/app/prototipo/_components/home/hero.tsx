@@ -61,7 +61,7 @@ export function Hero() {
       ref={ref}
       aria-roledescription="carrossel"
       aria-label="Destaques institucionais"
-      className="night grain relative isolate flex min-h-[clamp(40rem,94svh,58rem)] flex-col overflow-hidden"
+      className="night relative isolate flex min-h-[clamp(40rem,94svh,58rem)] flex-col overflow-hidden"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => setHover(false)}
       onKeyDown={(event) => {
@@ -89,9 +89,8 @@ export function Hero() {
             )}
           </motion.div>
         </AnimatePresence>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(5_8_15/0.92)_0%,rgb(5_8_15/0.65)_40%,rgb(5_8_15/0.2)_75%,rgb(5_8_15/0.1)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgb(5_8_15/0.8),transparent)]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(5_8_15/0.95),transparent)]" />
+        {/* Véu navy chapado, só para a leitura do texto (o sistema não usa degradê). */}
+        <div className="absolute inset-0 bg-[rgb(26_33_41/0.58)]" />
       </motion.div>
 
       <motion.div
@@ -103,25 +102,16 @@ export function Hero() {
           if (info.offset.x > 70) go(index - 1);
         }}
         style={{ y: contentY }}
-        className="container-p relative z-10 flex flex-1 touch-pan-y flex-col justify-center pt-[8rem] pb-52 sm:pb-56"
+        className="container-p relative z-10 flex flex-1 touch-pan-y flex-col justify-center pt-[8rem] pb-[18.5rem] sm:pb-64"
       >
         <AnimatePresence mode="wait">
-          <motion.div key={banner.key} className="max-w-[62rem]" exit={{ opacity: 0, y: -24, transition: { duration: 0.35, ease } }}>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease }}
-              className="t-spec flex items-center gap-2.5 text-[13px] text-[var(--blue-glow)]"
-            >
-              <span className="h-2 w-2 rounded-full bg-[var(--blue-glow)]" />
-              {banner.label}
-            </motion.p>
-            <WordReveal as="h1" inView={false} delay={0.05} text={banner.title} className="t-display mt-5 text-[clamp(2.5rem,5.6vw,6rem)]" />
+          <motion.div key={banner.key} className="max-w-[56rem]" exit={{ opacity: 0, y: -24, transition: { duration: 0.35, ease } }}>
+            <WordReveal as="h1" inView={false} delay={0.05} text={banner.title} className="t-mega" />
             <motion.p
               initial={reduce ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.35, ease }}
-              className="t-lead mt-6 max-w-xl text-[var(--on-night-mute)]"
+              className="t-lead mt-6 max-w-xl text-white/85"
             >
               {banner.text}
             </motion.p>
@@ -129,14 +119,14 @@ export function Hero() {
               initial={reduce ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5, ease }}
-              className="mt-9"
+              className="mt-10"
             >
               {"href" in banner.action ? (
-                <PillLink href={banner.action.href} tone="white">
+                <PillLink href={banner.action.href} tone="blue">
                   {banner.cta}
                 </PillLink>
               ) : (
-                <PillButton tone="white" onClick={() => openWaitlist("lojista")}>
+                <PillButton tone="blue" onClick={() => openWaitlist("lojista")}>
                   {banner.cta}
                 </PillButton>
               )}
@@ -145,46 +135,56 @@ export function Hero() {
         </AnimatePresence>
       </motion.div>
 
-      {/* Controles: setas, bolinhas com o tempo de cada banner e "Pausar". */}
+      {/* Controles: abas com o nome de cada banner e o tempo dele (2px), setas e "Pausar".
+          No celular as abas ocupam a largura toda e os botões descem para a linha de baixo. */}
       <div className="container-p absolute inset-x-0 bottom-36 z-10 sm:bottom-40">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => go(index - 1)}
-            aria-label="Banner anterior"
-            className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white hover:text-[var(--ink)]"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <div role="tablist" aria-label="Escolha o banner" className="flex items-center gap-2">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-8">
+          <div role="tablist" aria-label="Escolha o banner" className="grid min-w-0 grid-cols-3 gap-3 sm:max-w-[40rem] sm:flex-1 sm:gap-8">
             {banners.map((item, i) => (
-              <button key={item.key} role="tab" aria-selected={i === index} aria-label={item.label} onClick={() => go(i)} className="relative h-11 w-12 sm:w-16">
-                <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25">
-                  {i === index && <motion.span className="absolute inset-0 origin-left rounded-full bg-white" style={{ scaleX: progress }} />}
-                  {i < index && <span className="absolute inset-0 rounded-full bg-white/60" />}
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                onClick={() => go(i)}
+                className={`group relative pt-4 pb-1 text-left transition-colors ${i === index ? "text-white" : "text-white/60 hover:text-white"}`}
+              >
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-white/25">
+                  {i === index && <motion.span className="absolute inset-0 origin-left bg-white" style={{ scaleX: progress }} />}
                 </span>
+                <span className="t-spec block max-sm:tracking-[0.06em]">{item.label}</span>
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => go(index + 1)}
-            aria-label="Próximo banner"
-            className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white hover:text-[var(--ink)]"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            className="ml-1 rounded-full bg-white/10 px-4 py-2.5 text-[14px] font-semibold transition-colors hover:bg-white/20"
-          >
-            {paused ? "Retomar" : "Pausar"}
-          </button>
-          {"waitlist" in banner.action && (
-            <span className="ml-auto hidden text-[14px] text-[var(--on-night-mute)] md:block">Fase 2 · por enquanto, lista de espera</span>
-          )}
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => go(index - 1)}
+              aria-label="Banner anterior"
+              className="grid h-12 w-12 place-items-center border border-white/50 transition-colors hover:border-white hover:bg-white hover:text-[var(--night)]"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              aria-label="Próximo banner"
+              className="grid h-12 w-12 place-items-center border border-white/50 transition-colors hover:border-white hover:bg-white hover:text-[var(--night)]"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              className="h-12 border border-white/50 px-5 text-[14px] font-semibold tracking-[0.035em] transition-colors hover:border-white hover:bg-white hover:text-[var(--night)]"
+            >
+              {paused ? "Retomar" : "Pausar"}
+            </button>
+          </div>
         </div>
+        {"waitlist" in banner.action && (
+          <p className="mt-3 hidden text-[14px] text-white/75 md:block">Fase 2 · por enquanto, lista de espera</p>
+        )}
       </div>
     </section>
   );

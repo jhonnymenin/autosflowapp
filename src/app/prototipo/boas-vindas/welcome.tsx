@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { contact } from "@/data/brand";
 
 import { AccountPage, RequireSession } from "../_components/account";
-import { ArrowRight, Car, Search, Sparkle, WhatsApp } from "../_components/icons";
+import { Car, Search, Sparkle, WhatsApp } from "../_components/icons";
 import { ease } from "../_components/motion";
 import { FeTag } from "../_components/shell";
 import { markWelcomed, useProtoAccount } from "../_lib/session";
@@ -88,39 +88,30 @@ function WelcomeContent() {
         <motion.p {...rise(0)} className="t-spec text-[var(--ink-mute)]">
           Conta confirmada
         </motion.p>
-        <motion.h1 {...rise(0.05)} className="t-display mt-3 text-[clamp(2.2rem,6vw,5rem)]">
+        <motion.h1 {...rise(0.05)} className="t-display mt-3">
           <span className="whitespace-nowrap">Bem-vindo(a),</span> {user.firstName}!
         </motion.h1>
-        <motion.p {...rise(0.12)} className="mt-5 max-w-[36rem] text-[18px] leading-relaxed text-[var(--ink-mute)]">
+        <motion.p {...rise(0.12)} className="t-lead mt-5 max-w-[36rem] text-[var(--body)]">
           Sua conta está pronta. Quando quiser vender, a gente cuida da vistoria, do anúncio e da negociação. Por onde
           quer começar?
         </motion.p>
       </div>
 
-      <ul className="mt-12 grid gap-3 md:grid-cols-3">
+      <ul className="mt-12 grid gap-4 md:grid-cols-3">
         {paths.map(({ href, title, text, Icon, primary }, i) => (
           <motion.li key={href} {...rise(0.2 + i * 0.07)}>
             <Link
               href={href}
-              className={`group flex h-full flex-col rounded-[16px] p-6 transition-colors duration-300 sm:p-7 ${
-                primary ? "bg-[var(--blue)] text-white hover:bg-[#0b46b8]" : "bg-white hover:bg-[var(--paper-3)]"
+              className={`group flex h-full flex-col p-6 transition-colors duration-300 sm:p-8 ${
+                primary ? "bg-[var(--blue)] text-white hover:bg-[var(--blue-hover)]" : "bg-white text-[var(--ink)] hover:bg-[var(--paper-3)]"
               }`}
             >
-              <span
-                className={`grid h-12 w-12 place-items-center rounded-full ${
-                  primary ? "bg-white text-[var(--blue)]" : "bg-[var(--paper)] text-[var(--ink)]"
-                }`}
-              >
-                <Icon className="h-6 w-6" />
-              </span>
-              <span className="mt-8 text-[22px] font-semibold leading-tight">{title}</span>
-              <span className={`mt-2 text-[15.5px] leading-snug ${primary ? "text-white/80" : "text-[var(--ink-mute)]"}`}>
+              <Icon className="h-7 w-7" />
+              <span className="mt-10 text-[22px] font-semibold leading-tight">{title}</span>
+              <span className={`mt-2 text-[16px] leading-snug ${primary ? "text-white/85" : "text-[var(--body)]"}`}>
                 {text}
               </span>
-              <span className="mt-auto flex items-center gap-2 pt-6 text-[15px] font-semibold">
-                {primary ? "Começar" : "Abrir"}
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </span>
+              <span className="link-caps mt-auto pt-8">{primary ? "Começar" : "Abrir"}</span>
             </Link>
           </motion.li>
         ))}
@@ -130,12 +121,12 @@ function WelcomeContent() {
         <h2 id="como-funciona" className="t-title">
           Como a venda anda
         </h2>
-        <ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ol className="mt-6 grid grid-cols-2 gap-px bg-[var(--hairline)] lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="rounded-[16px] bg-white p-5 sm:p-6">
-              <span className="t-num text-[14px] font-semibold text-[var(--blue)]">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-3 text-[19px] font-semibold">{step.title}</p>
-              <p className="mt-1.5 text-[15px] leading-snug text-[var(--ink-mute)]">{step.text}</p>
+            <li key={step.title} className="bg-white p-5 sm:p-7">
+              <span className="t-num text-[15px] text-[var(--blue)]">{i + 1}</span>
+              <p className="mt-4 text-[18px] font-semibold text-[var(--ink)]">{step.title}</p>
+              <p className="mt-1.5 text-[15px] leading-snug text-[var(--body)]">{step.text}</p>
             </li>
           ))}
         </ol>
@@ -149,9 +140,9 @@ function WelcomeContent() {
           href={`https://wa.me/${contact.whatsappE164}?text=${encodeURIComponent("Olá! Acabei de criar minha conta na AutosFlow e tenho uma dúvida.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-[15.5px] font-semibold text-[var(--ink-mute)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+          className="inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--blue)] hover:underline"
         >
-          <WhatsApp className="h-5 w-5 text-[#1f9d55]" />
+          <WhatsApp className="h-5 w-5" />
           Falar com a gente no WhatsApp
         </a>
       </motion.p>
