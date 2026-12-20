@@ -23,26 +23,182 @@ export interface VehiclePhoto {
  */
 export const professionalPhotos = new Set([
   "fiat-argo-1-0-mt",
-  "ford-ecosport-1-5-at",
   "hyundai-creta-16a-attitude",
   "hyundai-hb20-1-0-mt",
   "chevrolet-onix-lt-1-0-turbo-mt",
+  "hyundai-creta-platinum-1-0-turbo-2022",
+  "volkswagen-nivus-highline-tsi-2022",
+  "citroen-c3-glx-1-4-2012",
 ]);
 
 /** Fotos de celular na loja da AutosFlow, com a placa da marca. */
 export const showroomPhotos = new Set([
   "toyota-corolla-cross-xre-2-0",
-  "volkswagen-nivus-highline-tsi-2022",
-  "jeep-compass-limited-t270",
   "audi-q3-1-4-tfsi",
   "bmw-x1-s20i-active-flex",
   "honda-fit-lx-cvt",
-  "toyota-etios-sedan-platinum",
   "ford-ranger-storm-xls-3-2-diesel",
-  "kia-picanto-1-0-at",
+  "chevrolet-tracker-lt-1-0-turbo-2024",
+  "chevrolet-trailblazer-ltz-2-8-diesel",
+  "citroen-c3-picasso-exclusive-1-6-at",
+  "hyundai-creta-action-1-6-at-2022",
 ]);
 
 export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
+  "hyundai-creta-platinum-1-0-turbo-2022": [
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/01-ba8b76c9.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/02-397bbc17.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/03-459b33d3.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/04-4245661a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/05-14351911.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/06-e7120ea8.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/07-b0832cf4.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/08-24e45dcf.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/09-03b06538.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/10-0a165776.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/11-c9c8790a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/12-e3b7076f.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/13-355d4fc0.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/14-a86d3784.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/15-2b0abd91.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/16-2b63a884.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-platinum-1-0-turbo-2022/17-0885f89e.jpg",
+      width: 1600,
+      height: 1202,
+    },
+  ],
+  "hyundai-creta-action-1-6-at-2022": [
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/01-7128c426.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/02-82c2eed8.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/03-b0f02db6.jpg",
+      width: 900,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/04-e65d88ab.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/05-cfd1ffc1.jpg",
+      width: 900,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/06-ad41793d.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/07-17b04778.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/08-e49b87a1.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/09-e0f59d02.jpg",
+      width: 900,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/10-f923f0ff.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/11-48167041.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/12-488da73a.jpg",
+      width: 1600,
+      height: 900,
+    },
+    {
+      src: "/imagens/veiculos/reais/hyundai-creta-action-1-6-at-2022/13-c7c8c220.jpg",
+      width: 1600,
+      height: 900,
+    },
+  ],
   "audi-q3-1-4-tfsi": [
     {
       src: "/imagens/veiculos/reais/audi-q3-1-4-tfsi/01-679d5f24.jpg",
@@ -650,220 +806,6 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 1200,
     },
   ],
-  "ford-ecosport-1-5-at": [
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/01-bec8ca2a.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/02-8c3583d2.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/03-aa4ec4e6.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/04-7245ce22.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/05-9bfb27ad.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/06-18ad29cd.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/07-a4559147.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/08-6b59c937.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/09-a11c238e.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/10-84bb1ebe.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/11-3e8ac8bc.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/12-8152be66.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/13-c36b5242.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/14-1812a00b.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/15-4bc29968.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/16-a5e7a37e.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/17-5be6581f.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/18-2ac9bde1.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/19-9ee37a74.jpg",
-      width: 1600,
-      height: 1202,
-    },
-    {
-      src: "/imagens/veiculos/reais/ford-ecosport-1-5-at/20-ccdf5395.jpg",
-      width: 1600,
-      height: 1202,
-    },
-  ],
-  "jeep-compass-limited-t270": [
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/01-0b92bb0f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/02-096eee96.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/03-44b8c89f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/04-2726b928.jpg",
-      width: 960,
-      height: 1280,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/05-267a9b8f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/06-e74c8bf0.jpg",
-      width: 960,
-      height: 1280,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/07-060257ab.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/08-3fd64470.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/09-68110048.jpg",
-      width: 960,
-      height: 1280,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/10-4e86f9e2.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/11-842f9891.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/12-fbf36f8a.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/13-49c3131d.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/14-65b50235.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/15-e3e9212b.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/16-f9f51f1f.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/17-7871adf9.jpg",
-      width: 960,
-      height: 1280,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/18-1b419241.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/19-63bbf276.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/20-71724993.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/21-650fe385.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/jeep-compass-limited-t270/22-86a1f80d.jpg",
-      width: 1280,
-      height: 960,
-    },
-  ],
   "honda-fit-lx-cvt": [
     {
       src: "/imagens/veiculos/reais/honda-fit-lx-cvt/01-3677c06a.jpg",
@@ -943,176 +885,94 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
   ],
   "volkswagen-nivus-highline-tsi-2022": [
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/01-fa1cab56.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/01-05942b24.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/02-5310d9c7.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/02-fd2efca1.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/03-4f258db2.jpg",
-      width: 1200,
-      height: 1600,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/03-7ca445dd.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/04-d225ac88.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/04-bb93831d.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/05-8ab1dff2.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/05-ddacb188.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/06-1ab3c8da.jpg",
-      width: 1200,
-      height: 1600,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/06-d118eb53.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/07-cd9c44d5.jpg",
-      width: 1200,
-      height: 1600,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/07-17321ffb.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/08-0af74c2e.jpg",
-      width: 1200,
-      height: 1600,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/08-c14b20cf.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/09-395830f4.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/09-dd391f44.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/10-561ca303.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/10-4c1766e8.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/11-91c7cd94.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/11-a19d54bb.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/12-fde90262.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/12-24d74479.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/13-f967f999.jpg",
-      width: 1200,
-      height: 1600,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/13-8f0206d9.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/14-7a040124.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/14-977eae24.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/15-293d9510.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/15-2a6acfaa.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/16-85d16a43.jpg",
-      width: 1600,
-      height: 1200,
-    },
-  ],
-  "toyota-etios-sedan-platinum": [
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/01-1afae293.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/16-0e4194e7.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/02-fddd3bfc.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/17-72738743.jpg",
+      width: 1280,
+      height: 960,
     },
     {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/03-fcd9a249.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/04-e038a428.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/05-58222243.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/06-9a5985c6.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/07-488dbe42.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/08-1f671bbe.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/09-241ccf7a.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/10-c7c03aa3.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/11-29aebdf9.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/12-3117ee8d.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/13-e35abc8c.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/14-88c4deaa.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/15-d185b585.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/16-a5e531b2.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/17-528fd0ee.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/toyota-etios-sedan-platinum/18-d340f775.jpg",
-      width: 1600,
-      height: 1200,
+      src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/18-c46febd3.jpg",
+      width: 1280,
+      height: 960,
     },
   ],
   "toyota-corolla-cross-xrx-hybrid": [
@@ -1269,6 +1129,93 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 960,
     },
   ],
+  "bmw-x1-sdrive20i-activeflex-2021": [
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/01-dc2f3763.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/02-3996b7b2.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/03-adb0f60e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/04-fd5f0b7e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/05-88dce78a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/06-a979d9eb.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/07-f932d7ff.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/08-6f0ad0e4.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/09-93bc1fd7.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/10-45e65439.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/11-5b70c32b.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/12-694db7be.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/13-a71c43c3.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/14-b448feb1.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/15-4847e91d.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/16-ef121fde.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/bmw-x1-sdrive20i-activeflex-2021/17-fce2274c.jpg",
+      width: 1280,
+      height: 960,
+    },
+  ],
   "ford-ranger-storm-xls-3-2-diesel": [
     {
       src: "/imagens/veiculos/reais/ford-ranger-storm-xls-3-2-diesel/01-785a1af7.jpg",
@@ -1396,81 +1343,372 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 1200,
     },
   ],
-  "kia-picanto-1-0-at": [
+  "chevrolet-tracker-lt-1-0-turbo-2024": [
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/01-cb54d40d.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/01-88837e72.jpg",
       width: 1600,
       height: 1200,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/02-47360d70.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/03-94e9c34c.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/04-6f6df1a8.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/05-3da524d5.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/06-d890e8fe.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/07-f8ab4ea9.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/08-1a02af70.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/09-e1b3e430.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/02-601580e3.jpg",
       width: 1200,
       height: 1600,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/10-2a30b8eb.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/03-22215346.jpg",
+      width: 1200,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/04-26253535.jpg",
       width: 1600,
       height: 1200,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/11-d63fbcf6.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/05-0af80bfb.jpg",
       width: 1600,
       height: 1200,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/12-0a5ad15f.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/06-7928a756.jpg",
       width: 1600,
       height: 1200,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/13-eafe480d.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/07-46e5a23f.jpg",
       width: 1600,
       height: 1200,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/14-ae95c055.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/08-68bc5650.jpg",
       width: 1600,
       height: 1200,
     },
     {
-      src: "/imagens/veiculos/reais/kia-picanto-1-0-at/15-6671001a.jpg",
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/09-e734489b.jpg",
       width: 1600,
       height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/11-1b5b4fbc.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/12-1e0e5cab.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/13-b45ee500.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/14-493d0d16.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/15-e6a24945.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/16-713f01b7.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/17-8d8f72f4.jpg",
+      width: 1600,
+      height: 1200,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/18-e78d95a1.jpg",
+      width: 1200,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/19-39f0369f.jpg",
+      width: 1200,
+      height: 1600,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-tracker-lt-1-0-turbo-2024/20-948efc05.jpg",
+      width: 1600,
+      height: 1200,
+    },
+  ],
+  "chevrolet-trailblazer-ltz-2-8-diesel": [
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/01-aeb78629.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/02-292dec9a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/03-c78637f3.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/04-f50725bd.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/05-a7bf8605.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/06-8589b5f7.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/07-507971ba.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/08-d0621903.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/09-07a7fe5a.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/10-778f08eb.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/11-f9d5d4d3.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/12-1799462e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/13-b15bfc33.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/14-35131b20.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/15-2d98fcdd.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/16-548fccc8.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/17-4dea9b09.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/18-c9dbe4ab.jpg",
+      width: 1280,
+      height: 960,
+    },
+  ],
+  "citroen-c3-picasso-exclusive-1-6-at": [
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/01-de0a91e9.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/02-ce047d1f.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/03-69830358.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/04-55f2b678.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/05-aa36f90f.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/06-77bedd0e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/07-8888b9bf.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/08-08c75e3e.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/09-749e7c48.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/10-9cb52826.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/11-ee3f5fe9.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/12-bfaab279.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/13-229c3f52.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/14-7aa33bcd.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/15-7dac6033.jpg",
+      width: 1280,
+      height: 960,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/16-5f34ae70.jpg",
+      width: 1280,
+      height: 960,
+    },
+  ],
+  "citroen-c3-glx-1-4-2012": [
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/01-0f149a2f.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/02-8d81a4d3.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/03-88ae2a5a.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/04-f41e229d.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/05-5d16b93b.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/06-d2510789.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/07-545c4956.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/08-33e7da83.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/09-b263d90c.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/10-7dbbf795.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/11-5a914ca4.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/12-01206152.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/13-f6f8b6b1.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/14-40987196.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/15-cec78bf6.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/16-e6546ae8.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/17-3af8928f.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/19-b392f6ec.jpg",
+      width: 1600,
+      height: 1202,
+    },
+    {
+      src: "/imagens/veiculos/reais/citroen-c3-glx-1-4-2012/20-fe28fe8e.jpg",
+      width: 1600,
+      height: 1202,
     },
   ],
 };

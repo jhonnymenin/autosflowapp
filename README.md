@@ -47,7 +47,7 @@ src/
     layout.tsx              cabeçalho, rodapé, fontes, metadata, JSON-LD
     page.tsx                home
     veiculos/page.tsx       catálogo: busca + filtros por search params
-    veiculos/[slug]/        página de cada veículo (estática, 17 rotas)
+    veiculos/[slug]/        página de cada veículo (estática, uma rota por carro)
     creditos/               créditos das imagens de referência (noindex)
     tabela-de-precos/       tabela de preços completa em HTML
     vender/                 venda assistida (página própria)
