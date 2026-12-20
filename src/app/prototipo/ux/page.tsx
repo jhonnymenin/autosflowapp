@@ -8,6 +8,7 @@ import { Journeys } from "./_components/journeys";
 import {
   Blocks,
   Closing,
+  Connections,
   Cover,
   Diagnosis,
   Funnels,
@@ -21,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: "Análise de UX",
   description:
-    "Como cada pessoa vai viver a nova AutosFlow: diagnóstico, personas, jornadas, bloco a bloco, princípios, métricas e decisões.",
+    "Como cada pessoa vai viver a nova AutosFlow nos três pacotes do time: diagnóstico, personas, jornadas, bloco a bloco, conexões, decisões, princípios e métricas.",
 };
 
 /**
@@ -45,10 +46,11 @@ export default function UxAnalysisPage() {
       <Personas />
       <Journeys />
       <Blocks />
+      <Connections />
+      <Phases />
       <Principles />
       <Quality />
       <Funnels />
-      <Phases />
       <Closing />
     </>
   );

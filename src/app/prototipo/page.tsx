@@ -15,6 +15,7 @@ import { Verified } from "./_components/home/verified";
 import { Visit } from "./_components/home/visit";
 import { Why } from "./_components/home/why";
 import { carsByBody, protoCars, stockStats } from "./_lib/cars";
+import { slugOf } from "./_lib/search";
 import type { ProtoCar } from "./_lib/types";
 
 export const metadata: Metadata = {
@@ -26,6 +27,15 @@ const BRL = new Intl.NumberFormat("pt-BR");
 
 function count(filter: (car: ProtoCar) => boolean) {
   return protoCars.filter(filter).length;
+}
+
+/** Link para o catálogo do protótipo, com o vocabulário de URL do DESIGN.md. */
+function catalog(params: Record<string, string | number | undefined>) {
+  const qs = Object.entries(params)
+    .filter(([, value]) => value !== undefined && value !== "")
+    .map(([key, value]) => `${key}=${encodeURIComponent(String(value))}`)
+    .join("&");
+  return `/prototipo/catalogo${qs ? `?${qs}` : ""}`;
 }
 
 function inBand(value: number, band: { min?: number; max?: number }) {
@@ -50,14 +60,14 @@ export default function PrototypeHome() {
 
   // A lista exata do material de apoio (FE-05), na mesma ordem.
   const shortcuts: Shortcut[] = [
-    { label: "Até R$ 50 mil", href: "/veiculos?price=ate-50", count: count((c) => c.price > 0 && c.price <= 50000) },
-    { label: "R$ 50 a 80 mil", href: "/veiculos?price=50-80", count: count((c) => c.price > 50000 && c.price <= 80000) },
-    { label: "Baixa km", href: "/veiculos?km=ate-40", count: count((c) => c.km > 0 && c.km <= 40000) },
-    { label: "2020 ou mais", href: "/veiculos?year=2020-2022", count: count((c) => c.yearSort >= 2020) },
-    { label: "Automático", href: "/veiculos", count: count((c) => c.gearbox === "Automático") },
-    { label: "Flex", href: "/veiculos?fuel=Flex", count: count((c) => c.fuel === "Flex") },
-    { label: "Abaixo da FIPE", href: "/veiculos", count: count((c) => c.badges.includes("abaixo-fipe")) },
-    { label: "Com laudo Verified", href: "/veiculos", count: count((c) => c.badges.includes("verified")) },
+    { label: "Até R$ 50 mil", href: catalog({ precoMax: 50000 }), count: count((c) => c.price > 0 && c.price <= 50000) },
+    { label: "R$ 50 a 80 mil", href: catalog({ precoMin: 50000, precoMax: 80000 }), count: count((c) => c.price >= 50000 && c.price <= 80000) },
+    { label: "Baixa km", href: catalog({ kmMax: 40000 }), count: count((c) => c.km > 0 && c.km <= 40000) },
+    { label: "2020 ou mais", href: catalog({ anoDe: 2020 }), count: count((c) => c.yearModel >= 2020) },
+    { label: "Automático", href: catalog({ cambio: "automatico" }), count: count((c) => c.gearbox === "Automático") },
+    { label: "Flex", href: catalog({ combustivel: "flex" }), count: count((c) => c.fuel === "Flex") },
+    { label: "Abaixo da FIPE", href: catalog({ selos: "abaixo-fipe" }), count: count((c) => c.badges.includes("abaixo-fipe")) },
+    { label: "Com laudo Verified", href: catalog({ selos: "verified" }), count: count((c) => c.badges.includes("verified")) },
   ];
 
   const makes = [...new Set(protoCars.map((c) => c.make))].sort((a, b) => a.localeCompare(b, "pt-BR"));
@@ -65,35 +75,35 @@ export default function PrototypeHome() {
     {
       title: "Buscar por faixa de preço",
       links: priceBands
-        .map((band) => ({ label: band.label, href: `/veiculos?price=${band.value}`, count: count((c) => inBand(c.price, band)) }))
+        .map((band) => ({ label: band.label, href: catalog({ precoMin: band.min, precoMax: band.max }), count: count((c) => inBand(c.price, band)) }))
         .filter((l) => l.count > 0),
     },
     {
       title: "Buscar por marca",
-      links: makes.map((make) => ({ label: make, href: `/veiculos?make=${encodeURIComponent(make)}`, count: count((c) => c.make === make) })),
+      links: makes.map((make) => ({ label: make, href: catalog({ marca: make }), count: count((c) => c.make === make) })),
     },
     {
       title: "Buscar por carroceria",
-      links: carsByBody().map((entry) => ({ label: entry.plural, href: `/veiculos?body=${entry.body}`, count: entry.count })),
+      links: carsByBody().map((entry) => ({ label: entry.plural, href: catalog({ carroceria: entry.body }), count: entry.count })),
     },
     {
       title: "Buscar por ano",
       links: yearBands
-        .map((band) => ({ label: band.label, href: `/veiculos?year=${band.value}`, count: count((c) => inBand(c.yearSort, band)) }))
+        .map((band) => ({ label: band.label, href: catalog({ anoDe: band.min, anoAte: band.max }), count: count((c) => inBand(c.yearModel, band)) }))
         .filter((l) => l.count > 0),
     },
     {
       title: "Buscar por combustível",
       links: [...new Set(protoCars.map((c) => c.fuel))].map((fuel) => ({
         label: fuel,
-        href: `/veiculos?fuel=${encodeURIComponent(fuel)}`,
+        href: catalog({ combustivel: slugOf(fuel) }),
         count: count((c) => c.fuel === fuel),
       })),
     },
     {
       title: "Buscar por câmbio",
       links: (["Automático", "Manual"] as const)
-        .map((gearbox) => ({ label: gearbox, href: "/veiculos", count: count((c) => c.gearbox === gearbox) }))
+        .map((gearbox) => ({ label: gearbox, href: catalog({ cambio: slugOf(gearbox) }), count: count((c) => c.gearbox === gearbox) }))
         .filter((l) => l.count > 0),
     },
   ];

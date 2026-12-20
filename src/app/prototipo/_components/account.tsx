@@ -76,7 +76,8 @@ export function Field({
   const id = useId();
   const errorId = `${id}-erro`;
   const hintId = `${id}-dica`;
-  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ") || undefined;
+  // Só aponta para o que está na tela: com erro, a dica sai e o erro entra no lugar.
+  const describedBy = error ? errorId : hint ? hintId : undefined;
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-[14px] font-semibold">

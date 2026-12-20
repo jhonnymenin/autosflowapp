@@ -6,12 +6,19 @@
  * digita a placa; depois, a quilometragem e o WhatsApp. O resultado aparece
  * num velocímetro de valor. A estimativa é de EXEMPLO; no produto viria da
  * FIPE do modelo, ajustada pela avaliação da equipe.
+ *
+ * Com a placa de teste (ABC1D23), a conta é a mesma do cadastro do carro
+ * (`_lib/valuation`): a faixa da home é igual à de /prototipo/vender para o
+ * mesmo carro e a mesma quilometragem, e o botão "Continuar no cadastro"
+ * leva a placa e o km para lá (FE-07 + VEI).
  */
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useId, useState } from "react";
 
 import { contact, journeySteps, pitch } from "@/data/brand";
 
+import { DEMO_PLATE, lookupPlateDemo, valuate } from "../../_lib/valuation";
 import { ArrowRight, WhatsApp } from "../icons";
 import { Reveal, WordReveal, ease } from "../motion";
 import { FeTag } from "../shell";
@@ -51,6 +58,8 @@ export function Sell() {
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState("");
   const [range, setRange] = useState<[number, number]>([0, 0]);
+  /** Carro da placa de teste, quando a conta veio do motor do cadastro. */
+  const [car, setCar] = useState<string | null>(null);
   const ids = { plate: useId(), km: useId(), phone: useId(), err: useId(), hint: useId() };
 
   const valid = PLATE.test(plate);
@@ -64,7 +73,16 @@ export function Sell() {
     setError("");
     setState("loading");
     window.setTimeout(() => {
-      setRange(estimate(plate, km));
+      // Placa de teste: mesma conta do cadastro do carro. Outras placas: exemplo.
+      const found = lookupPlateDemo(plate);
+      const valuation = found ? valuate({ ...found, km }) : null;
+      if (found && valuation) {
+        setRange([valuation.min, valuation.max]);
+        setCar(`${found.make} ${found.model} ${found.year}`);
+      } else {
+        setRange(estimate(plate, km));
+        setCar(null);
+      }
       setState("done");
     }, 1500);
   }
@@ -156,7 +174,7 @@ export function Sell() {
                     <span className="t-spec text-[var(--signal)]">Leva 30 segundos</span>
                   </div>
                   <p id={ids.hint} className="mt-3 text-[17px] text-[var(--on-night-mute)]">
-                    Digite a placa direto nela. Depois, a quilometragem e o seu WhatsApp.
+                    Digite a placa direto nela. Depois, a quilometragem e o seu WhatsApp. Placa de teste: {DEMO_PLATE}.
                   </p>
                 </Reveal>
 
@@ -277,17 +295,24 @@ export function Sell() {
                   Placa {plate} · {km.toLocaleString("pt-BR")} km
                 </p>
                 <h3 className="t-title mt-3">Faixa estimada para o seu carro</h3>
+                <p className="mt-3 inline-flex rounded-full bg-white/[0.08] px-3 py-1 text-[13.5px] font-medium text-[var(--on-night-mute)]">
+                  {car ? `${car} · mesma conta do cadastro do carro` : "Estimativa de exemplo"}
+                </p>
 
                 <div className="mx-auto mt-6 max-w-[34rem]">
                   <ValueGauge range={range} />
                 </div>
 
-                <p className="t-num -mt-6 text-center text-[clamp(2.6rem,6vw,5.5rem)] leading-none">
-                  <span className="mr-2 align-top text-[0.4em] text-[var(--on-night-mute)]">R$</span>
-                  <Odometer value={String(range[0] / 1000)} />
-                  <span className="mx-[0.25em] text-[0.45em] text-[var(--on-night-mute)]">a</span>
-                  <Odometer value={String(range[1] / 1000)} />
-                  <span className="ml-2 text-[0.4em] text-[var(--on-night-mute)]">mil</span>
+                <p className="t-num -mt-6 flex flex-wrap items-baseline justify-center gap-x-[0.25em] text-center text-[clamp(1.9rem,4.6vw,4.25rem)] leading-[1.05]">
+                  <span className="whitespace-nowrap">
+                    <span className="mr-1.5 text-[0.45em] text-[var(--on-night-mute)]">R$</span>
+                    <Odometer value={range[0].toLocaleString("pt-BR")} />
+                  </span>
+                  <span className="text-[0.45em] text-[var(--on-night-mute)]">a</span>
+                  <span className="whitespace-nowrap">
+                    <span className="mr-1.5 text-[0.45em] text-[var(--on-night-mute)]">R$</span>
+                    <Odometer value={range[1].toLocaleString("pt-BR")} />
+                  </span>
                 </p>
 
                 <p className="t-lead mx-auto mt-10 max-w-xl text-center text-[var(--on-night)]">
@@ -295,17 +320,34 @@ export function Sell() {
                 </p>
                 <p className="mx-auto mt-6 flex max-w-xl gap-3 rounded-[6px] bg-white/[0.06] px-5 py-4 text-[14px] leading-relaxed text-[var(--on-night-mute)]">
                   <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--signal)]" />
-                  Estimativa de exemplo neste protótipo. No produto: FIPE do modelo, ajustada pela avaliação da
-                  equipe. O lead cai no backoffice com a origem “home”.
+                  <span>
+                    {car
+                      ? "Placa de teste: Honda City EX 2018. Mesma conta do cadastro do carro (valores de exemplo). "
+                      : "Estimativa de exemplo neste protótipo. "}
+                    No produto: FIPE do modelo, ajustada pela avaliação da equipe. O lead cai no backoffice com a origem “home”.
+                  </span>
                 </p>
-                <div className="mt-10 flex flex-wrap justify-center gap-3">
+
+                <div className="relative mx-auto mt-10 flex max-w-xl justify-center">
+                  <FeTag code="FE-07 + VEI" title="Da pré-avaliação para o cadastro do carro" status="Proposta" className="-top-12 left-1/2 -translate-x-1/2" />
+                  <Link
+                    href={`/prototipo/vender?placa=${encodeURIComponent(plate)}&km=${km}`}
+                    className="group inline-flex items-center gap-4 rounded-full bg-[var(--blue)] py-2 pr-2 pl-7 text-[17px] font-semibold text-white transition-colors hover:bg-[#0b46b8]"
+                  >
+                    Continuar no cadastro do carro
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-[var(--blue)]">
+                      <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                </div>
+                <div className="mt-4 flex flex-wrap justify-center gap-3">
                   <a
                     href={sellHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#0f7a40] px-7 py-4 text-[16px] font-semibold text-white transition-transform hover:scale-[1.03]"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.08] px-7 py-4 text-[16px] font-semibold text-white transition-colors hover:bg-white/[0.14]"
                   >
-                    <WhatsApp className="h-5 w-5" /> Falar agora
+                    <WhatsApp className="h-5 w-5 text-[#3ddc84]" /> Falar agora
                   </a>
                   <button
                     type="button"

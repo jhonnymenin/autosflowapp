@@ -41,7 +41,7 @@ export function Profiles({ tiles, shortcuts }: { tiles: ProfileTile[]; shortcuts
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {tiles.map((tile, i) => (
             <li key={tile.body}>
-              <Link href={`/veiculos?body=${tile.body}`} data-cursor="Ver" className="group block">
+              <Link href={`/prototipo/catalogo?carroceria=${tile.body}`} data-cursor="Ver" className="group block">
                 <MediaReveal delay={i * 0.08} className="aspect-[4/5] rounded-[6px] bg-[var(--paper-3)] sm:aspect-[3/4]">
                   <Image
                     src={tile.cover}

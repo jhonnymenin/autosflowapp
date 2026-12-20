@@ -49,7 +49,7 @@ export function ValueGauge({ range }: { range: [number, number] }) {
     <svg
       viewBox="0 24 400 276"
       role="img"
-      aria-label={`Velocímetro de valor: de R$ ${range[0] / 1000} mil a R$ ${range[1] / 1000} mil`}
+      aria-label={`Velocímetro de valor: de R$ ${range[0].toLocaleString("pt-BR")} a R$ ${range[1].toLocaleString("pt-BR")}`}
       className="w-full overflow-visible"
     >
       {/* Mostrador */}

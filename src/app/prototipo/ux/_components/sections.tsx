@@ -4,9 +4,9 @@
  * Seções da Análise de UX (ver content.ts para o texto).
  * Mesma linguagem da home v2: noite com grão, papel quente, Archivo.
  */
-import { motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import Image from "@/components/image";
 
@@ -14,10 +14,13 @@ import { ArrowRight, ArrowUpRight, Check } from "../../_components/icons";
 import { Reveal, RevealGroup, RevealItem, WordReveal, ease } from "../../_components/motion";
 import { MediaReveal, Odometer, PillLink } from "../../_components/ui";
 import {
-  blocks,
-  decisions,
+  allBlocks,
+  blocksByPack,
+  connections,
+  decisionsByPack,
   diagnosis,
   funnels,
+  packs,
   personas,
   phase1,
   phase2,
@@ -25,6 +28,10 @@ import {
   qualityDone,
   qualityPending,
   sections,
+  suggestedOrder,
+  type Block,
+  type DecisionItem,
+  type PackKey,
 } from "./content";
 
 export interface UxStats {
@@ -47,8 +54,8 @@ export function Cover({ stats }: { stats: UxStats }) {
     { value: String(stats.cars), label: "carros reais no estoque" },
     { value: String(stats.makes), label: "marcas" },
     { value: String(stats.testimonials), label: "depoimentos autorizados" },
-    { value: "13", label: "itens de home e serviços" },
-    { value: "20", label: "decisões para fechar" },
+    { value: String(allBlocks.length), label: "itens nos três pacotes" },
+    { value: String(totalDecisions), label: "decisões para fechar" },
   ];
 
   return (
@@ -88,7 +95,7 @@ export function Cover({ stats }: { stats: UxStats }) {
           className="t-lead mt-8 max-w-2xl text-[var(--on-night)]"
         >
           Um autoshopping digital com quatro frentes, comprar, vender, lojista e serviços, num fluxo só. Aqui está como cada
-          pessoa vai viver a nova AutosFlow, por que cada bloco existe e como vamos medir.
+          pessoa vai viver a nova AutosFlow nos três pacotes do time, onde eles se encostam e o que falta decidir.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.85, ease }} className="mt-8">
           <PillLink href="/prototipo" tone="white">
@@ -117,7 +124,7 @@ export function Cover({ stats }: { stats: UxStats }) {
           ))}
         </nav>
         <p className="mt-8 text-[13px] text-[var(--on-night-mute)]">
-          Protótipo para discussão · 26 de novembro de 2026 · base: material de apoio de 23/11/2026
+          Protótipo para discussão · atualizado em 20 de dezembro de 2026 · base: pacotes 01 (23/11), 02 (14/12) e 03 (16/12)
         </p>
       </div>
     </section>
@@ -132,11 +139,11 @@ export function Diagnosis() {
   return (
     <section id="diagnostico" aria-label="Diagnóstico" className="paper section-y relative scroll-mt-16">
       <div className="container-p">
-        <WordReveal as="h2" text="Onde a home perdia gente." className="t-display" />
+        <WordReveal as="h2" text="Onde o site perdia gente." className="t-display" />
         <Reveal delay={0.15}>
           <p className="t-lead mt-6 max-w-2xl text-[var(--ink-mute)]">
-            Dez pontos da home atual e o que o novo desenho faz com cada um. Todos vêm das conversas do time e do material
-            de apoio.
+            Dez pontos da home e oito do catálogo e do cadastro, e o que o novo desenho faz com cada um. Todos vêm dos testes
+            e das conversas do time, registrados nos três pacotes.
           </p>
         </Reveal>
 
@@ -271,63 +278,258 @@ export function Personas() {
 const statusTone = { "Em validação": "bg-[#e8f0ff] text-[#0b46b8]", Proposta: "bg-[#fff3d6] text-[#8a5a00]" } as const;
 const phaseTone = { "Fase 1": "bg-[#e1f5ea] text-[#0c7a4c]", "Fase 2": "bg-[#ffe8d6] text-[#9a4a00]", "Fase 1 + 2": "bg-[#e1f5ea] text-[#0c7a4c]" } as const;
 
+/** Abas acessíveis (setas, Home e End) para escolher o pacote. */
+function PackTabs({ value, onChange, count, idPrefix, panelId }: { value: PackKey; onChange: (key: PackKey) => void; count: (key: PackKey) => ReactNode; idPrefix: string; panelId: string }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = packs.length - 1;
+    const next =
+      event.key === "ArrowRight" ? (index === last ? 0 : index + 1)
+      : event.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      : event.key === "Home" ? 0
+      : event.key === "End" ? last
+      : null;
+    if (next === null) return;
+    event.preventDefault();
+    onChange(packs[next].key);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div role="tablist" aria-label="Pacotes do time" className="flex flex-wrap gap-2">
+      {packs.map((pack, i) => {
+        const active = pack.key === value;
+        return (
+          <button
+            key={pack.key}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`${idPrefix}-${pack.key}`}
+            aria-selected={active}
+            aria-controls={panelId}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(pack.key)}
+            onKeyDown={(event) => onKeyDown(event, i)}
+            className={`relative rounded-full px-5 py-3 text-[15px] transition-colors ${active ? "" : "bg-white/[0.07] hover:bg-white/[0.14]"}`}
+          >
+            {active && (
+              <motion.span
+                layoutId={`${idPrefix}-pill`}
+                className="absolute inset-0 rounded-full bg-white"
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              />
+            )}
+            <span className={`relative flex items-baseline gap-2.5 ${active ? "text-[var(--ink)]" : ""}`}>
+              <span className="t-num text-[13px] opacity-70">{pack.number}</span>
+              <span className="font-semibold">{pack.label}</span>
+              <span className="t-num text-[13px] opacity-70">{count(pack.key)}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function BlockRow({ block }: { block: Block }) {
+  const body = (
+    <>
+      <span className="t-num text-[clamp(1.7rem,2.5vw,2.75rem)] leading-none whitespace-nowrap text-[var(--blue-glow)] transition-transform duration-500 group-hover:translate-x-2 lg:col-span-2">
+        {block.code}
+      </span>
+      <span className="lg:col-span-4">
+        <span className="block text-[clamp(1.3rem,1.9vw,1.75rem)] leading-tight font-[650] tracking-[-0.025em]" style={{ fontStretch: "112%" }}>
+          {block.title}
+        </span>
+        <span className="mt-3 block text-[16px] leading-relaxed text-[var(--on-night-mute)]">{block.what}</span>
+        {block.note && <span className="mt-3 block text-[14px] leading-relaxed text-[#cfe0ff]">{block.note}</span>}
+      </span>
+      <span className="text-[16px] leading-relaxed lg:col-span-3">
+        <span className="block text-[13px] font-semibold text-[var(--on-night-mute)]">Por quê</span>
+        {block.why}
+      </span>
+      <span className="flex flex-col gap-3 lg:col-span-3">
+        <span className="flex flex-wrap gap-1.5">
+          {block.events.map((event) => (
+            <code key={event} className="rounded-md bg-white/[0.08] px-2 py-1 font-mono text-[13px] text-[#cfe0ff]">
+              {event}
+            </code>
+          ))}
+        </span>
+        <span className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold">
+          <span className={`rounded-md px-2 py-1 ${phaseTone[block.phase]}`}>{block.phase}</span>
+          <span className={`rounded-md px-2 py-1 ${statusTone[block.status]}`}>{block.status}</span>
+          {block.prio && <span className="rounded-md bg-white/[0.1] px-2 py-1 text-white">Prioridade {block.prio.toLowerCase()}</span>}
+          {block.href ? (
+            <ArrowUpRight className="ml-auto h-5 w-5 text-[var(--on-night-mute)] transition-[transform,color] duration-500 group-hover:rotate-45 group-hover:text-white" />
+          ) : (
+            <span className="ml-auto text-[13px] font-medium text-[var(--on-night-mute)]">Sem tela ainda</span>
+          )}
+        </span>
+      </span>
+    </>
+  );
+  const className = "group grid gap-4 rounded-[6px] px-5 py-7 transition-colors duration-500 lg:grid-cols-12 lg:items-start lg:gap-6";
+  return block.href ? (
+    <Link href={block.href} data-cursor="Abrir" className={`${className} hover:bg-[var(--night-2)]`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={className}>{body}</div>
+  );
+}
+
 export function Blocks() {
+  const [pack, setPack] = useState<PackKey>("home");
+  const current = packs.find((item) => item.key === pack) ?? packs[0];
+  const list = blocksByPack[pack];
+
   return (
     <section id="blocos" aria-label="Bloco a bloco" className="night grain section-y relative scroll-mt-16">
       <div className="container-p relative z-[2]">
-        <WordReveal as="h2" text="A home, bloco a bloco." className="t-display" />
+        <WordReveal as="h2" text="Bloco a bloco." className="t-display" />
         <Reveal delay={0.15}>
           <p className="t-lead mt-6 max-w-2xl text-[var(--on-night-mute)]">
-            Os treze itens do material de apoio: o que é, por que existe e o evento que vamos medir. Cada código abre a tela
+            Os três pacotes do time, item por item: o que é, por que existe e o evento que vamos medir. Cada código abre a tela
             no protótipo.
           </p>
         </Reveal>
 
-        <ol className="mt-14 flex flex-col gap-1">
-          {blocks.map((block, i) => (
-            <motion.li
-              key={block.code}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -6% 0px" }}
-              transition={{ duration: 0.8, delay: (i % 4) * 0.05, ease }}
+        <div className="mt-10">
+          <PackTabs value={pack} onChange={setPack} count={(key) => blocksByPack[key].length} idPrefix="blocos-aba" panelId="blocos-painel" />
+        </div>
+
+        <div role="tabpanel" id="blocos-painel" aria-labelledby={`blocos-aba-${pack}`}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={pack}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.35, ease }}
             >
-              <Link
-                href={block.href}
-                data-cursor="Abrir"
-                className="group grid gap-4 rounded-[6px] px-5 py-7 transition-colors duration-500 hover:bg-[var(--night-2)] lg:grid-cols-12 lg:items-start lg:gap-6"
-              >
-                <span className="t-num text-[clamp(2rem,3.2vw,3rem)] leading-none text-[var(--blue-glow)] transition-transform duration-500 group-hover:translate-x-2 lg:col-span-2">
-                  {block.code}
-                </span>
-                <span className="lg:col-span-4">
-                  <span className="block text-[clamp(1.3rem,1.9vw,1.75rem)] leading-tight font-[650] tracking-[-0.025em]" style={{ fontStretch: "112%" }}>
-                    {block.title}
-                  </span>
-                  <span className="mt-3 block text-[16px] leading-relaxed text-[var(--on-night-mute)]">{block.what}</span>
-                </span>
-                <span className="text-[16px] leading-relaxed lg:col-span-3">
-                  <span className="block text-[13px] font-semibold text-[var(--on-night-mute)]">Por quê</span>
-                  {block.why}
-                </span>
-                <span className="flex flex-col gap-3 lg:col-span-3">
-                  <span className="flex flex-wrap gap-1.5">
-                    {block.events.map((event) => (
-                      <code key={event} className="rounded-md bg-white/[0.08] px-2 py-1 font-mono text-[13px] text-[#cfe0ff]">
-                        {event}
-                      </code>
-                    ))}
-                  </span>
-                  <span className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold">
-                    <span className={`rounded-md px-2 py-1 ${phaseTone[block.phase]}`}>{block.phase}</span>
-                    <span className={`rounded-md px-2 py-1 ${statusTone[block.status]}`}>{block.status}</span>
-                    <ArrowUpRight className="ml-auto h-5 w-5 text-[var(--on-night-mute)] transition-[transform,color] duration-500 group-hover:rotate-45 group-hover:text-white" />
-                  </span>
-                </span>
-              </Link>
-            </motion.li>
+              <p className="mt-8 max-w-3xl text-[16px] leading-relaxed text-[var(--on-night-mute)]">
+                <span className="font-semibold text-white">
+                  Pacote {current.number} · {current.codes} · {current.date}.
+                </span>{" "}
+                {current.lead}
+              </p>
+              <ol className="mt-8 flex flex-col gap-1">
+                {list.map((block, i) => (
+                  <motion.li
+                    key={block.code}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "0px 0px -6% 0px" }}
+                    transition={{ duration: 0.8, delay: (i % 4) * 0.05, ease }}
+                  >
+                    <BlockRow block={block} />
+                  </motion.li>
+                ))}
+              </ol>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------
+   Conexões entre os pacotes
+   ---------------------------------------------------------------------- */
+
+const numberedConnections = (() => {
+  let n = 0;
+  return connections.map((group) => ({ ...group, items: group.items.map((item) => ({ ...item, n: ++n })) }));
+})();
+
+export function Connections() {
+  return (
+    <section id="conexoes" aria-label="Conexões entre os pacotes" className="paper section-y relative scroll-mt-16">
+      <div className="container-p">
+        <WordReveal as="h2" text="Onde os pacotes se encostam." className="t-display" />
+        <Reveal delay={0.15}>
+          <p className="t-lead mt-6 max-w-3xl text-[var(--ink-mute)]">
+            Lemos os três pacotes juntos, com o protótipo rodando. Quase tudo encaixa. Estes são os pontos em que um pacote
+            depende do outro, ou em que dois pedem coisas diferentes. Nada aqui muda o escopo: são perguntas para fecharmos
+            antes de codar.
+          </p>
+        </Reveal>
+
+        <RevealGroup stagger={0.08} className="mt-14 grid gap-3 md:grid-cols-3">
+          {suggestedOrder.map((item, i) => (
+            <RevealItem key={item.step} className="night grain relative overflow-hidden rounded-[6px] p-7 sm:p-8">
+              <span className="relative z-[2] block">
+                <span className="t-num text-[15px] text-[var(--blue-glow)]">Passo {i + 1}</span>
+                <span className="t-title mt-4 block">{item.step}</span>
+                <span className="mt-3 block text-[16px] leading-relaxed text-[var(--on-night-mute)]">{item.text}</span>
+              </span>
+            </RevealItem>
           ))}
-        </ol>
+        </RevealGroup>
+
+        {numberedConnections.map((group) => (
+          <div key={group.tier} className="mt-20">
+            <div className="flex flex-col gap-2 border-t border-black/10 pt-6 lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
+              <h3 className="t-title">{group.tier}</h3>
+              <p className="text-[16px] text-[var(--ink-mute)]">{group.lead}</p>
+            </div>
+            <ol className="mt-4 flex flex-col">
+              {group.items.map((item) => (
+                <motion.li
+                  key={item.title}
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -6% 0px" }}
+                  transition={{ duration: 0.8, ease }}
+                  className="grid gap-4 rounded-[6px] px-5 py-7 transition-colors duration-500 hover:bg-[var(--paper-2)] lg:grid-cols-12 lg:gap-6"
+                >
+                  <span className="t-num text-[clamp(1.8rem,2.6vw,2.5rem)] leading-none text-[var(--blue)] lg:col-span-1">
+                    {String(item.n).padStart(2, "0")}
+                  </span>
+                  <span className="lg:col-span-4">
+                    <span className="block text-[clamp(1.2rem,1.7vw,1.55rem)] leading-tight font-[650] tracking-[-0.02em]" style={{ fontStretch: "110%" }}>
+                      {item.title}
+                    </span>
+                    <span className="mt-3 flex flex-wrap gap-1.5">
+                      {item.codes.map((code) => (
+                        <span key={code} className="t-num rounded-full bg-[var(--ink)] px-2.5 py-1 text-[12px] text-white">
+                          {code}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                  <span className="text-[16px] leading-relaxed text-[var(--ink-mute)] lg:col-span-3">
+                    <span className="block text-[13px] font-semibold text-[var(--ink)]">O que acontece</span>
+                    {item.tension}
+                  </span>
+                  <span className="text-[16px] leading-relaxed lg:col-span-4">
+                    <span className="block text-[13px] font-semibold text-[#0b46b8]">Sugestão</span>
+                    {item.proposal}
+                    {item.proto && (
+                      <span className="mt-3 flex items-start gap-2 rounded-[6px] bg-[#e1f5ea] px-3 py-2 text-[14px] text-[#0c5c3a]">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>
+                          <span className="font-semibold">No protótipo: </span>
+                          {item.proto}
+                        </span>
+                      </span>
+                    )}
+                  </span>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
+        ))}
+
+        <p className="mt-14 max-w-3xl text-[14px] text-[var(--ink-mute)]">
+          Conferimos as contas dos pacotes: 13 decisões no 02, 40 no 03 e 13 dos 15 itens do 03 na Fase 1. Bate tudo.
+        </p>
       </div>
     </section>
   );
@@ -464,10 +666,40 @@ export function Funnels() {
    Fases e decisões (com marcação para usar na reunião)
    ---------------------------------------------------------------------- */
 
-const totalDecisions = decisions.reduce((sum, group) => sum + group.items.length, 0);
+const countItems = (key: PackKey) => decisionsByPack[key].reduce((sum, group) => sum + group.items.length, 0);
+const totalDecisions = packs.reduce((sum, pack) => sum + countItems(pack.key), 0);
+
+const itemText = (item: DecisionItem) => (typeof item === "string" ? item : item.text);
+
+function PhaseList({ items }: { items: Block[] }) {
+  return (
+    <div className="mt-8 flex flex-col gap-7">
+      {packs.map((pack) => {
+        const inPack = items.filter((block) => blocksByPack[pack.key].includes(block));
+        if (!inPack.length) return null;
+        return (
+          <div key={pack.key}>
+            <p className="text-[13px] font-semibold text-[var(--on-night-mute)]">
+              Pacote {pack.number} · {pack.label}
+            </p>
+            <ul className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {inPack.map((block) => (
+                <li key={block.code} className="text-[15.5px] leading-snug">
+                  <span className="t-num mr-2 text-[var(--blue-glow)]">{block.code}</span>
+                  {block.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Phases() {
   const [done, setDone] = useState<Record<string, boolean>>({});
+  const [pack, setPack] = useState<PackKey>("home");
 
   useEffect(() => {
     // Marcações guardadas no navegador de quem apresenta.
@@ -490,7 +722,9 @@ export function Phases() {
     });
   };
 
-  const decided = Object.values(done).filter(Boolean).length;
+  const decidedIn = (key: PackKey) =>
+    decisionsByPack[key].reduce((sum, group) => sum + group.items.filter((_, i) => done[`${group.fe}-${i}`]).length, 0);
+  const decided = packs.reduce((sum, item) => sum + decidedIn(item.key), 0);
 
   return (
     <section id="fases" aria-label="Fases e decisões" className="night grain section-y relative scroll-mt-16">
@@ -503,31 +737,17 @@ export function Phases() {
               <Odometer value={String(phase1.length)} className="text-[clamp(3rem,5vw,4.5rem)] leading-none text-[#3ddc84]" />
               <span className="t-title">itens na Fase 1</span>
             </p>
-            <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {phase1.map((item) => (
-                <li key={item} className="text-[16px] leading-snug">
-                  <span className="t-num mr-2 text-[var(--blue-glow)]">{item.slice(0, 5)}</span>
-                  {item.slice(6)}
-                </li>
-              ))}
-            </ul>
+            <PhaseList items={phase1} />
           </div>
           <div className="rounded-[6px] bg-[var(--night-2)] p-7 sm:p-10 lg:col-span-5">
             <p className="flex items-baseline gap-4">
               <Odometer value={String(phase2.length)} className="text-[clamp(3rem,5vw,4.5rem)] leading-none text-[var(--signal)]" />
               <span className="t-title">itens na Fase 2</span>
             </p>
-            <ul className="mt-8 flex flex-col gap-3">
-              {phase2.map((item) => (
-                <li key={item} className="text-[16px] leading-snug">
-                  <span className="t-num mr-2 text-[var(--blue-glow)]">{item.slice(0, 5)}</span>
-                  {item.slice(6)}
-                </li>
-              ))}
-            </ul>
+            <PhaseList items={phase2} />
             <p className="mt-8 text-[15px] leading-relaxed text-[var(--on-night-mute)]">
-              Dependem de parceiros e lojistas. No FE-01, só o slide de vender entra na Fase 1; Lojista e Serviços levam à
-              lista de espera até lá.
+              Dependem de parceiros, de lojistas ou de um serviço contratado, como a consulta de placa. No FE-01, só o slide
+              de vender entra na Fase 1; Lojista e Serviços levam à lista de espera até lá.
             </p>
           </div>
         </div>
@@ -556,8 +776,18 @@ export function Phases() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {decisions.map((group) => (
+        <div className="mt-10">
+          <PackTabs
+            value={pack}
+            onChange={setPack}
+            count={(key) => `${decidedIn(key)}/${countItems(key)}`}
+            idPrefix="decisoes-aba"
+            panelId="decisoes-painel"
+          />
+        </div>
+
+        <div role="tabpanel" id="decisoes-painel" aria-labelledby={`decisoes-aba-${pack}`} className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {decisionsByPack[pack].map((group) => (
             <div key={group.fe} className="rounded-[6px] bg-[var(--night-2)] p-6">
               <p className="flex items-baseline gap-3">
                 <span className="t-num text-[20px] text-[var(--blue-glow)]">{group.fe}</span>
@@ -585,7 +815,12 @@ export function Phases() {
                         >
                           {checked && <Check className="h-3.5 w-3.5" />}
                         </motion.span>
-                        <span className={checked ? "text-[var(--on-night-mute)] line-through" : ""}>{item}</span>
+                        <span>
+                          <span className={checked ? "text-[var(--on-night-mute)] line-through" : ""}>{itemText(item)}</span>
+                          {typeof item !== "string" && (
+                            <span className="mt-1.5 block text-[13.5px] text-[#9fd8b8]">No protótipo: {item.proto}</span>
+                          )}
+                        </span>
                       </button>
                     </li>
                   );
@@ -616,6 +851,12 @@ export function Closing() {
         <Reveal delay={0.3} className="mt-12 flex flex-wrap gap-3">
           <PillLink href="/prototipo" tone="white">
             Ver o protótipo
+          </PillLink>
+          <PillLink href="/prototipo/catalogo" tone="ghost-night">
+            Catálogo
+          </PillLink>
+          <PillLink href="/prototipo/vender" tone="ghost-night">
+            Cadastrar carro
           </PillLink>
           <PillLink href="/prototipo/servicos" tone="ghost-night">
             Serviços
@@ -658,11 +899,8 @@ export function SectionRail() {
           return (
             <li key={section.id}>
               <a href={`#${section.id}`} aria-current={active ? "true" : undefined} className="group flex items-center gap-3 py-0.5 text-white">
-                <span
-                  className={`text-[13px] font-medium transition-opacity duration-300 ${
-                    active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-                  }`}
-                >
+                {/* O nome só aparece ao passar o mouse: fixo, ele cobria o texto das seções em telas de 1440 px. */}
+                <span className="text-[13px] font-medium opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {section.label}
                 </span>
                 <span className={`block h-1.5 rounded-full bg-white transition-[width,opacity] duration-500 ${active ? "w-8 opacity-100" : "w-1.5 opacity-60"}`} />

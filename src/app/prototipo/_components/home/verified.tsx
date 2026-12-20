@@ -85,7 +85,7 @@ export function Verified() {
         </ul>
 
         <div className="lg:col-span-3 lg:justify-self-end">
-          <PillLink href="/veiculos" tone="white">
+          <PillLink href="/prototipo/catalogo?selos=verified" tone="white">
             Ver carros com laudo
           </PillLink>
         </div>

@@ -4,7 +4,8 @@
  * FE-04 — Destaques compactos com selos e personalização, como no material de
  * apoio: cinco carros por linha, com foto, modelo, versão, ano | km, local e
  * valor; selos de destaque; quem já pesquisou vê carros parecidos (aqui, um
- * interruptor simula esse visitante).
+ * interruptor simula esse visitante). O card é o mesmo do catálogo (CAT-05),
+ * na variante compacta, e "Ver todos" abre o catálogo do protótipo.
  */
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import Link from "next/link";
@@ -14,7 +15,7 @@ import type { ProtoCar } from "../../_lib/types";
 import { ArrowRight, ChevronLeft, ChevronRight } from "../icons";
 import { FeTag } from "../shell";
 import { ease } from "../motion";
-import { CarCard } from "./car-card";
+import { VehicleCard } from "../vehicle-card";
 
 const recentSearches = ["Jeep Compass até 150 mil", "SUV automático"];
 
@@ -114,15 +115,18 @@ export function Showcase({ cars }: { cars: ProtoCar[] }) {
                 viewport={{ once: true, margin: "0px 0px -6% 0px" }}
                 transition={{ duration: 0.8, delay: Math.min(i, 5) * 0.07, ease, layout: { type: "spring", stiffness: 150, damping: 22 } }}
               >
-                <CarCard car={car} />
+                <VehicleCard car={car} variant="compact" />
               </motion.li>
             ))}
           </ul>
         </LayoutGroup>
 
-        <Link href="/veiculos" className="group mt-8 inline-flex items-center gap-1.5 text-[16px] font-semibold text-[var(--blue)]">
-          Ver todos os {cars.length} carros <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+          <Link href="/prototipo/catalogo" className="group inline-flex items-center gap-1.5 text-[16px] font-semibold text-[var(--blue)]">
+            Ver todos os {cars.length} carros <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <p className="text-[14px] text-[var(--ink-mute)]">Protótipo: as notas de laudo são de exemplo. A nota real vem da vistoria.</p>
+        </div>
       </div>
     </section>
   );
