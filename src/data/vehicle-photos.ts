@@ -36,7 +36,6 @@ export const showroomPhotos = new Set([
   "toyota-corolla-cross-xre-2-0",
   "audi-q3-1-4-tfsi",
   "bmw-x1-s20i-active-flex",
-  "honda-fit-lx-cvt",
   "ford-ranger-storm-xls-3-2-diesel",
   "chevrolet-tracker-lt-1-0-turbo-2024",
   "chevrolet-trailblazer-ltz-2-8-diesel",
@@ -806,83 +805,7 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 1200,
     },
   ],
-  "honda-fit-lx-cvt": [
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/01-3677c06a.jpg",
-      width: 1600,
-      height: 1310,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/02-fbc3e315.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/03-0e10ddce.jpg",
-      width: 1384,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/04-0d6fa8c8.jpg",
-      width: 1600,
-      height: 1068,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/05-96c1a38d.jpg",
-      width: 1600,
-      height: 1338,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/06-91288b0a.jpg",
-      width: 1600,
-      height: 1590,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/07-f4b54d77.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/08-69683cb0.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/09-227a30be.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/10-2e1194b3.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/11-97b2613b.jpg",
-      width: 1200,
-      height: 1600,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/12-8d77519d.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/13-59dc20f4.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/14-3c0ab668.jpg",
-      width: 1600,
-      height: 1200,
-    },
-    {
-      src: "/imagens/veiculos/reais/honda-fit-lx-cvt/15-0acea31f.jpg",
-      width: 1600,
-      height: 1200,
-    },
-  ],
+
   "volkswagen-nivus-highline-tsi-2022": [
     {
       src: "/imagens/veiculos/reais/volkswagen-nivus-highline-tsi-2022/01-05942b24.jpg",

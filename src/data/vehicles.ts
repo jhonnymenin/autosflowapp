@@ -25,10 +25,13 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "12/12/2026";
+export const STOCK_ISSUED_AT = "22/12/2026";
 
 /**
  * Revisões:
+ * - 22/12: Central de Estoque Físico de 22/12. Sai o Honda Fit LX 1.5 CVT
+ *   2016 prata (AF-016), vendido em 18/12, a pedido do Tico. Os demais
+ *   preços e quilometragens seguem iguais aos da planilha.
  * - 12/12: Central de Estoque Físico de 11/12. Entra o BMW X1 sDrive20i
  *   ActiveFlex 2021 preto (AF-031), 84.550 km, R$ 129.990, com as fotos
  *   profissionais da unidade tratadas pelo Tico. Foram feitas em outro
@@ -93,7 +96,7 @@ export const STOCK_ISSUED_AT = "12/12/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "12/12/2026";
+export const STOCK_UPDATED_AT = "22/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -311,22 +314,6 @@ export const vehicles: Vehicle[] = [
     color: "Cinza",
     km: 45000,
     price: 72990,
-    featured: false,
-  },
-  {
-    ref: "AF-016",
-    slug: "honda-fit-lx-cvt",
-    make: "Honda",
-    model: "Fit",
-    version: "LX 1.5 CVT",
-    sourceName: "HONDA FIT LX FLEX CVT",
-    yearShort: "16",
-    year: "2016",
-    yearSort: 2016,
-    fuel: "Flex",
-    color: "Prata",
-    km: 100069,
-    price: 65990,
     featured: false,
   },
   {
