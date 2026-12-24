@@ -38,7 +38,6 @@ export const showroomPhotos = new Set([
   "bmw-x1-s20i-active-flex",
   "ford-ranger-storm-xls-3-2-diesel",
   "chevrolet-tracker-lt-1-0-turbo-2024",
-  "chevrolet-trailblazer-ltz-2-8-diesel",
   "citroen-c3-picasso-exclusive-1-6-at",
   "hyundai-creta-action-1-6-at-2022",
 ]);
@@ -1363,98 +1362,7 @@ export const vehiclePhotos: Record<string, VehiclePhoto[]> = {
       height: 1200,
     },
   ],
-  "chevrolet-trailblazer-ltz-2-8-diesel": [
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/01-aeb78629.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/02-292dec9a.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/03-c78637f3.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/04-f50725bd.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/05-a7bf8605.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/06-8589b5f7.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/07-507971ba.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/08-d0621903.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/09-07a7fe5a.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/10-778f08eb.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/11-f9d5d4d3.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/12-1799462e.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/13-b15bfc33.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/14-35131b20.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/15-2d98fcdd.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/16-548fccc8.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/17-4dea9b09.jpg",
-      width: 1280,
-      height: 960,
-    },
-    {
-      src: "/imagens/veiculos/reais/chevrolet-trailblazer-ltz-2-8-diesel/18-c9dbe4ab.jpg",
-      width: 1280,
-      height: 960,
-    },
-  ],
+
   "citroen-c3-picasso-exclusive-1-6-at": [
     {
       src: "/imagens/veiculos/reais/citroen-c3-picasso-exclusive-1-6-at/01-de0a91e9.jpg",

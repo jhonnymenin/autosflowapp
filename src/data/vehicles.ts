@@ -25,10 +25,12 @@ import type { Vehicle } from "@/types/vehicle";
  * tipo de carro e faixa de preço nas primeiras posições e fecha com os de
  * entrada. Para atualizar, veja README.md.
  */
-export const STOCK_ISSUED_AT = "22/12/2026";
+export const STOCK_ISSUED_AT = "24/12/2026";
 
 /**
  * Revisões:
+ * - 24/12: Central de Estoque Físico de 24/12. Sai a Trailblazer LTZ 2.8
+ *   Diesel 2017/2018 preta (AF-025), vendida, a pedido do Tico.
  * - 22/12: Central de Estoque Físico de 22/12. Sai o Honda Fit LX 1.5 CVT
  *   2016 prata (AF-016), vendido em 18/12, a pedido do Tico. Os demais
  *   preços e quilometragens seguem iguais aos da planilha.
@@ -96,7 +98,7 @@ export const STOCK_ISSUED_AT = "22/12/2026";
  * - 21/10: saem 8 veículos fora da tabela; fotos profissionais.
  * - 13/10, 06/10, 30/09: tabelas de preços e pastas de fotos da equipe.
  */
-export const STOCK_UPDATED_AT = "22/12/2026";
+export const STOCK_UPDATED_AT = "24/12/2026";
 
 export const vehicles: Vehicle[] = [
   {
@@ -194,22 +196,6 @@ export const vehicles: Vehicle[] = [
     color: "Preta",
     km: 37836,
     price: 102990,
-    featured: true,
-  },
-  {
-    ref: "AF-025",
-    slug: "chevrolet-trailblazer-ltz-2-8-diesel",
-    make: "Chevrolet",
-    model: "Trailblazer",
-    version: "LTZ 2.8 Diesel AT",
-    sourceName: "CHEVROLET TRAILBLAZER LTZ 2.8 DIESEL AT",
-    yearShort: "17/18",
-    year: "2017/2018",
-    yearSort: 2017,
-    fuel: "Diesel",
-    color: "Preta",
-    km: 167000,
-    price: 139990,
     featured: true,
   },
   {
